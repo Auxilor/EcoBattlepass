@@ -3,8 +3,6 @@ package com.exanthiax.ecobattlepass.commands.dynamic
 import com.exanthiax.ecobattlepass.battlepass.BattlePass
 import com.exanthiax.ecobattlepass.commands.helpers.ClaimHandler
 import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.commands.reject
-import com.exanthiax.ecobattlepass.commands.replying
 import com.exanthiax.ecobattlepass.gui.BattlePassGUI
 import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
 import com.exanthiax.ecobattlepass.gui.QuestsGUI
@@ -28,7 +26,7 @@ class DynamicPassCommand(
 ) {
     private val command: EcoCommand = plugin.playerCommand(name = cmd, permission = "ecobattlepass.command.$cmd") {
         executes {
-            replying { run() }
+            run()
         }
 
         completes {

@@ -14,35 +14,33 @@ internal fun CommandBuilder<CommandSender>.completeTaskCommand() = subcommand(
     permission = "ecobattlepass.command.completetask"
 ) {
     executes {
-        replying {
-            if (args.isEmpty()) {
-                reject(Messages::sendCompleteTaskUsage)
-            }
-
-            val players = players(0)
-            val pass = battlePass(1)
-            val task = task(pass, taskIds())
-            val toComplete = players.filterNot { it.hasCompletedTask(task) }
-
-            for (player in toComplete) {
-                player.runOwned(plugin) {
-                    player.setCompletedTask(task, true)
-                    player.checkCompletedQuest(task)
-                }
-            }
-
-            val message = if (toComplete.isEmpty()) Messages.getTaskAlreadyCompleted() else Messages.getCompletedTask()
-
-            sender.sendMessage(
-                message.replacePlaceholders(
-                    player = players.first(),
-                    amount = 1,
-                    pass = pass,
-                    task = task,
-                    taskName = task.parent.name
-                ).replace(oldValue = "%playername%", newValue = displayName(players))
-            )
+        if (args.isEmpty()) {
+            reject(Messages::sendCompleteTaskUsage)
         }
+
+        val players = players(0)
+        val pass = battlePass(1)
+        val task = task(pass, taskIds())
+        val toComplete = players.filterNot { it.hasCompletedTask(task) }
+
+        for (player in toComplete) {
+            player.runOwned(plugin) {
+                player.setCompletedTask(task, true)
+                player.checkCompletedQuest(task)
+            }
+        }
+
+        val message = if (toComplete.isEmpty()) Messages.getTaskAlreadyCompleted() else Messages.getCompletedTask()
+
+        sender.sendMessage(
+            message.replacePlaceholders(
+                player = players.first(),
+                amount = 1,
+                pass = pass,
+                task = task,
+                taskName = task.parent.name
+            ).replace(oldValue = "%playername%", newValue = displayName(players))
+        )
     }
 
     completes {

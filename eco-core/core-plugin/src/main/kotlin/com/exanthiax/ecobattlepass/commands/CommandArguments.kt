@@ -5,7 +5,6 @@ import com.exanthiax.ecobattlepass.battlepass.BattlePasses
 import com.exanthiax.ecobattlepass.categories.Categories
 import com.exanthiax.ecobattlepass.tasks.ActiveBattleTask
 import org.bukkit.Bukkit
-import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
 
@@ -14,27 +13,6 @@ internal val commonAmounts = listOf("1", "10", "100", "1000")
 private const val CATEGORY_INDEX = 2
 private const val QUEST_INDEX = 3
 private const val TASK_INDEX = 4
-
-/**
- * Thrown by [reject] to stop a command with one of the raw usage messages.
- */
-internal class CommandRejection(val send: (CommandSender) -> Unit) : RuntimeException(null, null, false, false)
-
-/**
- * Stop the command, sending the sender a message with [send].
- */
-internal fun reject(send: (CommandSender) -> Unit): Nothing = throw CommandRejection(send)
-
-/**
- * Run [block], sending the message of any [reject] it calls.
- */
-internal inline fun CommandContext<*>.replying(block: () -> Unit) {
-    try {
-        block()
-    } catch (rejection: CommandRejection) {
-        rejection.send(sender)
-    }
-}
 
 /**
  * The players named by argument [index]: one online player, or every online player for `all`.

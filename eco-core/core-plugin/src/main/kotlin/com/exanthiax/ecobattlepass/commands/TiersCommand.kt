@@ -14,15 +14,13 @@ internal fun CommandBuilder<CommandSender>.tiersCommand() = playerSubcommand(
     permission = "ecobattlepass.command.tier"
 ) {
     executes {
-        replying {
-            val passId = args.firstOrNull() ?: reject(Messages::sendTiersUsage)
-            val pass = BattlePasses.getByID(passId) ?: reject { target ->
-                target.sendMessage(plugin.langYml.getMessage("pass-not-found"))
-                Messages.sendTiersUsage(target)
-            }
-
-            BattleTiersGUI.createAndOpen(sender, pass)
+        val passId = args.firstOrNull() ?: reject(Messages::sendTiersUsage)
+        val pass = BattlePasses.getByID(passId) ?: reject { target ->
+            target.sendMessage(plugin.langYml.getMessage("pass-not-found"))
+            Messages.sendTiersUsage(target)
         }
+
+        BattleTiersGUI.createAndOpen(sender, pass)
     }
 
     completes {

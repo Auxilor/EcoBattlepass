@@ -12,22 +12,20 @@ internal fun CommandBuilder<CommandSender>.questsCommand() = playerSubcommand(
     permission = "ecobattlepass.command.quests"
 ) {
     executes {
-        replying {
-            if (args.isEmpty()) {
-                reject(Messages::sendQuestsUsage)
-            }
+        if (args.isEmpty()) {
+            reject(Messages::sendQuestsUsage)
+        }
 
-            val pass = battlePass(0)
-            val categoryId = args.getOrNull(1)
+        val pass = battlePass(0)
+        val categoryId = args.getOrNull(1)
 
-            if (categoryId == null) {
-                CategoriesGUI(sender, pass).open()
-            } else {
-                val category = pass.categories.firstOrNull { it.id.equals(categoryId, ignoreCase = true) }
-                    ?: fail("invalid-category")
+        if (categoryId == null) {
+            CategoriesGUI(sender, pass).open()
+        } else {
+            val category = pass.categories.firstOrNull { it.id.equals(categoryId, ignoreCase = true) }
+                ?: fail("invalid-category")
 
-                QuestsGUI(sender, category, wasBack = false).open()
-            }
+            QuestsGUI(sender, category, wasBack = false).open()
         }
     }
 

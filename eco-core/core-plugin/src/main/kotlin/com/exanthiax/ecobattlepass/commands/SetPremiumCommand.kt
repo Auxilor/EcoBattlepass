@@ -30,25 +30,23 @@ internal fun CommandBuilder<CommandSender>.setPremiumCommand() = subcommand(
     permission = "ecobattlepass.command.setpremium"
 ) {
     executes {
-        replying {
-            if (args.isEmpty()) {
-                reject(Messages::sendSetPremiumUsage)
-            }
-
-            val player = players(0).singleOrNull() ?: fail("player-required")
-            val pass = battlePass(1)
-            val state = args.getOrNull(2)?.lowercase()
-
-            val setToPremium = when {
-                state == null || state in enableArgs -> true
-                state in disableArgs -> false
-                else -> reject(Messages::sendSetPremiumUsage)
-            }
-
-            val silent = state == "silent" || args.getOrNull(SILENT_ARGS - 1)?.lowercase() == "silent"
-
-            player.runOwned(plugin) { applyPremium(player, pass, setToPremium, silent) }
+        if (args.isEmpty()) {
+            reject(Messages::sendSetPremiumUsage)
         }
+
+        val player = players(0).singleOrNull() ?: fail("player-required")
+        val pass = battlePass(1)
+        val state = args.getOrNull(2)?.lowercase()
+
+        val setToPremium = when {
+            state == null || state in enableArgs -> true
+            state in disableArgs -> false
+            else -> reject(Messages::sendSetPremiumUsage)
+        }
+
+        val silent = state == "silent" || args.getOrNull(SILENT_ARGS - 1)?.lowercase() == "silent"
+
+        player.runOwned(plugin) { applyPremium(player, pass, setToPremium, silent) }
     }
 
     completes {
