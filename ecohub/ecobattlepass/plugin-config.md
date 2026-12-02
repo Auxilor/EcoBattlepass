@@ -405,6 +405,12 @@ tiers-gui:
 categories-gui:
   # Supports %page% and %max_page% placeholders
   title: "&8Categories: %page%/%max_page%"
+  # The text of the %timer% placeholder in category names and lore, by category state.
+  timer-format:
+    start: "&cLocked, unlocks in %time%"
+    end: "Ends in %time%"
+    reset: "Resets in %time%"
+    none: "Always open"
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.

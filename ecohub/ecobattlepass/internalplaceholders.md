@@ -45,6 +45,7 @@ All the placeholders from the BattlePass GUI work here. Additionally:
 | `%completed%`     | Number of quests completed in the category |                                 |
 | `%total%`         | Total number of quests in the category     |                                 |
 | `%time%`          | Time until the category start/reset/end    |                                 |
+| `%timer%`         | The start/reset/end timer with its status text, from `categories-gui.timer-format` in `config.yml` | |
 
 ## Tasks lore
 
