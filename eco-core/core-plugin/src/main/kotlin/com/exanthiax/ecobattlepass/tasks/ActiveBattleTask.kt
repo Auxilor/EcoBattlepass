@@ -96,6 +96,7 @@ class ActiveBattleTask(val config: Config, val quest: ActiveBattleQuest) {
         profile.retireLegacyTaskData(this)
         profile.write(completedKey, false)
         profile.write(progressKey, 0.0)
+        profile.write(quest.completedKey, false)
     }
 
     fun getDisplayItem(player: Player): ItemStack {
