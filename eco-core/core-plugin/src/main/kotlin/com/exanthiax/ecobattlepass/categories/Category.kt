@@ -38,6 +38,9 @@ class Category(private val _id: String, val config: Config) : Registrable {
     val title = config.getString("gui-title")
     val itemString = config.getString("item")
     val unformattedLore = config.getStrings("lore")
+    val lockedItemString = config.getStringOrNull("locked.item") ?: itemString
+    val lockedName = config.getStringOrNull("locked.name") ?: name
+    val lockedLore = if (config.has("locked.lore")) config.getStrings("locked.lore") else unformattedLore
 
     val startDate: LocalDateTime = run {
         val dateTimeString = config.getString("start-date")
@@ -61,6 +64,16 @@ class Category(private val _id: String, val config: Config) : Registrable {
         PersistentDataKeyType.INT, 0
     )
 
+    val isActive: Boolean
+        get() = this.battlepass.isActive && LocalDateTime.now().isAfter(startDate) &&
+                (endDate == null || LocalDateTime.now().isBefore(endDate))
+
+    val unlockDate: LocalDateTime
+        get() = if (battlepass.startDate.isAfter(startDate)) battlepass.startDate else startDate
+
+    val isLocked: Boolean
+        get() = !isActive && LocalDateTime.now().isBefore(unlockDate)
+
     fun getCompleted(player: Player): Int = this.quests.count { player.hasCompletedQuest(it) }
 
     fun getNextResetDate(): LocalDateTime? {
@@ -74,10 +87,12 @@ class Category(private val _id: String, val config: Config) : Registrable {
     }
 
     fun getDisplayItem(player: Player): ItemStack {
-        val resolvedItem = InternalPlaceholders.CategoryPlaceholders.replace(itemString, this, player)
+        val locked = isLocked
+        val placeholders = InternalPlaceholders.CategoryPlaceholders
+        val resolvedItem = placeholders.replace(if (locked) lockedItemString else itemString, this, player)
         return ItemStackBuilder(Items.lookup(resolvedItem).item.clone())
-            .setDisplayName(InternalPlaceholders.CategoryPlaceholders.replace(name, this, player))
-            .addLoreLines(InternalPlaceholders.CategoryPlaceholders.replaceAll(unformattedLore, this, player))
+            .setDisplayName(placeholders.replace(if (locked) lockedName else name, this, player))
+            .addLoreLines(placeholders.replaceAll(if (locked) lockedLore else unformattedLore, this, player))
             .build()
     }
 
@@ -94,7 +109,7 @@ class Category(private val _id: String, val config: Config) : Registrable {
                 nextDate - System.currentTimeMillis()
             }
         } else {
-            val nextDate = startDate.toInstant(OffsetDateTime.now().offset).toEpochMilli()
+            val nextDate = unlockDate.toInstant(OffsetDateTime.now().offset).toEpochMilli()
             nextDate - System.currentTimeMillis()
         }
     }
@@ -102,6 +117,13 @@ class Category(private val _id: String, val config: Config) : Registrable {
     fun getDisplayableTime(): String =
         if (getDisplayableStatusKey() == "none") plugin.langYml.getFormattedString("infinity")
         else msToString(getDisplayableMs())
+
+    fun getDisplayableTimer(): String {
+        val key = getDisplayableStatusKey()
+        return (plugin.configYml.getStringOrNull("categories-gui.timer-format.$key")
+            ?: plugin.configYml.getString("quests-icon.timer-format.$key"))
+            .replace(oldValue = "%time%", newValue = getDisplayableTime())
+    }
 
     fun getDisplayableStatusKey(): String {
         return if (this.isActive) {
@@ -131,10 +153,6 @@ class Category(private val _id: String, val config: Config) : Registrable {
             }
         }
     }
-
-    val isActive: Boolean
-        get() = this.battlepass.isActive && LocalDateTime.now().isAfter(startDate) &&
-                (endDate == null || LocalDateTime.now().isBefore(endDate))
 
     @Volatile
     var consideredActive: Boolean = isActive
