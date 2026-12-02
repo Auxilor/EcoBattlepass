@@ -11,11 +11,11 @@ import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
 import com.exanthiax.ecobattlepass.commands.passIds
 import com.exanthiax.ecobattlepass.commands.playerNamesAndAll
 import com.exanthiax.ecobattlepass.commands.players
-import com.exanthiax.ecobattlepass.runOwned
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_ARGS = 3
 
@@ -54,7 +54,7 @@ private fun CommandBuilder<CommandSender>.giveAmountCommand(
         val isAll = players.size > 1
 
         for (player in players) {
-            player.runOwned {
+            player.runOwned(plugin) {
                 give(player, pass, amount)
                 player.sendMessage(received().replacePlaceholders(player, amount, pass))
 

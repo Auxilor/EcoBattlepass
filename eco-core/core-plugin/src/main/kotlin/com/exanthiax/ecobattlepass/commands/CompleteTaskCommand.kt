@@ -5,9 +5,9 @@ import com.exanthiax.ecobattlepass.api.hasCompletedTask
 import com.exanthiax.ecobattlepass.api.setCompletedTask
 import com.exanthiax.ecobattlepass.commands.helpers.Messages
 import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
-import com.exanthiax.ecobattlepass.runOwned
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.game.entity.runOwned
 
 internal fun CommandBuilder<CommandSender>.completeTaskCommand() = subcommand(
     name = "complete_task",
@@ -25,7 +25,7 @@ internal fun CommandBuilder<CommandSender>.completeTaskCommand() = subcommand(
             val toComplete = players.filterNot { it.hasCompletedTask(task) }
 
             for (player in toComplete) {
-                player.runOwned {
+                player.runOwned(plugin) {
                     player.setCompletedTask(task, true)
                     player.checkCompletedQuest(task)
                 }

@@ -9,9 +9,9 @@ import com.exanthiax.ecobattlepass.commands.players
 import com.exanthiax.ecobattlepass.commands.task
 import com.exanthiax.ecobattlepass.commands.taskCompletions
 import com.exanthiax.ecobattlepass.commands.taskIds
-import com.exanthiax.ecobattlepass.runOwned
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_INDEX = 5
 
@@ -28,7 +28,7 @@ internal fun CommandBuilder<CommandSender>.giveTaskXPCommand() = subcommand(
         val amount = amountArg.toDoubleOrNull() ?: fail("invalid-amount")
 
         for (player in players) {
-            player.runOwned {
+            player.runOwned(plugin) {
                 player.giveTaskExperience(task, amount)
 
                 val given = Messages.getGivenTaskProgress()

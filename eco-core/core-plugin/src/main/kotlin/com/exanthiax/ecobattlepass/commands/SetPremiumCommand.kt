@@ -5,12 +5,12 @@ import com.exanthiax.ecobattlepass.api.setPremium
 import com.exanthiax.ecobattlepass.battlepass.BattlePass
 import com.exanthiax.ecobattlepass.commands.helpers.Messages
 import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
-import com.exanthiax.ecobattlepass.runOwned
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.ui.text.formatEco
 
@@ -47,7 +47,7 @@ internal fun CommandBuilder<CommandSender>.setPremiumCommand() = subcommand(
 
             val silent = state == "silent" || args.getOrNull(SILENT_ARGS - 1)?.lowercase() == "silent"
 
-            player.runOwned { applyPremium(player, pass, setToPremium, silent) }
+            player.runOwned(plugin) { applyPremium(player, pass, setToPremium, silent) }
         }
     }
 
