@@ -1,5 +1,6 @@
 package com.exanthiax.ecobattlepass.gui
 
+import wiki.ecohub.modules.menus.page.MaskPages
 import com.exanthiax.ecobattlepass.categories.Category
 import com.exanthiax.ecobattlepass.plugin
 import com.exanthiax.ecobattlepass.quests.ActiveBattleQuest
@@ -31,8 +32,8 @@ class QuestsGUI(
 
     fun open() {
         val pattern = plugin.configYml.getStrings("quests-gui.mask.pattern")
-        val perPage = getPerPage()
-        val maxPage = getMaxPages()
+        val pages = MaskPages(pattern, 'q', category.quests)
+        val maxPage = pages.count
 
         @Suppress("DEPRECATION")
         val strippedCategoryTitle = ChatColor.stripColor(category.title)
@@ -74,21 +75,7 @@ class QuestsGUI(
                 addPage(page) {
                     setMask(plugin.configYml, "quests-gui")
 
-                    var num = (page - 1) * perPage
-                    var row = 1
-                    pattern.forEach { line ->
-                        var col = 1
-                        line.toCharArray().forEach { s ->
-                            if (s.equals('q', true)) {
-                                if (num < category.quests.size) {
-                                    setSlot(row, col, questSlot(category.quests[num]))
-                                }
-                                num++
-                            }
-                            col++
-                        }
-                        row++
-                    }
+                    pages.fill(this, page) { questSlot(it) }
 
                     if (wasBack) {
                         addComponent(
@@ -132,20 +119,6 @@ class QuestsGUI(
         }
 
         menu.open(player)
-    }
-
-    private fun getPerPage(): Int {
-        return plugin.configYml.getStrings("quests-gui.mask.pattern")
-            .sumOf {
-                it.toCharArray().filter { it1 -> it1.equals('q', true) }.size
-            }
-    }
-
-    private fun getMaxPages(): Int {
-        val total = category.quests.size
-        val perPage = getPerPage()
-        if (perPage <= 0) return 1
-        return ((total + perPage - 1) / perPage).coerceAtLeast(1)
     }
 
     private fun questSlot(quest: ActiveBattleQuest) =

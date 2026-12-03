@@ -1,5 +1,6 @@
 package com.exanthiax.ecobattlepass.gui
 
+import wiki.ecohub.modules.menus.page.MaskPages
 import com.exanthiax.ecobattlepass.battlepass.BattlePass
 import com.exanthiax.ecobattlepass.categories.Category
 import com.exanthiax.ecobattlepass.plugin
@@ -29,9 +30,8 @@ class CategoriesGUI(
 
     fun open() {
         val pattern = plugin.configYml.getStrings("categories-gui.mask.pattern")
-        val perPage = getPerPage()
-        val maxPage = getMaxPages()
-        val categories = pass.categories.toList()
+        val pages = MaskPages(pattern, 'c', pass.categories.toList())
+        val maxPage = pages.count
 
         val rawTitle = plugin.configYml.getString("categories-gui.title")
             .withBattlePassPlaceholders()
@@ -68,21 +68,7 @@ class CategoriesGUI(
                 addPage(page) {
                     setMask(plugin.configYml, "categories-gui")
 
-                    var num = (page - 1) * perPage
-                    var row = 1
-                    pattern.forEach { line ->
-                        var col = 1
-                        line.toCharArray().forEach { s ->
-                            if (s.equals('c', true)) {
-                                if (num < categories.size) {
-                                    setSlot(row, col, categorySlot(categories[num]))
-                                }
-                                num++
-                            }
-                            col++
-                        }
-                        row++
-                    }
+                    pages.fill(this, page) { categorySlot(it) }
 
                     if (backButton) {
                         addComponent(
@@ -126,20 +112,6 @@ class CategoriesGUI(
         }
 
         menu.open(player)
-    }
-
-    private fun getPerPage(): Int {
-        return plugin.configYml.getStrings("categories-gui.mask.pattern")
-            .sumOf {
-                it.toCharArray().filter { it1 -> it1.equals('c', true) }.size
-            }
-    }
-
-    private fun getMaxPages(): Int {
-        val total = pass.categories.size
-        val perPage = getPerPage()
-        if (perPage <= 0) return 1
-        return ((total + perPage - 1) / perPage).coerceAtLeast(1)
     }
 
     private fun categorySlot(category: Category) =
