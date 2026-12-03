@@ -207,7 +207,7 @@ tiers-gui:
 
     close:
       enabled: true
-      # Supports both "material" (legacy) and "item" key.
+      # The item is set with the "item" key.
       # The name is set with the separate "name" key.
       item: barrier
       name: "&cClose"
@@ -486,7 +486,7 @@ quests-gui:
     # A 2 represents the second material
     # And so on, you can add up to 9.
     materials:
-      - black_stained_glass_pane name:" "
+      - black_stained_glass_pane
     pattern:
       # For this GUI, "q" represents a slot for a quest.
       # Quests are sorted in the order they are in the categories.yml file.
