@@ -1,0 +1,86 @@
+package com.exanthiax.ecobattlepass.passes.service.claim
+
+import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
+import com.exanthiax.ecobattlepass.passes.model.TierClaims
+import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.passes.service.BattlePass
+import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
+import com.exanthiax.ecobattlepass.passes.service.PremiumService
+import com.exanthiax.ecobattlepass.passes.service.progression.PassProgressStore
+import com.exanthiax.ecobattlepass.rewards.service.RewardService
+import org.bukkit.entity.Player
+
+/** Which tiers a player has claimed, and claiming them. */
+class ClaimService(
+    private val store: PassProgressStore,
+    private val premium: PremiumService,
+    private val rewards: RewardService
+) {
+    /** The claim state of the tier numbered [tier], or of the first tier above it. */
+    fun state(player: Player, pass: BattlePass, tier: Int): ReceivedTierState {
+        val passTier = pass.getTier(tier) ?: return ReceivedTierState.NOT_RECEIVED
+
+        return TierClaims.state(
+            store.receivedTiers(player, pass),
+            passTier.saveIds,
+            hasFreeRewards = passTier.hasRewards(TierType.FREE),
+            hasPremiumRewards = passTier.hasRewards(TierType.PREMIUM)
+        )
+    }
+
+    /** How many unlocked tiers still have something [player] can claim. */
+    fun claimable(player: Player, pass: BattlePass): Int {
+        val playerTier = store.tier(player, pass)
+
+        return pass.tiers.count { tier ->
+            playerTier >= tier.number && when (state(player, pass, tier.number)) {
+                ReceivedTierState.RECEIVED -> false
+                ReceivedTierState.RECEIVED_FREE -> premium.hasPremium(player, pass)
+                ReceivedTierState.RECEIVED_PREMIUM, ReceivedTierState.NOT_RECEIVED -> true
+            }
+        }
+    }
+
+    /** Claims every side of [tier] not claimed yet that [player] may have. */
+    fun claimBoth(player: Player, pass: BattlePass, tier: BattlePassTier) {
+        val received = store.receivedTiers(player, pass)
+        val claimedFree = tier.saveIds.free in received
+        val claimedPremium = tier.saveIds.premium in received
+
+        val toGrant = tier.rewards.filter { reward ->
+            premium.allows(player, pass, reward.type) &&
+                !(claimedFree && reward.type == TierType.FREE) &&
+                !(claimedPremium && reward.type == TierType.PREMIUM)
+        }
+
+        store.setReceivedTiers(
+            player,
+            pass,
+            TierClaims.afterClaimingBoth(received, tier.saveIds, premium.hasPremium(player, pass))
+        )
+
+        toGrant.forEach { rewards.grant(player, it.reward) }
+    }
+
+    fun claimPremium(player: Player, pass: BattlePass, tier: BattlePassTier) {
+        store.setReceivedTiers(
+            player,
+            pass,
+            TierClaims.afterClaimingPremium(store.receivedTiers(player, pass), tier.saveIds)
+        )
+        grantTrack(player, tier, TierType.PREMIUM)
+    }
+
+    fun claimFree(player: Player, pass: BattlePass, tier: BattlePassTier) {
+        store.setReceivedTiers(
+            player,
+            pass,
+            TierClaims.afterClaimingFree(store.receivedTiers(player, pass), tier.saveIds)
+        )
+        grantTrack(player, tier, TierType.FREE)
+    }
+
+    private fun grantTrack(player: Player, tier: BattlePassTier, type: TierType) {
+        tier.rewards.filter { it.type == type }.forEach { rewards.grant(player, it.reward) }
+    }
+}

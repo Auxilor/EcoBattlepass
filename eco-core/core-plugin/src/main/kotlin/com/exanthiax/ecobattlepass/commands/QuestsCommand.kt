@@ -1,38 +1,38 @@
 package com.exanthiax.ecobattlepass.commands
 
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.gui.CategoriesGUI
-import com.exanthiax.ecobattlepass.gui.QuestsGUI
+import com.exanthiax.ecobattlepass.display.MenuNavigation
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
-internal fun CommandBuilder<CommandSender>.questsCommand() = playerSubcommand(
-    name = "quests",
-    permission = "ecobattlepass.command.quests"
-) {
+internal fun CommandBuilder<CommandSender>.questsCommand(
+    services: CommandServices,
+    messages: CommandMessages,
+    navigation: MenuNavigation
+) = playerSubcommand(name = "quests", permission = "ecobattlepass.command.quests") {
     executes {
         if (args.isEmpty()) {
-            reject(Messages::sendQuestsUsage)
+            reject(messages::sendQuestsUsage)
         }
 
-        val pass = battlePass(0)
+        val pass = battlePass(0, services)
         val categoryId = args.getOrNull(1)
 
         if (categoryId == null) {
-            CategoriesGUI(sender, pass).open()
+            navigation.openCategories(sender, pass, false)
         } else {
-            val category = pass.categories.firstOrNull { it.id.equals(categoryId, ignoreCase = true) }
+            val category = services.categories.forPass(pass).firstOrNull { it.id.equals(categoryId, ignoreCase = true) }
                 ?: fail("invalid-category")
 
-            QuestsGUI(sender, category, wasBack = false).open()
+            navigation.openQuests(sender, category, false)
         }
     }
 
     completes {
         when (args.size) {
-            1 -> passIds()
-            2 -> BattlePasses.getByID(args[0])?.run { categories.map { it.id } }.orEmpty()
+            1 -> passIds(services)
+            2 -> services.passes.getPass(args[0])
+                ?.let { pass -> services.categories.forPass(pass).map { it.id } }
+                .orEmpty()
             else -> emptyList()
         }
     }

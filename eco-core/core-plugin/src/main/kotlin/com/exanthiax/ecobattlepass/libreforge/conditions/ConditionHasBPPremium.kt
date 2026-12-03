@@ -1,7 +1,7 @@
 package com.exanthiax.ecobattlepass.libreforge.conditions
 
-import com.exanthiax.ecobattlepass.api.hasPremium
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
+import com.exanthiax.ecobattlepass.passes.service.BattlePassService
+import com.exanthiax.ecobattlepass.passes.service.PremiumService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
@@ -13,7 +13,10 @@ import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
 
-object ConditionHasBPPremium: Condition<NoCompileData>("has_premium_battlepass") {
+class ConditionHasBPPremium(
+    private val passes: BattlePassService,
+    private val premium: PremiumService
+) : Condition<NoCompileData>("has_premium_battlepass") {
     override val description = "Passes when the player has premium access to the specified battlepass."
 
     override val categories = setOf("permission")
@@ -34,10 +37,9 @@ object ConditionHasBPPremium: Condition<NoCompileData>("has_premium_battlepass")
         holder: ProvidedHolder,
         compileData: NoCompileData
     ): Boolean {
-        val player = dispatcher.get<Player>() ?: return false
+        val player = dispatcher.get<Player>()
+        val pass = passes.getPass(config.getString("battlepass"))
 
-        val pass = BattlePasses.getByID(config.getString("battlepass")) ?: return false
-
-        return player.hasPremium(pass)
+        return player != null && pass != null && premium.hasPremium(player, pass)
     }
 }

@@ -1,13 +1,13 @@
 package com.exanthiax.ecobattlepass.libreforge.triggers
 
-import com.exanthiax.ecobattlepass.api.events.PlayerPostRewardEvent
+import com.exanthiax.ecobattlepass.api.event.PlayerPostRewardEvent
 import org.bukkit.event.EventHandler
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object TriggerBPRewardClaim: Trigger("claim_battlepass_reward") {
+object TriggerBPRewardClaim : Trigger("claim_battlepass_reward") {
     override val description = "Fires when the player claims a battlepass reward."
 
     override val categories = setOf("player")

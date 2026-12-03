@@ -1,29 +1,26 @@
 package com.exanthiax.ecobattlepass.commands
 
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
+import com.exanthiax.ecobattlepass.display.MenuNavigation
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
-/**
- * An unknown pass sends `pass-not-found` and then the usage, as before.
- */
-internal fun CommandBuilder<CommandSender>.tiersCommand() = playerSubcommand(
-    name = "tiers",
-    permission = "ecobattlepass.command.tier"
-) {
+/** An unknown pass sends `pass-not-found` and then the usage. */
+internal fun CommandBuilder<CommandSender>.tiersCommand(
+    services: CommandServices,
+    messages: CommandMessages,
+    navigation: MenuNavigation
+) = playerSubcommand(name = "tiers", permission = "ecobattlepass.command.tier") {
     executes {
-        val passId = args.firstOrNull() ?: reject(Messages::sendTiersUsage)
-        val pass = BattlePasses.getByID(passId) ?: reject { target ->
-            target.sendMessage(plugin.langYml.getMessage("pass-not-found"))
-            Messages.sendTiersUsage(target)
+        val passId = args.firstOrNull() ?: reject(messages::sendTiersUsage)
+        val pass = services.passes.getPass(passId) ?: reject { target ->
+            target.sendMessage(messages.message("pass-not-found"))
+            messages.sendTiersUsage(target)
         }
 
-        BattleTiersGUI.createAndOpen(sender, pass)
+        navigation.openTiers(sender, pass, false)
     }
 
     completes {
-        if (args.size == 1) passIds() else emptyList()
+        if (args.size == 1) passIds(services) else emptyList()
     }
 }

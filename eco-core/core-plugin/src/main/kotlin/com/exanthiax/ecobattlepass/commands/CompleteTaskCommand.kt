@@ -1,49 +1,36 @@
 package com.exanthiax.ecobattlepass.commands
 
-import com.exanthiax.ecobattlepass.api.checkCompletedQuest
-import com.exanthiax.ecobattlepass.api.hasCompletedTask
-import com.exanthiax.ecobattlepass.api.setCompletedTask
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.runOwned
 
-internal fun CommandBuilder<CommandSender>.completeTaskCommand() = subcommand(
-    name = "complete_task",
-    permission = "ecobattlepass.command.completetask"
-) {
+internal fun CommandBuilder<CommandSender>.completeTaskCommand(
+    services: CommandServices,
+    messages: CommandMessages
+) = subcommand(name = "complete_task", permission = "ecobattlepass.command.completetask") {
     executes {
         if (args.isEmpty()) {
-            reject(Messages::sendCompleteTaskUsage)
+            reject(messages::sendCompleteTaskUsage)
         }
 
         val players = players(0)
-        val pass = battlePass(1)
-        val task = task(pass, taskIds())
-        val toComplete = players.filterNot { it.hasCompletedTask(task) }
+        val pass = battlePass(1, services)
+        val task = task(services, pass, taskIds())
+        val toComplete = players.filterNot { services.tasks.isCompleted(it, task) }
 
         for (player in toComplete) {
-            player.runOwned(plugin) {
-                player.setCompletedTask(task, true)
-                player.checkCompletedQuest(task)
-            }
+            player.runOwned(plugin) { services.tasks.complete(player, task) }
         }
 
-        val message = if (toComplete.isEmpty()) Messages.getTaskAlreadyCompleted() else Messages.getCompletedTask()
+        val key = if (toComplete.isEmpty()) "task-already-completed" else "completed-task"
 
         sender.sendMessage(
-            message.replacePlaceholders(
-                player = players.first(),
-                amount = 1,
-                pass = pass,
-                task = task,
-                taskName = task.parent.name
-            ).replace(oldValue = "%playername%", newValue = displayName(players))
+            messages.format(messages.message(key), players.first(), 1, pass, task)
+                .replace(oldValue = "%playername%", newValue = displayName(players))
         )
     }
 
     completes {
-        taskCompletions()
+        taskCompletions(services)
     }
 }

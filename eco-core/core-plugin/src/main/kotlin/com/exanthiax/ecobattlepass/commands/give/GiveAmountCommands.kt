@@ -1,16 +1,14 @@
 package com.exanthiax.ecobattlepass.commands.give
 
-import com.exanthiax.ecobattlepass.api.giveExactBPExperience
-import com.exanthiax.ecobattlepass.api.giveExactBPTiers
-import com.exanthiax.ecobattlepass.battlepass.BattlePass
+import com.exanthiax.ecobattlepass.commands.CommandMessages
+import com.exanthiax.ecobattlepass.commands.CommandServices
 import com.exanthiax.ecobattlepass.commands.battlePass
 import com.exanthiax.ecobattlepass.commands.commonAmounts
 import com.exanthiax.ecobattlepass.commands.displayName
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
 import com.exanthiax.ecobattlepass.commands.passIds
 import com.exanthiax.ecobattlepass.commands.playerNamesAndAll
 import com.exanthiax.ecobattlepass.commands.players
+import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
@@ -19,60 +17,84 @@ import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_ARGS = 3
 
-/**
- * `give xp <player|all> <pass> <amount>`. A single player's sender message waits for their
- * region; for `all` it is sent once, straight away.
- */
-internal fun CommandBuilder<CommandSender>.giveXPCommand() = giveAmountCommand(
-    name = "xp",
-    parse = { it.toDoubleOrNull() },
-    given = Messages::getGivenExperience,
-    received = Messages::getReceivedExperience
-) { player, pass, amount -> player.giveExactBPExperience(pass, amount.toDouble()) }
+/** What one `give` amount subcommand parses, gives, and says. */
+private class AmountGift(
+    val name: String,
+    val parse: (String) -> Number?,
+    val givenKey: String,
+    val receivedKey: String,
+    val give: (Player, BattlePass, Number) -> Unit
+)
 
 /**
- * `give tiers <player|all> <pass> <amount>`, sent as [giveXPCommand] sends.
+ * `give xp <player|all> <pass> <amount>`. A single player's sender message waits for their region;
+ * for `all` it is sent once.
  */
-internal fun CommandBuilder<CommandSender>.giveTiersCommand() = giveAmountCommand(
-    name = "tiers",
-    parse = { it.toIntOrNull() },
-    given = Messages::getGivenTiers,
-    received = Messages::getReceivedTiers
-) { player, pass, amount -> player.giveExactBPTiers(pass, amount.toInt()) }
+internal fun CommandBuilder<CommandSender>.giveXPCommand(services: CommandServices, messages: CommandMessages) =
+    giveAmountCommand(
+        AmountGift(
+            name = "xp",
+            parse = { it.toDoubleOrNull() },
+            givenKey = "given-experience",
+            receivedKey = "received-experience"
+        ) { player, pass, amount ->
+            services.progression.giveExactXp(player, pass, amount.toDouble())
+        },
+        services,
+        messages
+    )
+
+/** `give tiers <player|all> <pass> <amount>`, sent as [giveXPCommand] sends. */
+internal fun CommandBuilder<CommandSender>.giveTiersCommand(services: CommandServices, messages: CommandMessages) =
+    giveAmountCommand(
+        AmountGift(
+            name = "tiers",
+            parse = { it.toIntOrNull() },
+            givenKey = "given-tiers",
+            receivedKey = "received-tiers"
+        ) { player, pass, amount ->
+            services.progression.giveExactTiers(player, pass, amount.toInt())
+        },
+        services,
+        messages
+    )
 
 private fun CommandBuilder<CommandSender>.giveAmountCommand(
-    name: String,
-    parse: (String) -> Number?,
-    given: () -> String,
-    received: () -> String,
-    give: (Player, BattlePass, Number) -> Unit
-) = subcommand(name = name, permission = "ecobattlepass.command.give.$name") {
+    gift: AmountGift,
+    services: CommandServices,
+    messages: CommandMessages
+) = subcommand(name = gift.name, permission = "ecobattlepass.command.give.${gift.name}") {
     executes {
         val players = players(0)
-        val pass = battlePass(1)
-        val amount = argument(index = 2, missingKey = "amount-required", invalidKey = "invalid-amount", parse = parse)
+        val pass = battlePass(1, services)
+        val amount = argument(
+            index = 2,
+            missingKey = "amount-required",
+            invalidKey = "invalid-amount",
+            parse = gift.parse
+        )
         val isAll = players.size > 1
 
         for (player in players) {
             player.runOwned(plugin) {
-                give(player, pass, amount)
-                player.sendMessage(received().replacePlaceholders(player, amount, pass))
+                gift.give(player, pass, amount)
+                player.sendMessage(messages.format(messages.message(gift.receivedKey), player, amount, pass))
 
                 if (!isAll) {
-                    sendGiven(given(), players, pass, amount)
+                    sendGiven(messages, messages.message(gift.givenKey), players, pass, amount)
                 }
             }
         }
 
         if (isAll) {
-            sendGiven(given(), players, pass, amount)
+            sendGiven(messages, messages.message(gift.givenKey), players, pass, amount)
         }
     }
 
     completes {
         when (args.size) {
             1 -> playerNamesAndAll()
-            2 -> passIds()
+            2 -> passIds(services)
             AMOUNT_ARGS -> commonAmounts
             else -> emptyList()
         }
@@ -80,13 +102,14 @@ private fun CommandBuilder<CommandSender>.giveAmountCommand(
 }
 
 private fun CommandContext<CommandSender>.sendGiven(
+    messages: CommandMessages,
     message: String,
     players: List<Player>,
     pass: BattlePass,
     amount: Number
 ) {
     sender.sendMessage(
-        message.replacePlaceholders(player = players.first(), amount = amount, pass = pass)
+        messages.format(message, players.first(), amount, pass)
             .replace(oldValue = "%playername%", newValue = displayName(players))
     )
 }

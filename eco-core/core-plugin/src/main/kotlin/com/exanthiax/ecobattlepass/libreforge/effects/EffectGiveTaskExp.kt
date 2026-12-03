@@ -1,7 +1,8 @@
 package com.exanthiax.ecobattlepass.libreforge.effects
 
-import com.exanthiax.ecobattlepass.api.giveTaskExperience
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
+import com.exanthiax.ecobattlepass.passes.service.BattlePassService
+import com.exanthiax.ecobattlepass.quests.service.category.CategoryService
+import com.exanthiax.ecobattlepass.quests.service.task.TaskProgressService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigArguments
@@ -11,7 +12,11 @@ import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectGiveTaskExp: Effect<NoCompileData>("give_battlepass_task_exp") {
+class EffectGiveTaskExp(
+    private val passes: BattlePassService,
+    private val categoryService: CategoryService,
+    private val tasks: TaskProgressService
+) : Effect<NoCompileData>("give_battlepass_task_exp") {
     override val description = "Gives the player progress towards a specific battlepass task."
 
     override val categories = setOf("economy")
@@ -41,7 +46,7 @@ object EffectGiveTaskExp: Effect<NoCompileData>("give_battlepass_task_exp") {
         require(
             "battlepass",
             "You must specify a battlepass!",
-            { passId -> BattlePasses.getByID(passId) },
+            { passId -> passes.getPass(passId) },
             { battlepass -> battlepass != null }
         )
         describe(
@@ -56,16 +61,12 @@ object EffectGiveTaskExp: Effect<NoCompileData>("give_battlepass_task_exp") {
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val amount = config.getDoubleFromExpression("amount", player)
-        val task = config.getString("task")
-        val quest = config.getString("quest")
-        val pass = BattlePasses.getByID(config.getString("battlepass")) ?: return false
+        val pass = passes.getPass(config.getString("battlepass")) ?: return false
+        val task = categoryService.findQuest(pass, config.getString("quest"))
+            ?.run { tasks.firstOrNull { it.id.equals(config.getString("task"), true) } }
+            ?: return false
 
-        val activeQuest = pass.getActiveQuest(quest) ?: return false
-
-        val activeTask = activeQuest.tasks.firstOrNull { it.parent.id.equals(task, true) } ?: return false
-
-        player.giveTaskExperience(activeTask, amount)
+        tasks.giveXp(player, task, config.getDoubleFromExpression("amount", player))
 
         return true
     }

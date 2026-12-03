@@ -1,9 +1,7 @@
 package com.exanthiax.ecobattlepass.libreforge.effects
 
-import com.exanthiax.ecobattlepass.api.events.PlayerTierLevelUpEvent
-import com.exanthiax.ecobattlepass.api.setTier
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
-import org.bukkit.Bukkit
+import com.exanthiax.ecobattlepass.passes.service.BattlePassService
+import com.exanthiax.ecobattlepass.passes.service.progression.ProgressionService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigArguments
@@ -13,7 +11,10 @@ import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectSetBPTier: Effect<NoCompileData>("set_battlepass_tier") {
+class EffectSetBPTier(
+    private val passes: BattlePassService,
+    private val progression: ProgressionService
+) : Effect<NoCompileData>("set_battlepass_tier") {
     override val description = "Sets the player's battlepass tier to the given value."
 
     override val categories = setOf("economy")
@@ -29,7 +30,7 @@ object EffectSetBPTier: Effect<NoCompileData>("set_battlepass_tier") {
         require(
             "battlepass",
             "You must specify a battlepass!",
-            { passId -> BattlePasses.getByID(passId) },
+            { passId -> passes.getPass(passId) },
             { battlepass -> battlepass != null }
         )
         describe(
@@ -44,18 +45,8 @@ object EffectSetBPTier: Effect<NoCompileData>("set_battlepass_tier") {
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val amount = config.getIntFromExpression("tier", player)
-        val pass = BattlePasses.getByID(config.getString("battlepass")) ?: return false
+        val pass = passes.getPass(config.getString("battlepass")) ?: return false
 
-        val event = PlayerTierLevelUpEvent(player, pass, amount)
-
-        Bukkit.getPluginManager().callEvent(event)
-
-        if (!event.isCancelled) {
-            player.setTier(pass, amount)
-            return true
-        }
-
-        return false
+        return progression.setTier(player, pass, config.getIntFromExpression("tier", player))
     }
 }

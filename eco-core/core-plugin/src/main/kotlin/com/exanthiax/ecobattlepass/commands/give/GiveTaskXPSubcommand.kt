@@ -1,10 +1,9 @@
 package com.exanthiax.ecobattlepass.commands.give
 
-import com.exanthiax.ecobattlepass.api.giveTaskExperience
+import com.exanthiax.ecobattlepass.commands.CommandMessages
+import com.exanthiax.ecobattlepass.commands.CommandServices
 import com.exanthiax.ecobattlepass.commands.battlePass
 import com.exanthiax.ecobattlepass.commands.commonAmounts
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.commands.helpers.replacePlaceholders
 import com.exanthiax.ecobattlepass.commands.players
 import com.exanthiax.ecobattlepass.commands.task
 import com.exanthiax.ecobattlepass.commands.taskCompletions
@@ -15,34 +14,32 @@ import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_INDEX = 5
 
-internal fun CommandBuilder<CommandSender>.giveTaskXPCommand() = subcommand(
-    name = "taskxp",
-    permission = "ecobattlepass.command.give.taskxp"
-) {
+internal fun CommandBuilder<CommandSender>.giveTaskXPCommand(
+    services: CommandServices,
+    messages: CommandMessages
+) = subcommand(name = "taskxp", permission = "ecobattlepass.command.give.taskxp") {
     executes {
         val players = players(0)
-        val pass = battlePass(1)
+        val pass = battlePass(1, services)
         val ids = taskIds()
         val amountArg = argument(AMOUNT_INDEX, "amount-required")
-        val task = task(pass, ids)
+        val task = task(services, pass, ids)
         val amount = amountArg.toDoubleOrNull() ?: fail("invalid-amount")
 
         for (player in players) {
             player.runOwned(plugin) {
-                player.giveTaskExperience(task, amount)
+                services.tasks.giveXp(player, task, amount)
 
-                val given = Messages.getGivenTaskProgress()
-                    .replacePlaceholders(player, amount, pass, task, task.parent.name)
-                val received = Messages.getReceivedTaskProgress()
-                    .replacePlaceholders(player, amount, pass, task, task.parent.name)
+                val given = messages.message("given-task-progress")
+                val received = messages.message("received-task-progress")
 
-                sender.sendMessage(given)
-                player.sendMessage(received)
+                sender.sendMessage(messages.format(given, player, amount, pass, task))
+                player.sendMessage(messages.format(received, player, amount, pass, task))
             }
         }
     }
 
     completes {
-        if (args.size == AMOUNT_INDEX + 1) commonAmounts else taskCompletions()
+        if (args.size == AMOUNT_INDEX + 1) commonAmounts else taskCompletions(services)
     }
 }
