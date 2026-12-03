@@ -1,43 +1,26 @@
 package com.exanthiax.ecobattlepass.commands
 
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
-import com.exanthiax.ecobattlepass.commands.helpers.Messages
-import com.exanthiax.ecobattlepass.commands.helpers.resolveBattlePass
-import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
-import com.exanthiax.ecobattlepass.plugin
-import com.willfp.eco.core.command.impl.PluginCommand
+import com.exanthiax.ecobattlepass.display.MenuNavigation
 import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
-import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandBuilder
 
-object TiersCommand : PluginCommand(
-    plugin,
-    "tiers",
-    "ecobattlepass.command.tier",
-    true
-) {
-    override fun onExecute(sender: Player, args: MutableList<String>) {
-        if (args.isEmpty()) {
-            Messages.sendTiersUsage(sender)
-            return
+/** An unknown pass sends `pass-not-found` and then the usage. */
+internal fun CommandBuilder<CommandSender>.tiersCommand(
+    services: CommandServices,
+    messages: CommandMessages,
+    navigation: MenuNavigation
+) = playerSubcommand(name = "tiers", permission = "ecobattlepass.command.tier") {
+    executes {
+        val passId = args.firstOrNull() ?: reject(messages::sendTiersUsage)
+        val pass = services.passes.getPass(passId) ?: reject { target ->
+            target.sendMessage(messages.message("pass-not-found"))
+            messages.sendTiersUsage(target)
         }
 
-        val pass = (sender as CommandSender).resolveBattlePass(args.getOrNull(0)) ?: run {
-            Messages.sendTiersUsage(sender)
-            return
-        }
-
-        BattleTiersGUI.createAndOpen(sender, pass)
+        navigation.openTiers(sender, pass, false)
     }
 
-    override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
-        return when (args.size) {
-            1 -> StringUtil.copyPartialMatches(
-                args[0],
-                BattlePasses.values().map { it.id },
-                mutableListOf()
-            )
-            else -> emptyList()
-        }
+    completes {
+        if (args.size == 1) passIds(services) else emptyList()
     }
 }

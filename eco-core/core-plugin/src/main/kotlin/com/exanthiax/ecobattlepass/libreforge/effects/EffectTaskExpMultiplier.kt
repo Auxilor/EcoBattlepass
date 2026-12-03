@@ -1,16 +1,20 @@
 package com.exanthiax.ecobattlepass.libreforge.effects
 
-import com.exanthiax.ecobattlepass.api.events.PlayerTaskExpGainEvent
-import com.exanthiax.ecobattlepass.tasks.BattleTask
-import com.exanthiax.ecobattlepass.tasks.BattleTasks
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.arguments
-import com.willfp.libreforge.effects.templates.MultiMultiplierEffect
-import com.willfp.libreforge.toDispatcher
+import com.exanthiax.ecobattlepass.api.event.PlayerTaskExpGainEvent
+import com.exanthiax.ecobattlepass.quests.service.task.ActiveTask
+import com.exanthiax.ecobattlepass.quests.service.task.BattleTask
+import com.exanthiax.ecobattlepass.quests.service.task.BattleTaskService
 import org.bukkit.event.EventHandler
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.arguments
+import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.rules.effect.MultiMultiplierEffect
 
-object EffectTaskExpMultiplier : MultiMultiplierEffect<BattleTask>("battlepass_task_xp_multiplier") {
+class EffectTaskExpMultiplier(
+    private val tasks: BattleTaskService
+) : MultiMultiplierEffect<BattleTask>("battlepass_task_xp_multiplier") {
     override val description = "Multiplies task XP earned for one or all battlepass tasks while the holder is active."
+
     override val categories = setOf("economy")
 
     override val arguments = arguments {
@@ -29,18 +33,14 @@ object EffectTaskExpMultiplier : MultiMultiplierEffect<BattleTask>("battlepass_t
 
     override val key = "tasks"
 
-    override fun getElement(key: String): BattleTask? {
-        return BattleTasks.getByID(key)
-    }
+    override fun getElement(key: String): BattleTask? = tasks.getTask(key)
 
-    override fun getAllElements(): Collection<BattleTask> {
-        return BattleTasks.values()
-    }
+    override fun getAllElements(): Collection<BattleTask> = tasks.getTasks()
 
     @EventHandler(ignoreCancelled = true)
     fun handle(event: PlayerTaskExpGainEvent) {
-        val player = event.player
+        val task = event.task as? ActiveTask ?: return
 
-        event.setAmount(event.getAmount() * getMultiplier(player.toDispatcher(), event.task.parent))
+        event.amount *= getMultiplier(event.player.toDispatcher(), task.definition)
     }
 }

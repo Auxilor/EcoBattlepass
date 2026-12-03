@@ -1,13 +1,13 @@
 package com.exanthiax.ecobattlepass.libreforge.triggers
 
-import com.exanthiax.ecobattlepass.api.events.PlayerTaskCompleteEvent
-import com.willfp.libreforge.toDispatcher
-import com.willfp.libreforge.triggers.Trigger
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
+import com.exanthiax.ecobattlepass.api.event.PlayerTaskCompleteEvent
 import org.bukkit.event.EventHandler
+import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.rules.trigger.Trigger
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
-object TriggerBPTaskComplete: Trigger("complete_battlepass_task") {
+object TriggerBPTaskComplete : Trigger("complete_battlepass_task") {
     override val description = "Fires when the player completes a battlepass task."
 
     override val categories = setOf("player")
@@ -29,7 +29,7 @@ object TriggerBPTaskComplete: Trigger("complete_battlepass_task") {
             TriggerData(
                 dispatcher = event.player.toDispatcher(),
                 player = event.player,
-                text = event.task.parent.id,
+                text = event.task.id,
                 event = event
             )
         )

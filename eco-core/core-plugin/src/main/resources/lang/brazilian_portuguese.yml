@@ -1,0 +1,280 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "Recarregado em %time%ms! %count% passes de batalha carregados."
+  invalid-command: "&cSubcomando desconhecido!"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser executado por um jogador"
+  tier-up: "&7Você subiu para o nível &a%tier%&7."
+  quest-complete: "&7Você concluiu a missão &a%quest%&7."
+  reward-claim: "&7Você recebeu a recompensa &a%reward%&7."
+  premium-required: "&cVocê precisa do &6%pass% &cpremium para resgatar &a%reward%&c!"
+  # Command input errors
+  player-required: "&cVocê precisa especificar um jogador!"
+  player-not-found: "&cJogador não encontrado!"
+  pass-required: "&cVocê precisa especificar um passe de batalha!"
+  pass-not-found: "&cPasse de batalha inválido!"
+  amount-required: "&cVocê precisa especificar uma quantidade!"
+  invalid-amount: "&cQuantidade inválida!"
+  category-required: "&cVocê precisa especificar uma categoria!"
+  quest-required: "&cVocê precisa especificar uma missão!"
+  task-required: "&cVocê precisa especificar uma tarefa!"
+  invalid-category: "&cCategoria inválida!"
+  invalid-quest: "&cMissão inválida!"
+  invalid-task: "&cTarefa inválida!"
+  # Success Messages
+  given-experience: "&7&b%amount%&7 de experiência de &r%pass% &7dada a &6%playername%&7."
+  received-experience: "&7Você recebeu &b%amount%&7 de experiência de &r%pass%&7."
+  given-tiers: "&7&b%amount%&7 nível(is) de &r%pass% &7dado(s) a &6%playername%&7."
+  received-tiers: "&7Você recebeu &b%amount%&7 nível(is) de &r%pass%&7."
+  given-task-progress: "&7&b%amount%&7 de progresso na tarefa &e%task%&7 de &r%pass% &7dado a &6%playername%&7."
+  received-task-progress: "&7Você recebeu &b%amount%&7 de progresso na tarefa &e%task%&7 de &r%pass%&7."
+  reset-player: "&7Dados do passe &r%pass% &7reiniciados para o jogador &6%playername%&7."
+  reset-task: "&7Tarefa '&e%task%&7' de &r%pass% &7reiniciada para &6%playername%&7."
+  premium-given: "&7&6%pass% &7premium dado ao jogador &6%playername%&7."
+  premium-removed: "&7&6%pass% &7premium removido do jogador &6%playername%&7."
+  already-premium: "&cO jogador &6%playername% &cjá tem o &6%pass%&c premium!"
+  not-premium: "&cO jogador &6%playername% &cnão tem o &6%pass%&c premium!"
+  premium-unlocked: "&7Você desbloqueou o &6%pass%&7 premium!"
+  premium-revoked: "&7Seu &6%pass% &7premium foi revogado."
+  premium-broadcast: "&b%playername% &7desbloqueou o &6%pass%&7 premium!"
+  completed-task: "&7Tarefa '&e%task%&7' de &r%pass% &7concluída para &6%playername%&7."
+  task-already-completed: "&eA tarefa %task% de %pass% já está concluída para %playername%."
+  # Claim command errors
+  tier-not-found: "&cNível %tier% não encontrado!"
+  tier-not-unlocked: "&cVocê ainda não desbloqueou o nível &a%tier%&7!"
+  tier-already-claimed: "&cVocê já resgatou todas as recompensas do nível &a%tier%&7!"
+  no-rewards-to-claim: "&cVocê não tem recompensas para resgatar!"
+  claim-no-premium: "&cVocê não tem acesso premium para resgatar recompensas premium!"
+  # Claim command success
+  claim-all-success: "&7Recompensas resgatadas de &a%count%&7 nível(is)."
+
+
+pass-type:
+  free: "&9Grátis"
+  premium: "&6Premium"
+
+"yes": "&aSim"
+"no": "&cNão"
+infinity: "∞"
+category-expired: "&cCategoria expirada"
+category-in-progress: "&aCategoria desbloqueada"
+season-finished: "&cEncerrada"
+season-not-started: "&eem breve"
+waiting-for-week: "&eAguardando..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fd"
+      hours: "&6%value%&fh"
+      minutes: "&6%value%&fm"
+      seconds: "&6%value%&fs"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aNíveis"
+          lore:
+            - ""
+            - "&aClique esquerdo &7para ver seu"
+            - "&7progresso no passe de batalha"
+            - "&7e resgatar recompensas"
+            - ""
+            - "&7Nível: &a%tier%"
+            - "&7XP: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7Progresso: &a%percentage_progress%%"
+            - "&7Níveis resgatáveis: &a%claimable_tiers%"
+        quests:
+          name: "&6Missões"
+          lore:
+            - ""
+            - "&6Clique esquerdo &7para ver"
+            - "&7todas as missões disponíveis"
+            - "&7e seu progresso"
+            - ""
+        close:
+          name: "&cFechar"
+    tiers-gui:
+      title: "EcoBattlepass: Níveis (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          name:
+            active: "&aPágina anterior"
+            inactive: "&7Não há mais páginas"
+        next-page:
+          name:
+            active: "&aPróxima página"
+            inactive: "&7Não há mais páginas"
+        close:
+          name: "&cFechar"
+        empty-rewards-format: "&8&oNenhuma recompensa neste nível!"
+        unlocked-free:
+          name: "&aNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%free-rewards%"
+            - "&7Nível premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aRESGATAR"
+        unlocked:
+          name: "&aNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%free-rewards%"
+            - "&7Nível premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aRESGATAR"
+        premium-required:
+          name: "&aNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%claimed-free-rewards%"
+            - "&7Nível premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&6COMPRE O PASSE DE BATALHA PARA RESGATAR AS RECOMPENSAS PREMIUM"
+        in-progress:
+          name: "&eNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%free-rewards%"
+            - "&7Nível premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fXP"
+        locked:
+          name: "&cNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%free-rewards%"
+            - "&7Nível premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&cBLOQUEADO"
+        claimed:
+          name: "&aNível %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nível grátis:"
+            - "%claimed-free-rewards%"
+            - "&7Nível premium:"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aRESGATADO"
+        free-track:
+          unlocked:
+            name: "&aNível grátis %tier_numeral%"
+            lore:
+              - "&7Recompensas grátis:"
+              - "%free-rewards%"
+              - ""
+              - "&aRESGATAR"
+          locked:
+            name: "&cNível grátis %tier_numeral%"
+            lore:
+              - "&7Recompensas grátis:"
+              - "%free-rewards%"
+              - ""
+              - "&cBLOQUEADO"
+          in-progress:
+            name: "&eNível grátis %tier_numeral%"
+            lore:
+              - "&7Recompensas grátis:"
+              - "%free-rewards%"
+              - ""
+              - "&fProgresso:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aNível grátis %tier_numeral%"
+            lore:
+              - "&7Recompensas grátis:"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aRESGATADO"
+        premium-track:
+          unlocked:
+            name: "&bNível premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&aRESGATAR"
+          premium-required:
+            name: "&6Nível premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&6COMPRE O PASSE DE BATALHA PARA RESGATAR"
+          locked:
+            name: "&cNível premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&cBLOQUEADO"
+          in-progress:
+            name: "&eNível premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&fProgresso:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aNível premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aRESGATADO"
+    categories-gui:
+      title: "&8Categorias: %page%/%max_page%"
+      buttons:
+        next-page:
+          name:
+            active: "&aPróxima página"
+        prev-page:
+          name:
+            active: "&aPágina anterior"
+        close:
+          name: "&cFechar"
+    quests-gui:
+      buttons:
+        next-page:
+          name:
+            active: "&aPróxima página"
+        prev-page:
+          name:
+            active: "&aPágina anterior"
+        close:
+          name: "&cFechar"
+    quests-icon:
+      timer-format:
+        start: "Começa em %time%"
+        end: "Termina em %time%"
+        reset: "Reinicia em %time%"
+        none: "Missão única (não termina nem reinicia)"

@@ -1,23 +1,21 @@
 package com.exanthiax.ecobattlepass.libreforge.filters
 
-import com.exanthiax.ecobattlepass.api.events.PlayerPostRewardEvent
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.eco.util.containsIgnoreCase
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.filters.Filter
-import com.willfp.libreforge.triggers.TriggerData
+import com.exanthiax.ecobattlepass.api.event.PlayerPostRewardEvent
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.filter.Filter
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.ui.text.containsIgnoreCase
 
-object FilterReward: Filter<NoCompileData, Collection<String>>("battlepass_reward") {
+object FilterReward : Filter<NoCompileData, Collection<String>>("battlepass_reward") {
     override val description = "Matches when the claimed reward's ID is in the given list."
 
     override val categories = setOf("meta")
 
     override val valueType = ArgType.STRING_LIST
 
-    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> {
-        return config.getStrings(key)
-    }
+    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> = config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
         val event = data.event as? PlayerPostRewardEvent ?: return false

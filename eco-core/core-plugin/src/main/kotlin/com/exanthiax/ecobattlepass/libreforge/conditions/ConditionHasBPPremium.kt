@@ -1,19 +1,22 @@
 package com.exanthiax.ecobattlepass.libreforge.conditions
 
-import com.exanthiax.ecobattlepass.api.hasPremium
-import com.exanthiax.ecobattlepass.battlepass.BattlePasses
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.ConfigArguments
-import com.willfp.libreforge.Dispatcher
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.ProvidedHolder
-import com.willfp.libreforge.arguments
-import com.willfp.libreforge.conditions.Condition
-import com.willfp.libreforge.get
+import com.exanthiax.ecobattlepass.passes.service.BattlePassService
+import com.exanthiax.ecobattlepass.passes.service.PremiumService
 import org.bukkit.entity.Player
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.ConfigArguments
+import wiki.ecohub.config.arguments
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.condition.Condition
+import wiki.ecohub.rules.holder.Dispatcher
+import wiki.ecohub.rules.holder.ProvidedHolder
+import wiki.ecohub.rules.holder.get
 
-object ConditionHasBPPremium: Condition<NoCompileData>("has_premium_battlepass") {
+class ConditionHasBPPremium(
+    private val passes: BattlePassService,
+    private val premium: PremiumService
+) : Condition<NoCompileData>("has_premium_battlepass") {
     override val description = "Passes when the player has premium access to the specified battlepass."
 
     override val categories = setOf("permission")
@@ -34,10 +37,9 @@ object ConditionHasBPPremium: Condition<NoCompileData>("has_premium_battlepass")
         holder: ProvidedHolder,
         compileData: NoCompileData
     ): Boolean {
-        val player = dispatcher.get<Player>() ?: return false
+        val player = dispatcher.get<Player>()
+        val pass = passes.getPass(config.getString("battlepass"))
 
-        val pass = BattlePasses.getByID(config.getString("battlepass")) ?: return false
-
-        return player.hasPremium(pass)
+        return player != null && pass != null && premium.hasPremium(player, pass)
     }
 }

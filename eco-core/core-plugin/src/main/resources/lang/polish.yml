@@ -1,0 +1,280 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "Przeładowano w %time%ms! Załadowano karnety bojowe: %count%."
+  invalid-command: "&cNieznana podkomenda!"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTę komendę może wykonać tylko gracz"
+  tier-up: "&7Awansowałeś na poziom &a%tier%&7."
+  quest-complete: "&7Ukończyłeś zadanie &a%quest%&7."
+  reward-claim: "&7Otrzymałeś nagrodę &a%reward%&7."
+  premium-required: "&cPotrzebujesz &6%pass% &cpremium, aby odebrać &a%reward%&c!"
+  # Command input errors
+  player-required: "&cMusisz podać gracza!"
+  player-not-found: "&cNie znaleziono gracza!"
+  pass-required: "&cMusisz podać karnet bojowy!"
+  pass-not-found: "&cNieprawidłowy karnet bojowy!"
+  amount-required: "&cMusisz podać ilość!"
+  invalid-amount: "&cNieprawidłowa ilość!"
+  category-required: "&cMusisz podać kategorię!"
+  quest-required: "&cMusisz podać zadanie!"
+  task-required: "&cMusisz podać cel!"
+  invalid-category: "&cNieprawidłowa kategoria!"
+  invalid-quest: "&cNieprawidłowe zadanie!"
+  invalid-task: "&cNieprawidłowy cel!"
+  # Success Messages
+  given-experience: "&7Dano &b%amount%&7 doświadczenia &r%pass% &7graczowi &6%playername%&7."
+  received-experience: "&7Otrzymałeś &b%amount%&7 doświadczenia &r%pass%&7."
+  given-tiers: "&7Dano &b%amount%&7 poziom(ów) &r%pass% &7graczowi &6%playername%&7."
+  received-tiers: "&7Otrzymałeś &b%amount%&7 poziom(ów) &r%pass%&7."
+  given-task-progress: "&7Dano &b%amount%&7 postępu w celu &e%task%&7 w &r%pass% &7graczowi &6%playername%&7."
+  received-task-progress: "&7Otrzymałeś &b%amount%&7 postępu w celu &e%task%&7 w &r%pass%&7."
+  reset-player: "&7Zresetowano dane karnetu &r%pass% &7gracza &6%playername%&7."
+  reset-task: "&7Zresetowano cel '&e%task%&7' w &r%pass% &7dla &6%playername%&7."
+  premium-given: "&7Nadano &6%pass% &7premium graczowi &6%playername%&7."
+  premium-removed: "&7Odebrano &6%pass% &7premium graczowi &6%playername%&7."
+  already-premium: "&cGracz &6%playername% &cma już &6%pass%&c premium!"
+  not-premium: "&cGracz &6%playername% &cnie ma &6%pass%&c premium!"
+  premium-unlocked: "&7Odblokowałeś &6%pass%&7 premium!"
+  premium-revoked: "&7Twój &6%pass% &7premium został odebrany."
+  premium-broadcast: "&b%playername% &7odblokował &6%pass%&7 premium!"
+  completed-task: "&7Ukończono cel '&e%task%&7' w &r%pass% &7dla &6%playername%&7."
+  task-already-completed: "&eCel %task% w %pass% jest już ukończony dla %playername%."
+  # Claim command errors
+  tier-not-found: "&cNie znaleziono poziomu %tier%!"
+  tier-not-unlocked: "&cNie odblokowałeś jeszcze poziomu &a%tier%&7!"
+  tier-already-claimed: "&cOdebrałeś już wszystkie nagrody z poziomu &a%tier%&7!"
+  no-rewards-to-claim: "&cNie masz nagród do odebrania!"
+  claim-no-premium: "&cNie masz dostępu premium, aby odebrać nagrody premium!"
+  # Claim command success
+  claim-all-success: "&7Odebrano nagrody z poziomów: &a%count%&7."
+
+
+pass-type:
+  free: "&9Darmowy"
+  premium: "&6Premium"
+
+"yes": "&aTak"
+"no": "&cNie"
+infinity: "∞"
+category-expired: "&cKategoria wygasła"
+category-in-progress: "&aKategoria odblokowana"
+season-finished: "&cZakończony"
+season-not-started: "&ewkrótce"
+waiting-for-week: "&eOczekiwanie..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fd"
+      hours: "&6%value%&fh"
+      minutes: "&6%value%&fm"
+      seconds: "&6%value%&fs"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aPoziomy"
+          lore:
+            - ""
+            - "&aLPM&7, aby zobaczyć swój"
+            - "&7postęp w karnecie bojowym"
+            - "&7i odebrać nagrody"
+            - ""
+            - "&7Poziom: &a%tier%"
+            - "&7XP: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7Postęp: &a%percentage_progress%%"
+            - "&7Poziomy do odebrania: &a%claimable_tiers%"
+        quests:
+          name: "&6Zadania"
+          lore:
+            - ""
+            - "&6LPM&7, aby zobaczyć"
+            - "&7wszystkie dostępne zadania"
+            - "&7i swój postęp"
+            - ""
+        close:
+          name: "&cZamknij"
+    tiers-gui:
+      title: "EcoBattlepass: Poziomy (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          name:
+            active: "&aPoprzednia strona"
+            inactive: "&7Brak kolejnych stron"
+        next-page:
+          name:
+            active: "&aNastępna strona"
+            inactive: "&7Brak kolejnych stron"
+        close:
+          name: "&cZamknij"
+        empty-rewards-format: "&8&oBrak nagród na tym poziomie!"
+        unlocked-free:
+          name: "&aPoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%free-rewards%"
+            - "&7Poziom premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aODBIERZ"
+        unlocked:
+          name: "&aPoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%free-rewards%"
+            - "&7Poziom premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aODBIERZ"
+        premium-required:
+          name: "&aPoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%claimed-free-rewards%"
+            - "&7Poziom premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&6KUP KARNET BOJOWY, ABY ODEBRAĆ NAGRODY PREMIUM"
+        in-progress:
+          name: "&ePoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%free-rewards%"
+            - "&7Poziom premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&fPostęp:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fXP"
+        locked:
+          name: "&cPoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%free-rewards%"
+            - "&7Poziom premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&cZABLOKOWANY"
+        claimed:
+          name: "&aPoziom %tier_numeral%"
+          lore:
+            - "&7Nagrody:"
+            - "&7Darmowy poziom:"
+            - "%claimed-free-rewards%"
+            - "&7Poziom premium:"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aODEBRANO"
+        free-track:
+          unlocked:
+            name: "&aDarmowy poziom %tier_numeral%"
+            lore:
+              - "&7Darmowe nagrody:"
+              - "%free-rewards%"
+              - ""
+              - "&aODBIERZ"
+          locked:
+            name: "&cDarmowy poziom %tier_numeral%"
+            lore:
+              - "&7Darmowe nagrody:"
+              - "%free-rewards%"
+              - ""
+              - "&cZABLOKOWANY"
+          in-progress:
+            name: "&eDarmowy poziom %tier_numeral%"
+            lore:
+              - "&7Darmowe nagrody:"
+              - "%free-rewards%"
+              - ""
+              - "&fPostęp:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aDarmowy poziom %tier_numeral%"
+            lore:
+              - "&7Darmowe nagrody:"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aODEBRANO"
+        premium-track:
+          unlocked:
+            name: "&bPoziom premium %tier_numeral%"
+            lore:
+              - "&7Nagrody premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&aODBIERZ"
+          premium-required:
+            name: "&6Poziom premium %tier_numeral%"
+            lore:
+              - "&7Nagrody premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&6KUP KARNET BOJOWY, ABY ODEBRAĆ"
+          locked:
+            name: "&cPoziom premium %tier_numeral%"
+            lore:
+              - "&7Nagrody premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&cZABLOKOWANY"
+          in-progress:
+            name: "&ePoziom premium %tier_numeral%"
+            lore:
+              - "&7Nagrody premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&fPostęp:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aPoziom premium %tier_numeral%"
+            lore:
+              - "&7Nagrody premium:"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aODEBRANO"
+    categories-gui:
+      title: "&8Kategorie: %page%/%max_page%"
+      buttons:
+        next-page:
+          name:
+            active: "&aNastępna strona"
+        prev-page:
+          name:
+            active: "&aPoprzednia strona"
+        close:
+          name: "&cZamknij"
+    quests-gui:
+      buttons:
+        next-page:
+          name:
+            active: "&aNastępna strona"
+        prev-page:
+          name:
+            active: "&aPoprzednia strona"
+        close:
+          name: "&cZamknij"
+    quests-icon:
+      timer-format:
+        start: "Start za %time%"
+        end: "Koniec za %time%"
+        reset: "Reset za %time%"
+        none: "Zadanie jednorazowe (nie kończy się ani nie resetuje)"

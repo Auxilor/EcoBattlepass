@@ -1,6 +1,6 @@
 display:
   item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE1MWNkNTkxNDJlYTc5NzU3M2EyZmZjZTY5NTE4YTJiNGM2OTQwZDc5MGU3OGEyZWU4NTA0MTYzNTAwZDFkOSJ9fX0=
-  display-name: 'Daily Quest'
+  name: 'Daily Quest'
   description: [ ]
 
 battlepass-points: 250
