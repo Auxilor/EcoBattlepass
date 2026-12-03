@@ -70,12 +70,10 @@ object BattlePassGUI {
             // Custom slots — supports name as separate key
             for (slotConfig in plugin.configYml.getSubsections("battlepass-gui.buttons.custom-slots")) {
                 val resolved = slotConfig.clone().apply {
-                    val nameKey = getStringOrNull("name")
-                    val itemStr = getString("item").withBattlePassPlaceholders()
-                    val formattedName = nameKey?.withBattlePassPlaceholders()?.let { " name:\"$it\"" } ?: ""
-                    val finalItemStr = if (!itemStr.contains("name:")) "$itemStr$formattedName" else itemStr
-
-                    this["item"] = finalItemStr
+                    this["item"] = getString("item").withBattlePassPlaceholders()
+                    if (has("name")) {
+                        this["name"] = getString("name").withBattlePassPlaceholders()
+                    }
                     this["lore"] = getStrings("lore").map { it.withBattlePassPlaceholders() }
                     listOf("left-click", "right-click", "shift-left-click", "shift-right-click").forEach { click ->
                         if (this.has(click)) {

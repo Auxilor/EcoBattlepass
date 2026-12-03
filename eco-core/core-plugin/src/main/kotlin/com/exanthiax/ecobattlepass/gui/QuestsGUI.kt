@@ -105,12 +105,9 @@ class QuestsGUI(
 
                     for (slotConfig in plugin.configYml.getSubsections("quests-gui.buttons.custom-slots")) {
                         val resolved = slotConfig.clone().apply {
-                            val nameKey = getStringOrNull("name")
-                            val itemStr = getString("item").withCategoryPlaceholders()
-                            if (nameKey != null && !itemStr.contains("name:")) {
-                                this["item"] = "$itemStr name:\"${nameKey.withCategoryPlaceholders()}\""
-                            } else {
-                                this["item"] = itemStr
+                            this["item"] = getString("item").withCategoryPlaceholders()
+                            if (has("name")) {
+                                this["name"] = getString("name").withCategoryPlaceholders()
                             }
                             this["lore"] = getStrings("lore").map { it.withCategoryPlaceholders() }
                             listOf("left-click", "right-click", "shift-left-click", "shift-right-click").forEach { click ->

@@ -99,12 +99,9 @@ class CategoriesGUI(
 
                     for (slotConfig in plugin.configYml.getSubsections("categories-gui.buttons.custom-slots")) {
                         val resolved = slotConfig.clone().apply {
-                            val nameKey = getStringOrNull("name")
-                            val itemStr = getString("item").withBattlePassPlaceholders()
-                            if (nameKey != null && !itemStr.contains("name:")) {
-                                this["item"] = "$itemStr name:\"${nameKey.withBattlePassPlaceholders()}\""
-                            } else {
-                                this["item"] = itemStr
+                            this["item"] = getString("item").withBattlePassPlaceholders()
+                            if (has("name")) {
+                                this["name"] = getString("name").withBattlePassPlaceholders()
                             }
                             this["lore"] = getStrings("lore").map { it.withBattlePassPlaceholders() }
                             listOf("left-click", "right-click", "shift-left-click", "shift-right-click").forEach { click ->

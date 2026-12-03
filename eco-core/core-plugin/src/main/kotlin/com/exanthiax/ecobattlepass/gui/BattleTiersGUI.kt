@@ -177,12 +177,9 @@ object BattleTiersGUI {
 
             for (slotConfig in plugin.configYml.getSubsections("tiers-gui.buttons.custom-slots")) {
                 val resolved = slotConfig.clone().apply {
-                    val itemStr = getString("item").withBattlePassPlaceholders()
-                    val nameStr = getStringOrNull("name")
-                    if (nameStr != null && !itemStr.lowercase().contains("name:")) {
-                        this["item"] = "$itemStr name:\"${nameStr.withBattlePassPlaceholders()}\""
-                    } else {
-                        this["item"] = itemStr
+                    this["item"] = getString("item").withBattlePassPlaceholders()
+                    if (has("name")) {
+                        this["name"] = getString("name").withBattlePassPlaceholders()
                     }
                     this["lore"] = getStrings("lore").map { it.withBattlePassPlaceholders() }
                     listOf("left-click", "right-click", "shift-left-click", "shift-right-click").forEach { click ->

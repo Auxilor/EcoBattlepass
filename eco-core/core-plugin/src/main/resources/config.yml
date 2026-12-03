@@ -45,7 +45,7 @@ battlepass-gui:
   buttons:
     tiers:
       # Supports PlaceholderAPI placeholders, resolved per-player at display time. Examples:
-      # item: player_head name:%player_name%         # Player's own head
+      # item: player_head head:%player_name%         # Player's own head
       # item: diamond_sword                          # A simple item
       item: lime_stained_glass_pane
       name: "&aTiers"
@@ -208,7 +208,7 @@ tiers-gui:
     close:
       enabled: true
       # Supports both "material" (legacy) and "item" key.
-      # Also supports separate "name" key or inline name in item string.
+      # The name is set with the separate "name" key.
       item: barrier
       name: "&cClose"
       location:
@@ -431,9 +431,10 @@ categories-gui:
     next-page:
       item:
         active: orange_stained_glass_pane
-        inactive: gray_stained_glass_pane name:""
+        inactive: gray_stained_glass_pane
       name:
         active: "&aNext page"
+        inactive: ""
       lore:
         active: []
         inactive: []
@@ -444,9 +445,10 @@ categories-gui:
     prev-page:
       item:
         active: orange_stained_glass_pane
-        inactive: gray_stained_glass_pane name:""
+        inactive: gray_stained_glass_pane
       name:
         active: "&aPrevious page"
+        inactive: ""
       lore:
         active: []
         inactive: []
@@ -498,9 +500,10 @@ quests-gui:
     next-page:
       item:
         active: orange_stained_glass_pane
-        inactive: black_stained_glass_pane name:" "
+        inactive: black_stained_glass_pane
       name:
         active: "&aNext page"
+        inactive: " "
       lore:
         active: []
         inactive: []
@@ -511,9 +514,10 @@ quests-gui:
     prev-page:
       item:
         active: orange_stained_glass_pane
-        inactive: black_stained_glass_pane name:" "
+        inactive: black_stained_glass_pane
       name:
         active: "&aPrevious page"
+        inactive: " "
       lore:
         active: []
         inactive: []
