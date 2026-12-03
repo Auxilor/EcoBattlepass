@@ -8,7 +8,7 @@ A **quest** is a goal a player works toward inside a category. Each quest is one
 ## Quick start
 
 1. Open the `/plugins/EcoBattlepass/quests/` folder and copy `_example.yml` to a new file, e.g. `chickens.yml`. The file name is the quest ID.
-2. Set the `display` `item`, `display-name`, and `description`, using the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) for the icon.
+2. Set the `display` `item`, `name`, and `description`, using the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) for the icon.
 3. Set `battlepass-points` and `battlepass-tier` for the XP reward and track.
 4. Under `tasks:`, list the [task](configuring-a-task) IDs and the `xp` each needs, then set `task-amount`.
 5. Add the quest ID to a [category](configuring-a-category), run `/ecobattlepass reload`, open the Quests GUI, and confirm it appears.
@@ -37,7 +37,7 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 # === Display: what shows in the Quests GUI ===
 display:
   item: player_head texture:"..." # Icon; Item Lookup System syntax
-  display-name: Chickens # Quest name
+  name: Chickens # Quest name
   description:
     - "Kill animals to earn points"
 
@@ -54,12 +54,12 @@ task-amount: 1 # How many tasks from the list must be completed
 
 ### Display
 
-The `display` block is the quest's icon, name, and description.
+The `display` block is the quest's icon, name, and description. The older `display-name` key still works; `name` wins when both are set.
 
 ```yaml
 display:
   item: player_head texture:"..." # Icon; see the Item Lookup System
-  display-name: Chickens # Quest name
+  name: Chickens # Quest name
   description:
     - "Kill animals to earn points"
 ```
