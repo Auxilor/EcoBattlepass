@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: 等级 (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&a上一页"
-            inactive: gray_stained_glass_pane name:"&7没有更多页面"
+          name:
+            active: "&a上一页"
+            inactive: "&7没有更多页面"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&a下一页"
-            inactive: gray_stained_glass_pane name:"&7没有更多页面"
+          name:
+            active: "&a下一页"
+            inactive: "&7没有更多页面"
         close:
           name: "&c关闭"
         empty-rewards-format: "&8&o此等级没有奖励！"
@@ -255,21 +255,21 @@ configs:
       title: "&8分类: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&a下一页"
+          name:
+            active: "&a下一页"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&a上一页"
+          name:
+            active: "&a上一页"
         close:
           name: "&c关闭"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&a下一页"
+          name:
+            active: "&a下一页"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&a上一页"
+          name:
+            active: "&a上一页"
         close:
           name: "&c关闭"
     quests-icon:

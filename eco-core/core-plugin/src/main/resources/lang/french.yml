@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: Paliers (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage précédente"
-            inactive: gray_stained_glass_pane name:"&7Plus de pages"
+          name:
+            active: "&aPage précédente"
+            inactive: "&7Plus de pages"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage suivante"
-            inactive: gray_stained_glass_pane name:"&7Plus de pages"
+          name:
+            active: "&aPage suivante"
+            inactive: "&7Plus de pages"
         close:
           name: "&cFermer"
         empty-rewards-format: "&8&oAucune récompense pour ce palier !"
@@ -255,21 +255,21 @@ configs:
       title: "&8Catégories: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage suivante"
+          name:
+            active: "&aPage suivante"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage précédente"
+          name:
+            active: "&aPage précédente"
         close:
           name: "&cFermer"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage suivante"
+          name:
+            active: "&aPage suivante"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPage précédente"
+          name:
+            active: "&aPage précédente"
         close:
           name: "&cFermer"
     quests-icon:

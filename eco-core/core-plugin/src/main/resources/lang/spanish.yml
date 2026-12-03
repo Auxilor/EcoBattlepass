@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: Niveles (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina anterior"
-            inactive: gray_stained_glass_pane name:"&7No hay más páginas"
+          name:
+            active: "&aPágina anterior"
+            inactive: "&7No hay más páginas"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina siguiente"
-            inactive: gray_stained_glass_pane name:"&7No hay más páginas"
+          name:
+            active: "&aPágina siguiente"
+            inactive: "&7No hay más páginas"
         close:
           name: "&cCerrar"
         empty-rewards-format: "&8&o¡No hay recompensas en este nivel!"
@@ -255,21 +255,21 @@ configs:
       title: "&8Categorías: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina siguiente"
+          name:
+            active: "&aPágina siguiente"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina anterior"
+          name:
+            active: "&aPágina anterior"
         close:
           name: "&cCerrar"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina siguiente"
+          name:
+            active: "&aPágina siguiente"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aPágina anterior"
+          name:
+            active: "&aPágina anterior"
         close:
           name: "&cCerrar"
     quests-icon:

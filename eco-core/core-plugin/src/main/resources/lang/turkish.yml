@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: Kademeler (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
-            inactive: gray_stained_glass_pane name:"&7Başka sayfa yok"
+          name:
+            active: "&aÖnceki sayfa"
+            inactive: "&7Başka sayfa yok"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aSonraki sayfa"
-            inactive: gray_stained_glass_pane name:"&7Başka sayfa yok"
+          name:
+            active: "&aSonraki sayfa"
+            inactive: "&7Başka sayfa yok"
         close:
           name: "&cKapat"
         empty-rewards-format: "&8&oBu kademede ödül yok!"
@@ -255,21 +255,21 @@ configs:
       title: "&8Kategoriler: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aSonraki sayfa"
+          name:
+            active: "&aSonraki sayfa"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
+          name:
+            active: "&aÖnceki sayfa"
         close:
           name: "&cKapat"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aSonraki sayfa"
+          name:
+            active: "&aSonraki sayfa"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
+          name:
+            active: "&aÖnceki sayfa"
         close:
           name: "&cKapat"
     quests-icon:

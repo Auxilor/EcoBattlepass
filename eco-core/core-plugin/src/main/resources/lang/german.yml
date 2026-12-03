@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: Stufen (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aVorherige Seite"
-            inactive: gray_stained_glass_pane name:"&7Keine weiteren Seiten"
+          name:
+            active: "&aVorherige Seite"
+            inactive: "&7Keine weiteren Seiten"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aNächste Seite"
-            inactive: gray_stained_glass_pane name:"&7Keine weiteren Seiten"
+          name:
+            active: "&aNächste Seite"
+            inactive: "&7Keine weiteren Seiten"
         close:
           name: "&cSchließen"
         empty-rewards-format: "&8&oKeine Belohnungen für diese Stufe!"
@@ -255,21 +255,21 @@ configs:
       title: "&8Kategorien: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aNächste Seite"
+          name:
+            active: "&aNächste Seite"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aVorherige Seite"
+          name:
+            active: "&aVorherige Seite"
         close:
           name: "&cSchließen"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aNächste Seite"
+          name:
+            active: "&aNächste Seite"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aVorherige Seite"
+          name:
+            active: "&aVorherige Seite"
         close:
           name: "&cSchließen"
     quests-icon:

@@ -112,13 +112,13 @@ configs:
       title: "EcoBattlepass: Уровни (%page%/%max_page%)"
       buttons:
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aПредыдущая страница"
-            inactive: gray_stained_glass_pane name:"&7Больше страниц нет"
+          name:
+            active: "&aПредыдущая страница"
+            inactive: "&7Больше страниц нет"
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aСледующая страница"
-            inactive: gray_stained_glass_pane name:"&7Больше страниц нет"
+          name:
+            active: "&aСледующая страница"
+            inactive: "&7Больше страниц нет"
         close:
           name: "&cЗакрыть"
         empty-rewards-format: "&8&oНа этом уровне нет наград!"
@@ -255,21 +255,21 @@ configs:
       title: "&8Категории: %page%/%max_page%"
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aСледующая страница"
+          name:
+            active: "&aСледующая страница"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aПредыдущая страница"
+          name:
+            active: "&aПредыдущая страница"
         close:
           name: "&cЗакрыть"
     quests-gui:
       buttons:
         next-page:
-          item:
-            active: orange_stained_glass_pane name:"&aСледующая страница"
+          name:
+            active: "&aСледующая страница"
         prev-page:
-          item:
-            active: orange_stained_glass_pane name:"&aПредыдущая страница"
+          name:
+            active: "&aПредыдущая страница"
         close:
           name: "&cЗакрыть"
     quests-icon:
