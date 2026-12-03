@@ -4,7 +4,7 @@ import com.exanthiax.ecobattlepass.core.error.LoadContext
 import com.exanthiax.ecobattlepass.core.persistence.BattlePassDataKeys
 import com.exanthiax.ecobattlepass.core.registry.ConfigLoader
 import com.exanthiax.ecobattlepass.passes.model.PassSchedule
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
 import com.exanthiax.ecobattlepass.passes.service.PassAccess

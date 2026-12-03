@@ -2,8 +2,8 @@ package com.exanthiax.ecobattlepass.passes.ui
 
 import com.exanthiax.ecobattlepass.passes.integration.TierMenuSettings
 import com.exanthiax.ecobattlepass.passes.model.EmptyDisplayMode
-import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
 import com.exanthiax.ecobattlepass.rewards.ui.displayNameFor

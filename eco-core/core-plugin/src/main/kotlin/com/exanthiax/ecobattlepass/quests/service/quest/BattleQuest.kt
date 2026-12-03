@@ -1,6 +1,6 @@
 package com.exanthiax.ecobattlepass.quests.service.quest
 
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import wiki.ecohub.core.registry.KRegistrable
 
 /** One loaded quest config. */

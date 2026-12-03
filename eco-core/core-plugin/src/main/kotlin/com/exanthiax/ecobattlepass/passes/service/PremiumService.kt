@@ -1,6 +1,8 @@
 package com.exanthiax.ecobattlepass.passes.service
 
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.event.PlayerPremiumChangeEvent
+import com.exanthiax.ecobattlepass.api.pass.TierType
+import com.exanthiax.ecobattlepass.core.event.EventDispatcher
 import com.exanthiax.ecobattlepass.passes.service.progression.PassProgressStore
 import org.bukkit.entity.Player
 import org.bukkit.permissions.PermissionAttachment
@@ -14,7 +16,8 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class PremiumService(
     private val plugin: Plugin,
-    private val store: PassProgressStore
+    private val store: PassProgressStore,
+    private val events: EventDispatcher
 ) {
     private val attachments = ConcurrentHashMap<UUID, PermissionAttachment>()
 
@@ -25,9 +28,11 @@ class PremiumService(
     fun allows(player: Player, pass: BattlePass, type: TierType): Boolean =
         type == TierType.FREE || hasPremium(player, pass)
 
+    /** Sets the premium flag, then fires [PlayerPremiumChangeEvent]. */
     fun setPremium(player: Player, pass: BattlePass, premium: Boolean) {
         store.setPremiumFlag(player, pass, premium)
         applyPermission(player, pass, premium)
+        events.dispatch(PlayerPremiumChangeEvent(player, pass, premium))
     }
 
     /** Gives [player] the premium permission of every pass they have the premium flag for. */

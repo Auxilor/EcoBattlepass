@@ -1,7 +1,8 @@
 package com.exanthiax.ecobattlepass.passes.service
 
+import com.exanthiax.ecobattlepass.api.pass.BattlePassTier as BattlePassTierApi
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import com.exanthiax.ecobattlepass.passes.model.TierSaveIds
-import com.exanthiax.ecobattlepass.passes.model.TierType
 import wiki.ecohub.config.Config
 
 /**
@@ -9,12 +10,12 @@ import wiki.ecohub.config.Config
  * config skips.
  */
 class BattlePassTier(
-    val number: Int,
-    val rewards: List<TierReward>,
+    override val number: Int,
+    override val rewards: List<TierReward>,
     /** The tier's config, read by the tiers menu for per-tier display overrides. */
     val config: Config,
     val transient: Boolean
-) {
+) : BattlePassTierApi {
     val saveIds = TierSaveIds(number)
 
     fun hasRewards(type: TierType): Boolean = rewards.any { it.type == type }

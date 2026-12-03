@@ -2,7 +2,7 @@ package com.exanthiax.ecobattlepass
 
 import com.exanthiax.ecobattlepass.passes.model.ClaimAction
 import com.exanthiax.ecobattlepass.passes.model.ClaimRules
-import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

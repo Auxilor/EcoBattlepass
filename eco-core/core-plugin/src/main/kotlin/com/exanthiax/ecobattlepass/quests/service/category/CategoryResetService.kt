@@ -1,5 +1,7 @@
 package com.exanthiax.ecobattlepass.quests.service.category
 
+import com.exanthiax.ecobattlepass.api.event.CategoryResetEvent
+import com.exanthiax.ecobattlepass.core.event.EventDispatcher
 import com.exanthiax.ecobattlepass.quests.service.quest.ActiveQuest
 import com.exanthiax.ecobattlepass.quests.service.quest.QuestCompletionService
 import com.exanthiax.ecobattlepass.quests.service.quest.QuestSelectionService
@@ -17,7 +19,8 @@ class CategoryResetService(
     private val categories: CategoryService,
     private val selection: QuestSelectionService,
     private val bindings: TaskBindingService,
-    private val quests: QuestCompletionService
+    private val quests: QuestCompletionService,
+    private val events: EventDispatcher
 ) {
     fun resetDue() {
         for (category in categories.getCategories()) {
@@ -38,6 +41,7 @@ class CategoryResetService(
         )
 
         category.quests.forEach { regenerate(it) }
+        events.dispatch(CategoryResetEvent(category))
 
         forEachSavedProfile(plugin) { uuid ->
             val profile = PlayerProfile.load(uuid)

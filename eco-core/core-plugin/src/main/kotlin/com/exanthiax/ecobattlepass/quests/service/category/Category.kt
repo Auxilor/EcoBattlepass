@@ -1,5 +1,6 @@
 package com.exanthiax.ecobattlepass.quests.service.category
 
+import com.exanthiax.ecobattlepass.api.quest.Category as CategoryApi
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.quests.model.CategorySchedule
 import com.exanthiax.ecobattlepass.quests.service.quest.ActiveQuest
@@ -16,10 +17,22 @@ class Category(
     /** The reset intervals passed at the last reset, on the server profile. */
     val lastResetKey: PersistentDataKey<Int>,
     questFactory: (Category) -> List<ActiveQuest>
-) : KRegistrable {
-    val quests: List<ActiveQuest> = questFactory(this)
+) : CategoryApi, KRegistrable {
+    override val quests: List<ActiveQuest> = questFactory(this)
 
-    val isActive: Boolean
+    override val name: String
+        get() = display.name
+
+    override val battlepass: BattlePass
+        get() = pass
+
+    override val startDate: LocalDateTime
+        get() = schedule.start
+
+    override val endDate: LocalDateTime?
+        get() = schedule.end
+
+    override val isActive: Boolean
         get() = pass.isActive && schedule.isOpen(LocalDateTime.now())
 
     /** If the category's tasks were bound as active at the last binding update. */

@@ -1,7 +1,7 @@
 package com.exanthiax.ecobattlepass.passes.ui
 
 import com.exanthiax.ecobattlepass.display.PassText
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
 import com.exanthiax.ecobattlepass.passes.service.PremiumService

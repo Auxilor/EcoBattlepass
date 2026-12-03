@@ -17,6 +17,9 @@ class ActiveTask(
     override val id: String
         get() = definition.id
 
+    override val name: String
+        get() = definition.name
+
     @Volatile
     var isBound = false
         private set

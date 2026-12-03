@@ -29,10 +29,12 @@ import com.exanthiax.ecobattlepass.passes.integration.PremiumListener
 import com.exanthiax.ecobattlepass.passes.integration.TierMenuSettings
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassService
+import com.exanthiax.ecobattlepass.passes.service.PassProgressService
 import com.exanthiax.ecobattlepass.passes.service.PassResetService
 import com.exanthiax.ecobattlepass.passes.service.PremiumService
 import com.exanthiax.ecobattlepass.passes.service.claim.ClaimRequestService
 import com.exanthiax.ecobattlepass.passes.service.claim.ClaimService
+import com.exanthiax.ecobattlepass.passes.service.claim.TierClaimService
 import com.exanthiax.ecobattlepass.passes.service.progression.PassProgressStore
 import com.exanthiax.ecobattlepass.passes.service.progression.ProgressionService
 import com.exanthiax.ecobattlepass.passes.ui.BattlePassMenu
@@ -47,6 +49,7 @@ import com.exanthiax.ecobattlepass.quests.integration.QuestCompleteListener
 import com.exanthiax.ecobattlepass.quests.integration.QuestLoader
 import com.exanthiax.ecobattlepass.quests.integration.SeasonPlaceholders
 import com.exanthiax.ecobattlepass.quests.integration.TaskLoader
+import com.exanthiax.ecobattlepass.quests.service.QuestProgressService
 import com.exanthiax.ecobattlepass.quests.service.category.Category
 import com.exanthiax.ecobattlepass.quests.service.category.CategoryResetService
 import com.exanthiax.ecobattlepass.quests.service.category.CategoryService
@@ -130,8 +133,9 @@ class EcoBattlePassPlugin : EcoPlugin() {
     private val taskService = BattleTaskService(taskRegistry)
     private val taskStore = TaskStore { categoryService.activeTasks() }
     private val questCompletion = QuestCompletionService(taskStore, BukkitEventDispatcher)
-    private val premium = PremiumService(this, store)
-    private val claims = ClaimService(store, premium, rewardService)
+    private val premium = PremiumService(this, store, BukkitEventDispatcher)
+    private val claims = ClaimService(store, premium, rewardService, BukkitEventDispatcher)
+    private val claimRequests = ClaimRequestService(store, premium, claims)
     private val progression = ProgressionService(store, BukkitEventDispatcher, ::multiplierOf, logger)
     private val taskProgress = TaskProgressService(
         taskStore,
@@ -141,7 +145,15 @@ class EcoBattlePassPlugin : EcoPlugin() {
         ::isDisabledIn
     )
     private val bindings: TaskBindingService = TaskBindingService(categoryService, taskProgress, logger)
-    private val categoryReset = CategoryResetService(this, categoryService, selection, bindings, questCompletion)
+    private val categoryReset = CategoryResetService(
+        this,
+        categoryService,
+        selection,
+        bindings,
+        questCompletion,
+        BukkitEventDispatcher
+    )
+    private val passReset = PassResetService(store, categoryService, questCompletion)
     private val levelling = BattlePassLevelling(passService, store, progression)
 
     private val durations = DurationFormatter(this)
@@ -177,13 +189,13 @@ class EcoBattlePassPlugin : EcoPlugin() {
         progression,
         premium,
         taskProgress,
-        PassResetService(store, categoryService, questCompletion)
+        passReset
     )
     private val commandMessages: CommandMessages = CommandMessages(this, passText, categoryText, taskText)
     private val passCommands: PassCommands = PassCommands(
         this,
         commandServices,
-        ClaimRequestService(store, premium, claims),
+        claimRequests,
         tierCache,
         commandMessages,
         navigation
@@ -213,7 +225,14 @@ class EcoBattlePassPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoBattlePassApi::class.java,
-            EcoBattlePassServices(passService),
+            EcoBattlePassServices(
+                passes = passService,
+                progress = PassProgressService(passService, store, progression, premium, passReset),
+                claims = TierClaimService(passService, claims, claimRequests),
+                categories = categoryService,
+                quests = QuestProgressService(categoryService, questCompletion, taskProgress),
+                rewards = rewardService
+            ),
             this,
             ServicePriority.Normal
         )

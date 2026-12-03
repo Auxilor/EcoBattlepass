@@ -1,6 +1,6 @@
 package com.exanthiax.ecobattlepass.passes.ui
 
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 
 /** One row of tiers in the tiers menu: a single [type] track, or both tracks when null. */
 class TierTrack(

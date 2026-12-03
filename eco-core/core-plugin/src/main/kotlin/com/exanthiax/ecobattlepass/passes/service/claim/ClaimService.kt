@@ -1,8 +1,10 @@
 package com.exanthiax.ecobattlepass.passes.service.claim
 
-import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.event.PlayerTierClaimEvent
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.pass.TierType
+import com.exanthiax.ecobattlepass.core.event.EventDispatcher
 import com.exanthiax.ecobattlepass.passes.model.TierClaims
-import com.exanthiax.ecobattlepass.passes.model.TierType
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
 import com.exanthiax.ecobattlepass.passes.service.PremiumService
@@ -14,7 +16,8 @@ import org.bukkit.entity.Player
 class ClaimService(
     private val store: PassProgressStore,
     private val premium: PremiumService,
-    private val rewards: RewardService
+    private val rewards: RewardService,
+    private val events: EventDispatcher
 ) {
     /** The claim state of the tier numbered [tier], or of the first tier above it. */
     fun state(player: Player, pass: BattlePass, tier: Int): ReceivedTierState {
@@ -60,6 +63,7 @@ class ClaimService(
         )
 
         toGrant.forEach { rewards.grant(player, it.reward) }
+        events.dispatch(PlayerTierClaimEvent(player, pass, tier, null))
     }
 
     fun claimPremium(player: Player, pass: BattlePass, tier: BattlePassTier) {
@@ -68,7 +72,7 @@ class ClaimService(
             pass,
             TierClaims.afterClaimingPremium(store.receivedTiers(player, pass), tier.saveIds)
         )
-        grantTrack(player, tier, TierType.PREMIUM)
+        grantTrack(player, pass, tier, TierType.PREMIUM)
     }
 
     fun claimFree(player: Player, pass: BattlePass, tier: BattlePassTier) {
@@ -77,10 +81,11 @@ class ClaimService(
             pass,
             TierClaims.afterClaimingFree(store.receivedTiers(player, pass), tier.saveIds)
         )
-        grantTrack(player, tier, TierType.FREE)
+        grantTrack(player, pass, tier, TierType.FREE)
     }
 
-    private fun grantTrack(player: Player, tier: BattlePassTier, type: TierType) {
+    private fun grantTrack(player: Player, pass: BattlePass, tier: BattlePassTier, type: TierType) {
         tier.rewards.filter { it.type == type }.forEach { rewards.grant(player, it.reward) }
+        events.dispatch(PlayerTierClaimEvent(player, pass, tier, type))
     }
 }

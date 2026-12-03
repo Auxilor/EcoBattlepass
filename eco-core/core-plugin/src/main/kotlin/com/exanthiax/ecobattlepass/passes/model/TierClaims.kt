@@ -1,5 +1,7 @@
 package com.exanthiax.ecobattlepass.passes.model
 
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
+
 /** Reads and updates a player's received tiers list. */
 object TierClaims {
     fun state(

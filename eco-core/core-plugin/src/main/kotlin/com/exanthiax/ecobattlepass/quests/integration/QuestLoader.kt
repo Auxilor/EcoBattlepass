@@ -2,7 +2,7 @@ package com.exanthiax.ecobattlepass.quests.integration
 
 import com.exanthiax.ecobattlepass.core.error.LoadContext
 import com.exanthiax.ecobattlepass.core.registry.ConfigLoader
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import com.exanthiax.ecobattlepass.quests.service.quest.BattleQuest
 import com.exanthiax.ecobattlepass.quests.service.quest.QuestDisplay
 import com.exanthiax.ecobattlepass.quests.service.quest.QuestTaskEntry

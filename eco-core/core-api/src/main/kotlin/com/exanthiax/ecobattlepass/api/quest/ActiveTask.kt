@@ -5,6 +5,9 @@ interface ActiveTask {
     /** The task's id. */
     val id: String
 
+    /** The display name, unformatted. */
+    val name: String
+
     /** The quest the task was picked for. */
     val quest: ActiveQuest
 

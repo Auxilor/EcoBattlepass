@@ -1,6 +1,6 @@
 package com.exanthiax.ecobattlepass
 
-import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassTier
 import com.exanthiax.ecobattlepass.passes.service.PremiumService

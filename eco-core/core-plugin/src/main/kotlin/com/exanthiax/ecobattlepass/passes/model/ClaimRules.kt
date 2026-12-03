@@ -1,5 +1,7 @@
 package com.exanthiax.ecobattlepass.passes.model
 
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
+
 /** Decides what a claim of one unlocked tier does, for the `free`, `premium` or no track. */
 object ClaimRules {
     fun decide(state: ReceivedTierState, track: String?, hasPremium: Boolean): ClaimAction = when (track) {

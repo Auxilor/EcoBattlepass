@@ -1,6 +1,6 @@
 package com.exanthiax.ecobattlepass
 
-import com.exanthiax.ecobattlepass.passes.model.ReceivedTierState
+import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
 import com.exanthiax.ecobattlepass.passes.model.TierClaims
 import com.exanthiax.ecobattlepass.passes.model.TierSaveIds
 import org.junit.jupiter.api.Assertions.assertEquals

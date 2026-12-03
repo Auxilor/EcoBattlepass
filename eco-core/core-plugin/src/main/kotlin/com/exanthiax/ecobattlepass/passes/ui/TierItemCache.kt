@@ -1,6 +1,6 @@
 package com.exanthiax.ecobattlepass.passes.ui
 
-import com.exanthiax.ecobattlepass.passes.model.TierType
+import com.exanthiax.ecobattlepass.api.pass.TierType
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.data.cache.EcoCache

@@ -8,9 +8,9 @@ import wiki.ecohub.rules.chain.Chain
 class Reward(
     override val id: String,
     /** The configured name, unformatted. */
-    val displayName: String,
+    override val displayName: String,
     /** The configured reward lore, unformatted. */
-    val lore: List<String>,
+    override val lore: List<String>,
     val effects: Chain?
 ) : RewardApi, KRegistrable {
     override fun equals(other: Any?): Boolean = other is Reward && other.id == id

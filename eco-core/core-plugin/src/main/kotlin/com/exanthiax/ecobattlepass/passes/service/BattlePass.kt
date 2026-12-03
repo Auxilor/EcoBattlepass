@@ -15,18 +15,29 @@ class BattlePass(
     val levels: PassLevels,
     val keys: PassKeys
 ) : BattlePassApi, KRegistrable {
-    val isActive: Boolean
+    override val isActive: Boolean
         get() = schedule.isActive(LocalDateTime.now())
+
+    override val startDate: LocalDateTime
+        get() = schedule.start
+
+    override val endDate: LocalDateTime
+        get() = schedule.end
+
+    override val command: String
+        get() = access.command
+
+    override val premiumPermission: String
+        get() = access.premiumPermission
 
     override val maxTier: Int
         get() = levels.curve.maxLevel
 
-    val tiers: List<BattlePassTier>
+    override val tiers: List<BattlePassTier>
         get() = levels.tiers
 
-    /** The tier numbered [level], or else the first one above it. */
-    fun getTier(level: Int): BattlePassTier? =
-        tiers.firstOrNull { it.number == level } ?: tiers.firstOrNull { it.number >= level }
+    override fun getTier(number: Int): BattlePassTier? =
+        tiers.firstOrNull { it.number == number } ?: tiers.firstOrNull { it.number >= number }
 
     override fun equals(other: Any?): Boolean = other is BattlePass && other.id == id
 
