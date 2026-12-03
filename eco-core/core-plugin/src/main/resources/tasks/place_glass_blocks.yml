@@ -1,5 +1,5 @@
 display:
-  display-name: "Glazier"
+  name: "Glazier"
   lore:
     - "&8»&7 Place &a%required_task_xp%&7 glass blocks"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

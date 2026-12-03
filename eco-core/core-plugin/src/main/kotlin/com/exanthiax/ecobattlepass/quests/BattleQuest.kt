@@ -20,7 +20,7 @@ class BattleQuest(private val _id: String, val config: Config) : Registrable, Ti
 
     val itemString = config.getString("display.item")
 
-    val displayName = config.getString("display.display-name")
+    val displayName = if (config.has("display.name")) config.getString("display.name") else config.getString("display.display-name")
 
     val displayLore = config.getStrings("display.description")
 

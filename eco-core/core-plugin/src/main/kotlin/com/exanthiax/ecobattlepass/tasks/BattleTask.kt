@@ -19,7 +19,7 @@ class BattleTask(private val _id: String, val config: Config) : Registrable {
         Counters.compile(it, ViolationContext(plugin, "EcoBattlepass task $id"))
     }
 
-    val name = config.getString("display.display-name")
+    val name = if (config.has("display.name")) config.getString("display.name") else config.getString("display.display-name")
     val lore = config.getStrings("display.lore")
     val testable = Items.lookup(config.getString("display.item"))
 

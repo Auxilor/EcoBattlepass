@@ -1,5 +1,5 @@
 display:
-  display-name: "Ender Stairs"
+  name: "Ender Stairs"
   lore:
     - "&8»&7 Craft &a%required_task_xp%&7 end stone brick stairs"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

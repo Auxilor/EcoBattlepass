@@ -1,6 +1,6 @@
 display:
   item: player_head head:%player%
-  display-name: 'Daily Quest'
+  name: 'Daily Quest'
   description: [ ]
 
 battlepass-points: 250
