@@ -1,0 +1,280 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "Rechargé en %time%ms ! %count% passes de combat chargés."
+  invalid-command: "&cSous-commande inconnue !"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  tier-up: "&7Tu es passé au palier &a%tier%&7."
+  quest-complete: "&7Tu as terminé la quête &a%quest%&7."
+  reward-claim: "&7Tu as reçu la récompense &a%reward%&7."
+  premium-required: "&cIl te faut le &6%pass% &cpremium pour récupérer &a%reward%&c !"
+  # Command input errors
+  player-required: "&cTu dois indiquer un joueur !"
+  player-not-found: "&cJoueur introuvable !"
+  pass-required: "&cTu dois indiquer un passe de combat !"
+  pass-not-found: "&cPasse de combat invalide !"
+  amount-required: "&cTu dois indiquer une quantité !"
+  invalid-amount: "&cQuantité invalide !"
+  category-required: "&cTu dois indiquer une catégorie !"
+  quest-required: "&cTu dois indiquer une quête !"
+  task-required: "&cTu dois indiquer une tâche !"
+  invalid-category: "&cCatégorie invalide !"
+  invalid-quest: "&cQuête invalide !"
+  invalid-task: "&cTâche invalide !"
+  # Success Messages
+  given-experience: "&7&b%amount%&7 d'expérience &r%pass% &7donnée à &6%playername%&7."
+  received-experience: "&7Tu as reçu &b%amount%&7 d'expérience &r%pass%&7."
+  given-tiers: "&7&b%amount%&7 palier(s) &r%pass% &7donné(s) à &6%playername%&7."
+  received-tiers: "&7Tu as reçu &b%amount%&7 palier(s) &r%pass%&7."
+  given-task-progress: "&7&b%amount%&7 de progression donnée pour &e%task%&7 dans &r%pass% &7à &6%playername%&7."
+  received-task-progress: "&7Tu as reçu &b%amount%&7 de progression pour &e%task%&7 dans &r%pass%&7."
+  reset-player: "&7Données du passe &r%pass% &7réinitialisées pour le joueur &6%playername%&7."
+  reset-task: "&7Tâche '&e%task%&7' réinitialisée dans &r%pass% &7pour &6%playername%&7."
+  premium-given: "&7&6%pass% &7premium donné au joueur &6%playername%&7."
+  premium-removed: "&7&6%pass% &7premium retiré au joueur &6%playername%&7."
+  already-premium: "&cLe joueur &6%playername% &ca déjà le &6%pass%&c premium !"
+  not-premium: "&cLe joueur &6%playername% &cn'a pas le &6%pass%&c premium !"
+  premium-unlocked: "&7Tu as débloqué le &6%pass%&7 premium !"
+  premium-revoked: "&7Ton &6%pass% &7premium t'a été retiré."
+  premium-broadcast: "&b%playername% &7a débloqué le &6%pass%&7 premium !"
+  completed-task: "&7Tâche '&e%task%&7' terminée dans &r%pass% &7pour &6%playername%&7."
+  task-already-completed: "&eLa tâche %task% de %pass% est déjà terminée pour %playername%."
+  # Claim command errors
+  tier-not-found: "&cPalier %tier% introuvable !"
+  tier-not-unlocked: "&cTu n'as pas encore débloqué le palier &a%tier%&7 !"
+  tier-already-claimed: "&cTu as déjà récupéré toutes les récompenses du palier &a%tier%&7 !"
+  no-rewards-to-claim: "&cTu n'as aucune récompense à récupérer !"
+  claim-no-premium: "&cTu n'as pas l'accès premium pour récupérer les récompenses premium !"
+  # Claim command success
+  claim-all-success: "&7Récompenses récupérées pour &a%count%&7 palier(s)."
+
+
+pass-type:
+  free: "&9Gratuit"
+  premium: "&6Premium"
+
+"yes": "&aOui"
+"no": "&cNon"
+infinity: "∞"
+category-expired: "&cCatégorie expirée"
+category-in-progress: "&aCatégorie débloquée"
+season-finished: "&cTerminée"
+season-not-started: "&ebientôt"
+waiting-for-week: "&eEn attente..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fj"
+      hours: "&6%value%&fh"
+      minutes: "&6%value%&fm"
+      seconds: "&6%value%&fs"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aPaliers"
+          lore:
+            - ""
+            - "&aClic gauche &7pour voir ta"
+            - "&7progression du passe de combat"
+            - "&7et récupérer tes récompenses"
+            - ""
+            - "&7Palier: &a%tier%"
+            - "&7XP: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7Progression: &a%percentage_progress%%"
+            - "&7Paliers à récupérer: &a%claimable_tiers%"
+        quests:
+          name: "&6Quêtes"
+          lore:
+            - ""
+            - "&6Clic gauche &7pour voir"
+            - "&7toutes les quêtes disponibles"
+            - "&7et ta progression"
+            - ""
+        close:
+          name: "&cFermer"
+    tiers-gui:
+      title: "EcoBattlepass: Paliers (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage précédente"
+            inactive: gray_stained_glass_pane name:"&7Plus de pages"
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage suivante"
+            inactive: gray_stained_glass_pane name:"&7Plus de pages"
+        close:
+          name: "&cFermer"
+        empty-rewards-format: "&8&oAucune récompense pour ce palier !"
+        unlocked-free:
+          name: "&aPalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%free-rewards%"
+            - "&7Palier premium :"
+            - "%premium-rewards%"
+            - ""
+            - "&aRÉCUPÉRER"
+        unlocked:
+          name: "&aPalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%free-rewards%"
+            - "&7Palier premium :"
+            - "%premium-rewards%"
+            - ""
+            - "&aRÉCUPÉRER"
+        premium-required:
+          name: "&aPalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%claimed-free-rewards%"
+            - "&7Palier premium :"
+            - "%premium-rewards%"
+            - ""
+            - "&6ACHÈTE LE PASSE DE COMBAT POUR RÉCUPÉRER LES RÉCOMPENSES PREMIUM"
+        in-progress:
+          name: "&ePalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%free-rewards%"
+            - "&7Palier premium :"
+            - "%premium-rewards%"
+            - ""
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fXP"
+        locked:
+          name: "&cPalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%free-rewards%"
+            - "&7Palier premium :"
+            - "%premium-rewards%"
+            - ""
+            - "&cVERROUILLÉ"
+        claimed:
+          name: "&aPalier %tier_numeral%"
+          lore:
+            - "&7Récompenses :"
+            - "&7Palier gratuit :"
+            - "%claimed-free-rewards%"
+            - "&7Palier premium :"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aRÉCUPÉRÉ"
+        free-track:
+          unlocked:
+            name: "&aPalier gratuit %tier_numeral%"
+            lore:
+              - "&7Récompenses gratuites :"
+              - "%free-rewards%"
+              - ""
+              - "&aRÉCUPÉRER"
+          locked:
+            name: "&cPalier gratuit %tier_numeral%"
+            lore:
+              - "&7Récompenses gratuites :"
+              - "%free-rewards%"
+              - ""
+              - "&cVERROUILLÉ"
+          in-progress:
+            name: "&ePalier gratuit %tier_numeral%"
+            lore:
+              - "&7Récompenses gratuites :"
+              - "%free-rewards%"
+              - ""
+              - "&fProgression :"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aPalier gratuit %tier_numeral%"
+            lore:
+              - "&7Récompenses gratuites :"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aRÉCUPÉRÉ"
+        premium-track:
+          unlocked:
+            name: "&bPalier premium %tier_numeral%"
+            lore:
+              - "&7Récompenses premium :"
+              - "%premium-rewards%"
+              - ""
+              - "&aRÉCUPÉRER"
+          premium-required:
+            name: "&6Palier premium %tier_numeral%"
+            lore:
+              - "&7Récompenses premium :"
+              - "%premium-rewards%"
+              - ""
+              - "&6ACHÈTE LE PASSE DE COMBAT POUR RÉCUPÉRER"
+          locked:
+            name: "&cPalier premium %tier_numeral%"
+            lore:
+              - "&7Récompenses premium :"
+              - "%premium-rewards%"
+              - ""
+              - "&cVERROUILLÉ"
+          in-progress:
+            name: "&ePalier premium %tier_numeral%"
+            lore:
+              - "&7Récompenses premium :"
+              - "%premium-rewards%"
+              - ""
+              - "&fProgression :"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aPalier premium %tier_numeral%"
+            lore:
+              - "&7Récompenses premium :"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aRÉCUPÉRÉ"
+    categories-gui:
+      title: "&8Catégories: %page%/%max_page%"
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage suivante"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage précédente"
+        close:
+          name: "&cFermer"
+    quests-gui:
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage suivante"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPage précédente"
+        close:
+          name: "&cFermer"
+    quests-icon:
+      timer-format:
+        start: "Commence dans %time%"
+        end: "Se termine dans %time%"
+        reset: "Réinitialisation dans %time%"
+        none: "Quête unique (sans fin ni réinitialisation)"

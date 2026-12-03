@@ -1,0 +1,280 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "¡Recargado en %time%ms! %count% pases de batalla cargados."
+  invalid-command: "&c¡Subcomando desconocido!"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede ejecutarlo un jugador"
+  tier-up: "&7Has subido al nivel &a%tier%&7."
+  quest-complete: "&7Has completado la misión &a%quest%&7."
+  reward-claim: "&7Has recibido la recompensa &a%reward%&7."
+  premium-required: "&c¡Necesitas el &6%pass% &cpremium para reclamar &a%reward%&c!"
+  # Command input errors
+  player-required: "&c¡Debes especificar un jugador!"
+  player-not-found: "&c¡Jugador no encontrado!"
+  pass-required: "&c¡Debes especificar un pase de batalla!"
+  pass-not-found: "&c¡Pase de batalla no válido!"
+  amount-required: "&c¡Debes especificar una cantidad!"
+  invalid-amount: "&c¡Cantidad no válida!"
+  category-required: "&c¡Debes especificar una categoría!"
+  quest-required: "&c¡Debes especificar una misión!"
+  task-required: "&c¡Debes especificar una tarea!"
+  invalid-category: "&c¡Categoría no válida!"
+  invalid-quest: "&c¡Misión no válida!"
+  invalid-task: "&c¡Tarea no válida!"
+  # Success Messages
+  given-experience: "&7Se dieron &b%amount%&7 de experiencia de &r%pass% &7a &6%playername%&7."
+  received-experience: "&7Has recibido &b%amount%&7 de experiencia de &r%pass%&7."
+  given-tiers: "&7Se dieron &b%amount%&7 nivel(es) de &r%pass% &7a &6%playername%&7."
+  received-tiers: "&7Has recibido &b%amount%&7 nivel(es) de &r%pass%&7."
+  given-task-progress: "&7Se dieron &b%amount%&7 de progreso en la tarea &e%task%&7 de &r%pass% &7a &6%playername%&7."
+  received-task-progress: "&7Has recibido &b%amount%&7 de progreso en la tarea &e%task%&7 de &r%pass%&7."
+  reset-player: "&7Se reiniciaron los datos del pase &r%pass% &7del jugador &6%playername%&7."
+  reset-task: "&7Se reinició la tarea '&e%task%&7' de &r%pass% &7para &6%playername%&7."
+  premium-given: "&7Se dio el &6%pass% &7premium al jugador &6%playername%&7."
+  premium-removed: "&7Se quitó el &6%pass% &7premium al jugador &6%playername%&7."
+  already-premium: "&c¡El jugador &6%playername% &cya tiene el &6%pass%&c premium!"
+  not-premium: "&c¡El jugador &6%playername% &cno tiene el &6%pass%&c premium!"
+  premium-unlocked: "&7¡Has desbloqueado el &6%pass%&7 premium!"
+  premium-revoked: "&7Se te ha retirado el &6%pass% &7premium."
+  premium-broadcast: "&b%playername% &7¡ha desbloqueado el &6%pass%&7 premium!"
+  completed-task: "&7Se completó la tarea '&e%task%&7' de &r%pass% &7para &6%playername%&7."
+  task-already-completed: "&eLa tarea %task% de %pass% ya está completada para %playername%."
+  # Claim command errors
+  tier-not-found: "&c¡Nivel %tier% no encontrado!"
+  tier-not-unlocked: "&c¡Aún no has desbloqueado el nivel &a%tier%&7!"
+  tier-already-claimed: "&c¡Ya has reclamado todas las recompensas del nivel &a%tier%&7!"
+  no-rewards-to-claim: "&c¡No tienes recompensas para reclamar!"
+  claim-no-premium: "&c¡No tienes acceso premium para reclamar recompensas premium!"
+  # Claim command success
+  claim-all-success: "&7Recompensas reclamadas de &a%count%&7 nivel(es)."
+
+
+pass-type:
+  free: "&9Gratis"
+  premium: "&6Premium"
+
+"yes": "&aSí"
+"no": "&cNo"
+infinity: "∞"
+category-expired: "&cCategoría caducada"
+category-in-progress: "&aCategoría desbloqueada"
+season-finished: "&cTerminada"
+season-not-started: "&epróximamente"
+waiting-for-week: "&eEsperando..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fd"
+      hours: "&6%value%&fh"
+      minutes: "&6%value%&fm"
+      seconds: "&6%value%&fs"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aNiveles"
+          lore:
+            - ""
+            - "&aClic izquierdo &7para ver tu"
+            - "&7progreso del pase de batalla"
+            - "&7y reclamar recompensas"
+            - ""
+            - "&7Nivel: &a%tier%"
+            - "&7XP: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7Progreso: &a%percentage_progress%%"
+            - "&7Niveles reclamables: &a%claimable_tiers%"
+        quests:
+          name: "&6Misiones"
+          lore:
+            - ""
+            - "&6Clic izquierdo &7para ver"
+            - "&7todas las misiones disponibles"
+            - "&7y tu progreso"
+            - ""
+        close:
+          name: "&cCerrar"
+    tiers-gui:
+      title: "EcoBattlepass: Niveles (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina anterior"
+            inactive: gray_stained_glass_pane name:"&7No hay más páginas"
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina siguiente"
+            inactive: gray_stained_glass_pane name:"&7No hay más páginas"
+        close:
+          name: "&cCerrar"
+        empty-rewards-format: "&8&o¡No hay recompensas en este nivel!"
+        unlocked-free:
+          name: "&aNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%free-rewards%"
+            - "&7Nivel premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aRECLAMAR"
+        unlocked:
+          name: "&aNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%free-rewards%"
+            - "&7Nivel premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&aRECLAMAR"
+        premium-required:
+          name: "&aNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%claimed-free-rewards%"
+            - "&7Nivel premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&6COMPRA EL PASE DE BATALLA PARA RECLAMAR LAS RECOMPENSAS PREMIUM"
+        in-progress:
+          name: "&eNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%free-rewards%"
+            - "&7Nivel premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&fProgreso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fXP"
+        locked:
+          name: "&cNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%free-rewards%"
+            - "&7Nivel premium:"
+            - "%premium-rewards%"
+            - ""
+            - "&cBLOQUEADO"
+        claimed:
+          name: "&aNivel %tier_numeral%"
+          lore:
+            - "&7Recompensas:"
+            - "&7Nivel gratis:"
+            - "%claimed-free-rewards%"
+            - "&7Nivel premium:"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aRECLAMADO"
+        free-track:
+          unlocked:
+            name: "&aNivel gratis %tier_numeral%"
+            lore:
+              - "&7Recompensas gratis:"
+              - "%free-rewards%"
+              - ""
+              - "&aRECLAMAR"
+          locked:
+            name: "&cNivel gratis %tier_numeral%"
+            lore:
+              - "&7Recompensas gratis:"
+              - "%free-rewards%"
+              - ""
+              - "&cBLOQUEADO"
+          in-progress:
+            name: "&eNivel gratis %tier_numeral%"
+            lore:
+              - "&7Recompensas gratis:"
+              - "%free-rewards%"
+              - ""
+              - "&fProgreso:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aNivel gratis %tier_numeral%"
+            lore:
+              - "&7Recompensas gratis:"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aRECLAMADO"
+        premium-track:
+          unlocked:
+            name: "&bNivel premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&aRECLAMAR"
+          premium-required:
+            name: "&6Nivel premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&6COMPRA EL PASE DE BATALLA PARA RECLAMAR"
+          locked:
+            name: "&cNivel premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&cBLOQUEADO"
+          in-progress:
+            name: "&eNivel premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%premium-rewards%"
+              - ""
+              - "&fProgreso:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aNivel premium %tier_numeral%"
+            lore:
+              - "&7Recompensas premium:"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aRECLAMADO"
+    categories-gui:
+      title: "&8Categorías: %page%/%max_page%"
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina siguiente"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina anterior"
+        close:
+          name: "&cCerrar"
+    quests-gui:
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina siguiente"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aPágina anterior"
+        close:
+          name: "&cCerrar"
+    quests-icon:
+      timer-format:
+        start: "Empieza en %time%"
+        end: "Termina en %time%"
+        reset: "Se reinicia en %time%"
+        none: "Misión única (no termina ni se reinicia)"

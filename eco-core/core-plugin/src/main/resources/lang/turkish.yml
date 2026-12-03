@@ -1,0 +1,280 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% savaş bileti yüklendi."
+  invalid-command: "&cBilinmeyen alt komut!"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  tier-up: "&7&a%tier%&7 kademesine yükseldin."
+  quest-complete: "&7&a%quest%&7 görevini tamamladın."
+  reward-claim: "&7&a%reward%&7 ödülünü aldın."
+  premium-required: "&c&a%reward%&c ödülünü almak için premium &6%pass% &cgerekiyor!"
+  # Command input errors
+  player-required: "&cBir oyuncu belirtmelisin!"
+  player-not-found: "&cOyuncu bulunamadı!"
+  pass-required: "&cBir savaş bileti belirtmelisin!"
+  pass-not-found: "&cGeçersiz savaş bileti!"
+  amount-required: "&cBir miktar belirtmelisin!"
+  invalid-amount: "&cGeçersiz miktar!"
+  category-required: "&cBir kategori belirtmelisin!"
+  quest-required: "&cBir görev belirtmelisin!"
+  task-required: "&cBir hedef belirtmelisin!"
+  invalid-category: "&cGeçersiz kategori!"
+  invalid-quest: "&cGeçersiz görev!"
+  invalid-task: "&cGeçersiz hedef!"
+  # Success Messages
+  given-experience: "&7&6%playername%&7 oyuncusuna &b%amount%&7 &r%pass% &7deneyimi verildi."
+  received-experience: "&7&b%amount%&7 &r%pass% &7deneyimi aldın."
+  given-tiers: "&7&6%playername%&7 oyuncusuna &b%amount%&7 &r%pass% &7kademesi verildi."
+  received-tiers: "&7&b%amount%&7 &r%pass% &7kademesi aldın."
+  given-task-progress: "&7&6%playername%&7 oyuncusuna &r%pass% &7içindeki &e%task%&7 hedefi için &b%amount%&7 ilerleme verildi."
+  received-task-progress: "&7&r%pass%&7 içindeki &e%task%&7 hedefi için &b%amount%&7 ilerleme aldın."
+  reset-player: "&7&6%playername%&7 oyuncusunun &r%pass% &7savaş bileti verileri sıfırlandı."
+  reset-task: "&7&6%playername%&7 için &r%pass% &7içindeki '&e%task%&7' hedefi sıfırlandı."
+  premium-given: "&7&6%playername%&7 oyuncusuna premium &6%pass% &7verildi."
+  premium-removed: "&7&6%playername%&7 oyuncusundan premium &6%pass% &7kaldırıldı."
+  already-premium: "&c&6%playername% &coyuncusunda zaten premium &6%pass%&c var!"
+  not-premium: "&c&6%playername% &coyuncusunda premium &6%pass%&c yok!"
+  premium-unlocked: "&7Premium &6%pass%&7 kilidini açtın!"
+  premium-revoked: "&7Premium &6%pass% &7erişimin geri alındı."
+  premium-broadcast: "&b%playername% &7premium &6%pass%&7 kilidini açtı!"
+  completed-task: "&7&6%playername%&7 için &r%pass% &7içindeki '&e%task%&7' hedefi tamamlandı."
+  task-already-completed: "&e%playername% için %pass% içindeki %task% hedefi zaten tamamlanmış."
+  # Claim command errors
+  tier-not-found: "&c%tier% kademesi bulunamadı!"
+  tier-not-unlocked: "&c&a%tier%&7 kademesinin kilidini henüz açmadın!"
+  tier-already-claimed: "&c&a%tier%&7 kademesinin tüm ödüllerini zaten aldın!"
+  no-rewards-to-claim: "&cAlınacak ödülün yok!"
+  claim-no-premium: "&cPremium ödülleri almak için premium erişimin yok!"
+  # Claim command success
+  claim-all-success: "&7&a%count%&7 kademenin ödülleri alındı."
+
+
+pass-type:
+  free: "&9Ücretsiz"
+  premium: "&6Premium"
+
+"yes": "&aEvet"
+"no": "&cHayır"
+infinity: "∞"
+category-expired: "&cKategorinin süresi doldu"
+category-in-progress: "&aKategori açıldı"
+season-finished: "&cBitti"
+season-not-started: "&eyakında"
+waiting-for-week: "&eBekleniyor..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fg"
+      hours: "&6%value%&fsa"
+      minutes: "&6%value%&fdk"
+      seconds: "&6%value%&fsn"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aKademeler"
+          lore:
+            - ""
+            - "&aSol tıkla&7, savaş bileti"
+            - "&7ilerlemeni gör"
+            - "&7ve ödüllerini al"
+            - ""
+            - "&7Kademe: &a%tier%"
+            - "&7XP: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7İlerleme: &a%percentage_progress%%"
+            - "&7Alınabilir kademeler: &a%claimable_tiers%"
+        quests:
+          name: "&6Görevler"
+          lore:
+            - ""
+            - "&6Sol tıkla&7, tüm mevcut"
+            - "&7görevleri ve"
+            - "&7ilerlemeni gör"
+            - ""
+        close:
+          name: "&cKapat"
+    tiers-gui:
+      title: "EcoBattlepass: Kademeler (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
+            inactive: gray_stained_glass_pane name:"&7Başka sayfa yok"
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aSonraki sayfa"
+            inactive: gray_stained_glass_pane name:"&7Başka sayfa yok"
+        close:
+          name: "&cKapat"
+        empty-rewards-format: "&8&oBu kademede ödül yok!"
+        unlocked-free:
+          name: "&aKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%free-rewards%"
+            - "&7Premium Kademe:"
+            - "%premium-rewards%"
+            - ""
+            - "&aAL"
+        unlocked:
+          name: "&aKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%free-rewards%"
+            - "&7Premium Kademe:"
+            - "%premium-rewards%"
+            - ""
+            - "&aAL"
+        premium-required:
+          name: "&aKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%claimed-free-rewards%"
+            - "&7Premium Kademe:"
+            - "%premium-rewards%"
+            - ""
+            - "&6PREMIUM ÖDÜLLERİ ALMAK İÇİN SAVAŞ BİLETİNİ SATIN AL"
+        in-progress:
+          name: "&eKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%free-rewards%"
+            - "&7Premium Kademe:"
+            - "%premium-rewards%"
+            - ""
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fXP"
+        locked:
+          name: "&cKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%free-rewards%"
+            - "&7Premium Kademe:"
+            - "%premium-rewards%"
+            - ""
+            - "&cKİLİTLİ"
+        claimed:
+          name: "&aKademe %tier_numeral%"
+          lore:
+            - "&7Ödüller:"
+            - "&7Ücretsiz Kademe:"
+            - "%claimed-free-rewards%"
+            - "&7Premium Kademe:"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aALINDI"
+        free-track:
+          unlocked:
+            name: "&aÜcretsiz Kademe %tier_numeral%"
+            lore:
+              - "&7Ücretsiz Ödüller:"
+              - "%free-rewards%"
+              - ""
+              - "&aAL"
+          locked:
+            name: "&cÜcretsiz Kademe %tier_numeral%"
+            lore:
+              - "&7Ücretsiz Ödüller:"
+              - "%free-rewards%"
+              - ""
+              - "&cKİLİTLİ"
+          in-progress:
+            name: "&eÜcretsiz Kademe %tier_numeral%"
+            lore:
+              - "&7Ücretsiz Ödüller:"
+              - "%free-rewards%"
+              - ""
+              - "&fİlerleme:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aÜcretsiz Kademe %tier_numeral%"
+            lore:
+              - "&7Ücretsiz Ödüller:"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aALINDI"
+        premium-track:
+          unlocked:
+            name: "&bPremium Kademe %tier_numeral%"
+            lore:
+              - "&7Premium Ödüller:"
+              - "%premium-rewards%"
+              - ""
+              - "&aAL"
+          premium-required:
+            name: "&6Premium Kademe %tier_numeral%"
+            lore:
+              - "&7Premium Ödüller:"
+              - "%premium-rewards%"
+              - ""
+              - "&6ALMAK İÇİN SAVAŞ BİLETİNİ SATIN AL"
+          locked:
+            name: "&cPremium Kademe %tier_numeral%"
+            lore:
+              - "&7Premium Ödüller:"
+              - "%premium-rewards%"
+              - ""
+              - "&cKİLİTLİ"
+          in-progress:
+            name: "&ePremium Kademe %tier_numeral%"
+            lore:
+              - "&7Premium Ödüller:"
+              - "%premium-rewards%"
+              - ""
+              - "&fİlerleme:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aPremium Kademe %tier_numeral%"
+            lore:
+              - "&7Premium Ödüller:"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aALINDI"
+    categories-gui:
+      title: "&8Kategoriler: %page%/%max_page%"
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aSonraki sayfa"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
+        close:
+          name: "&cKapat"
+    quests-gui:
+      buttons:
+        next-page:
+          item:
+            active: orange_stained_glass_pane name:"&aSonraki sayfa"
+        prev-page:
+          item:
+            active: orange_stained_glass_pane name:"&aÖnceki sayfa"
+        close:
+          name: "&cKapat"
+    quests-icon:
+      timer-format:
+        start: "%time% sonra başlar"
+        end: "%time% sonra biter"
+        reset: "%time% sonra sıfırlanır"
+        none: "Tek seferlik görev (bitmez ve sıfırlanmaz)"
