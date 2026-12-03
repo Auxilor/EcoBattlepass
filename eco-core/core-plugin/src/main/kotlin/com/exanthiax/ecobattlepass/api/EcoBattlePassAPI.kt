@@ -252,7 +252,7 @@ fun Player.giveExactBPExperience(pass: BattlePass, experience: Double) {
     val change = LevelProgression.progress(pass.curve, startLevel, this.getPassExp(pass), experience)
 
     if (change.stopReason == StopReason.INVALID_REQUIREMENT) {
-        pass.warnBrokenCurveOnce(startLevel + 1)
+        pass.brokenLevelWarnings.warnOnce(startLevel + 1)
     }
 
     val gained = change.levelsGained

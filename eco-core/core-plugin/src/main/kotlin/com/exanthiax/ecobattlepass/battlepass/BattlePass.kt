@@ -24,12 +24,13 @@ import wiki.ecohub.data.profile.PlayerProfile
 import wiki.ecohub.data.profile.Profile
 import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.math.evaluateExpression
+import wiki.ecohub.modules.progression.BrokenLevelWarnings
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
 import wiki.ecohub.modules.progression.LevelProgression
+import wiki.ecohub.modules.progression.formatXpToReach
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
-import java.util.concurrent.ConcurrentHashMap
 
 class BattlePass(private val _id: String, val config: Config) : Registrable {
     init {
@@ -112,16 +113,10 @@ class BattlePass(private val _id: String, val config: Config) : Registrable {
         }
     }
 
-    private val brokenCurveLevelsWarned: MutableSet<Int> = ConcurrentHashMap.newKeySet()
-
-    /** Warn about an unusable curve requirement once per pass per level, not once per grant. */
-    fun warnBrokenCurveOnce(level: Int) {
-        if (brokenCurveLevelsWarned.add(level)) {
-            plugin.logger.warning(
-                "Battle pass $_id: the xp requirement for tier $level is not usable - " +
-                        "progression will stop there until the config is fixed"
-            )
-        }
+    /** Warns about an unusable curve requirement once per pass per level, not once per grant. */
+    val brokenLevelWarnings = BrokenLevelWarnings(plugin.logger) { level ->
+        "Battle pass $_id: the xp requirement for tier $level is not usable - " +
+                "progression will stop there until the config is fixed"
     }
 
     fun getExpForLevel(level: Int): Double = curve.xpToReach(level)
@@ -161,14 +156,7 @@ class BattlePass(private val _id: String, val config: Config) : Registrable {
         return getFormattedExpForLevel(player.getTier(this) + 1)
     }
 
-    fun getFormattedExpForLevel(level: Int): String {
-        val required = getExpForLevel(level)
-        return if (required.isInfinite()) {
-            plugin.langYml.getFormattedString("infinity")
-        } else {
-            required.toNiceString()
-        }
-    }
+    fun getFormattedExpForLevel(level: Int): String = curve.formatXpToReach(level, plugin)
 
     fun getClaimable(player: Player): Int {
         return tiers.filter { tier ->
