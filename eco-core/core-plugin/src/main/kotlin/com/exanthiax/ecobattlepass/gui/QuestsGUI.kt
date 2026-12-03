@@ -4,6 +4,7 @@ import com.exanthiax.ecobattlepass.categories.Category
 import com.exanthiax.ecobattlepass.plugin
 import com.exanthiax.ecobattlepass.quests.ActiveBattleQuest
 import com.exanthiax.ecobattlepass.utils.InternalPlaceholders
+import org.bukkit.ChatColor
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
@@ -34,7 +35,7 @@ class QuestsGUI(
         val maxPage = getMaxPages()
 
         @Suppress("DEPRECATION")
-        val strippedCategoryTitle = org.bukkit.ChatColor.stripColor(category.title)
+        val strippedCategoryTitle = ChatColor.stripColor(category.title)
 
         val rawTitle = plugin.configYml.getString("quests-gui.title")
             .replace("%category%", strippedCategoryTitle ?: category.id)
