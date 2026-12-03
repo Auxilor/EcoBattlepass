@@ -5,11 +5,21 @@ import org.bukkit.entity.Player
 import org.bukkit.event.Cancellable
 import org.bukkit.event.HandlerList
 import org.bukkit.event.player.PlayerEvent
+import wiki.ecohub.modules.progression.XpGainEvent
 
 class PlayerBPExpGainEvent(player: Player,
                            val battlepass: BattlePass,
-                           private var _amount: Double,
-                           val isMultiply: Boolean): PlayerEvent(player), Cancellable {
+                           var amount: Double,
+                           val isMultiply: Boolean): PlayerEvent(player), Cancellable, XpGainEvent<BattlePass> {
+    override val levelled: BattlePass
+        get() = battlepass
+
+    override var xp: Double
+        get() = amount
+        set(value) {
+            amount = value
+        }
+
     private var cancelled = false
 
     override fun isCancelled(): Boolean {
@@ -18,14 +28,6 @@ class PlayerBPExpGainEvent(player: Player,
 
     override fun setCancelled(cancelled: Boolean) {
         this.cancelled = cancelled
-    }
-
-    fun setAmount(amount: Double) {
-        this._amount = amount
-    }
-
-    fun getAmount(): Double {
-        return this._amount
     }
 
     override fun getHandlers(): HandlerList {

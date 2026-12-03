@@ -5,9 +5,16 @@ import org.bukkit.entity.Player
 import org.bukkit.event.Cancellable
 import org.bukkit.event.HandlerList
 import org.bukkit.event.player.PlayerEvent
+import wiki.ecohub.modules.progression.LevelUpEvent
 
 class PlayerTierLevelUpEvent(player: Player, val battlepass: BattlePass, val level: Int): PlayerEvent(player),
-    Cancellable {
+    Cancellable, LevelUpEvent<BattlePass> {
+    override val levelled: BattlePass
+        get() = battlepass
+
+    override val newLevel: Int
+        get() = level
+
     private var cancelled = false
 
     override fun isCancelled(): Boolean {

@@ -1,25 +1,21 @@
 package com.exanthiax.ecobattlepass
 
 import com.exanthiax.ecobattlepass.api.hasPremium
+import com.exanthiax.ecobattlepass.battlepass.BattlePassLevelling
 import com.exanthiax.ecobattlepass.battlepass.BattlePasses
 import com.exanthiax.ecobattlepass.categories.Categories
 import com.exanthiax.ecobattlepass.commands.ecoBattlePassCommand
 import com.exanthiax.ecobattlepass.config.CategoriesYml
 import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
 import com.exanthiax.ecobattlepass.libreforge.conditions.ConditionHasBPPremium
-import com.exanthiax.ecobattlepass.libreforge.conditions.ConditionHasBPTier
-import com.exanthiax.ecobattlepass.libreforge.effects.EffectBPExpMultiplier
-import com.exanthiax.ecobattlepass.libreforge.effects.EffectGiveBPExp
 import com.exanthiax.ecobattlepass.libreforge.effects.EffectGiveBPTier
 import com.exanthiax.ecobattlepass.libreforge.effects.EffectGiveTaskExp
 import com.exanthiax.ecobattlepass.libreforge.effects.EffectSetBPTier
 import com.exanthiax.ecobattlepass.libreforge.effects.EffectTaskExpMultiplier
 import com.exanthiax.ecobattlepass.libreforge.filters.FilterReward
 import com.exanthiax.ecobattlepass.libreforge.filters.FilterTask
-import com.exanthiax.ecobattlepass.libreforge.triggers.TriggerBPExpGain
 import com.exanthiax.ecobattlepass.libreforge.triggers.TriggerBPRewardClaim
 import com.exanthiax.ecobattlepass.libreforge.triggers.TriggerBPTaskComplete
-import com.exanthiax.ecobattlepass.libreforge.triggers.TriggerBPTierUp
 import com.exanthiax.ecobattlepass.quests.BattleQuests
 import com.exanthiax.ecobattlepass.rewards.Rewards
 import com.exanthiax.ecobattlepass.tasks.BattleTasks
@@ -60,23 +56,19 @@ class EcoBattlePass : EcoPlugin() {
         BattlePasses.updateTaskBindings()
 
         // Libreforge register
-        Effects.register(EffectBPExpMultiplier)
-        Effects.register(EffectGiveBPExp)
         Effects.register(EffectGiveBPTier)
         Effects.register(EffectGiveTaskExp)
         Effects.register(EffectSetBPTier)
         Effects.register(EffectTaskExpMultiplier)
 
-        Conditions.register(ConditionHasBPTier)
         Conditions.register(ConditionHasBPPremium)
 
         Filters.register(FilterReward)
         Filters.register(FilterTask)
 
-        Triggers.register(TriggerBPExpGain)
         Triggers.register(TriggerBPRewardClaim)
         Triggers.register(TriggerBPTaskComplete)
-        Triggers.register(TriggerBPTierUp)
+        BattlePassLevelling.register(this)
 
         BattleTiersGUI.onReload()
     }

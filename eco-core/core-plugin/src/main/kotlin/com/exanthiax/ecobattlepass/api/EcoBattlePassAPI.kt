@@ -238,7 +238,7 @@ fun Player.giveBPExperience(pass: BattlePass, experience: Double, withMultiplier
         return
     }
 
-    this.giveExactBPExperience(pass, gainEvent.getAmount())
+    this.giveExactBPExperience(pass, gainEvent.amount)
 }
 
 fun Player.giveExactBPExperience(pass: BattlePass, experience: Double) {
