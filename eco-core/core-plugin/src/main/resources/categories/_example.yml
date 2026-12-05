@@ -14,7 +14,15 @@ name: "&8»&e Example Category" # The name of the category
 item: nether_star 1 # The item to display in the GUI
 lore: # The lore of the category
   - "&a%completed%/%total% Complete"
-  - "&7%time%"
+  - "&7%timer%" # Shows the start, reset or end timer, formatted by categories-gui.timer-format in config.yml.
+
+# (Optional) The display used before the category starts.
+# Any key left out uses the normal item, name or lore above.
+locked:
+  item: gray_dye
+  name: "&8»&7 Example Category &c(Locked)"
+  lore:
+    - "&7%timer%"
 
 start-date: 2025-03-23 00:00 # The date the category starts %ecobattlepass_category_<id>_start_date%. This must match the date format in config.yml, otherise you will get errors.
 duration: 100000 # The duration of the category in minutes, set to -1 for no end. This allows you to end/lock categories after a time frame.

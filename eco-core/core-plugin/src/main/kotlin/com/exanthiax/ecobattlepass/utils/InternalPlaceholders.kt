@@ -282,6 +282,7 @@ object InternalPlaceholders {
                 .replace("%pass_id%", category.battlepass.id)
                 .replace("%completed%", category.getCompleted(player).toString())
                 .replace("%total%", category.quests.size.toString())
+                .replace("%timer%", category.getDisplayableTimer())
                 .replace("%time%", category.getDisplayableTime())
                 .formatEco(player = player, formatPlaceholders = true)
         }
