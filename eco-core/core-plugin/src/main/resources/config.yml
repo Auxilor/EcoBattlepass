@@ -30,7 +30,7 @@ battlepass-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -118,7 +118,7 @@ tiers-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -411,7 +411,7 @@ categories-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -480,7 +480,7 @@ quests-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
