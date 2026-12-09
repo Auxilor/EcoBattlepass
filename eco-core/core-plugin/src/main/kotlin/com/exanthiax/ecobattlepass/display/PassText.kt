@@ -12,8 +12,8 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.math.formatWithCommas
 import wiki.ecohub.math.toNumeral
-import wiki.ecohub.modules.progression.ProgressionPlaceholders
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.ui.text.formatEco
 
 /** Fills battle pass placeholders such as `%pass%`, `%tier%` and `%required_bp_xp%` into text. */

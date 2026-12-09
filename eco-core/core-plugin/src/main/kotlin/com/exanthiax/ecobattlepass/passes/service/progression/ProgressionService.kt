@@ -4,9 +4,9 @@ import com.exanthiax.ecobattlepass.api.event.PlayerBPExpGainEvent
 import com.exanthiax.ecobattlepass.core.event.EventDispatcher
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelChange
-import wiki.ecohub.modules.progression.LevelProgression
-import wiki.ecohub.modules.progression.StopReason
+import wiki.ecohub.modules.progression.curve.LevelChange
+import wiki.ecohub.modules.progression.curve.LevelProgression
+import wiki.ecohub.modules.progression.curve.StopReason
 import java.util.logging.Logger
 
 /** Battle pass XP and tiers. */

@@ -18,7 +18,7 @@ import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.modules.menus.component.LevelComponent
 import wiki.ecohub.modules.menus.component.LevelState
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 import wiki.ecohub.ui.placeholder.placeholderContext
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt

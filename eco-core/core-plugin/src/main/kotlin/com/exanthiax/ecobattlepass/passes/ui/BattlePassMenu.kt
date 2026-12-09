@@ -9,12 +9,12 @@ import com.exanthiax.ecobattlepass.passes.service.progression.PassProgressStore
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.sound.PlayableSound
-import wiki.ecohub.modules.menus.addCustomSlot
+import wiki.ecohub.modules.menus.helper.addCustomSlot
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
-import wiki.ecohub.modules.menus.menu
-import wiki.ecohub.modules.menus.setMask
+import wiki.ecohub.modules.menus.helper.menu
+import wiki.ecohub.modules.menus.helper.setMask
 import wiki.ecohub.ui.text.formatEco
 
 /** The battle pass's main menu, from `battlepass-gui` in config.yml. */

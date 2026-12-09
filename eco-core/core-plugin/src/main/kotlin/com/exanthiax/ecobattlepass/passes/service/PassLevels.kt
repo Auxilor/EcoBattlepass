@@ -1,7 +1,7 @@
 package com.exanthiax.ecobattlepass.passes.service
 
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
 
 /** The XP curve of a battle pass and its tiers, one for every level from 1 to the curve's max. */
 class PassLevels(

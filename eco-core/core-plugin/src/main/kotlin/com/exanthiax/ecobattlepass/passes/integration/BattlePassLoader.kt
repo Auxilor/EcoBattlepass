@@ -15,9 +15,9 @@ import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigViolation
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
-import wiki.ecohub.modules.progression.LevelCurves
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
+import wiki.ecohub.modules.progression.curve.LevelCurves
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 

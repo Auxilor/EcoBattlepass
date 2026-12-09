@@ -7,7 +7,7 @@ import com.exanthiax.ecobattlepass.passes.service.progression.BattlePassXpGainEv
 import com.exanthiax.ecobattlepass.passes.service.progression.PassProgressStore
 import com.exanthiax.ecobattlepass.passes.service.progression.ProgressionService
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelledKind
+import wiki.ecohub.modules.progression.level.LevelledKind
 
 /**
  * Battlepasses as a levelled kind, levelling in tiers: `has_battlepass_tier`,

@@ -10,7 +10,7 @@ import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.core.command.playerCommand
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 
 private val actions = listOf("tiers", "quests", "claim")
 private val claimTypes = listOf("free", "premium")
