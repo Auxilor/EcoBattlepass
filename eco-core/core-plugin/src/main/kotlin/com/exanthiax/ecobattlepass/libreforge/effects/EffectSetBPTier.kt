@@ -21,17 +21,17 @@ class EffectSetBPTier(
 
     override val arguments: ConfigArguments = arguments {
         require(
-            "tier",
-            "You must specify the tier to set!",
+            name = "tier",
+            message = "You must specify the tier to set!",
             description = "The battlepass tier to set the player to.",
             type = ArgType.EXPRESSION,
             example = "5 + %level%"
         )
         require(
-            "battlepass",
-            "You must specify a battlepass!",
-            { passId -> passes.getPass(passId) },
-            { battlepass -> battlepass != null }
+            name = "battlepass",
+            message = "You must specify a battlepass!",
+            getter = { passId -> passes.getPass(passId) },
+            predicate = { battlepass -> battlepass != null }
         )
         describe(
             "battlepass",
@@ -45,8 +45,8 @@ class EffectSetBPTier(
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val pass = passes.getPass(config.getString("battlepass")) ?: return false
 
-        return progression.setTier(player, pass, config.getIntFromExpression("tier", player))
+        return passes.getPass(config.getString("battlepass"))
+            ?.let { pass -> progression.setTier(player, pass, config.getIntFromExpression("tier", player)) } == true
     }
 }

@@ -19,8 +19,8 @@ class EffectTaskExpMultiplier(
 
     override val arguments = arguments {
         require(
-            "multiplier",
-            "You must specify the multiplier!",
+            name = "multiplier",
+            message = "You must specify the multiplier!",
             description = "The multiplier to apply. Supports expressions.",
             type = ArgType.EXPRESSION
         )

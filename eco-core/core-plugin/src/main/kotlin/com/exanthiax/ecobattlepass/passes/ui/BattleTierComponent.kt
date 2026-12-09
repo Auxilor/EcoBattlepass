@@ -131,7 +131,7 @@ class BattleTierComponent(
             .replace(oldValue = "%level%", newValue = level.toString())
         val amount = evaluateExpression(amountExpression, placeholderContext(player = player))
             .roundToInt()
-            .coerceIn(1, settings.maxItemAmount)
+            .coerceIn(minimumValue = 1, maximumValue = settings.maxItemAmount)
         val name = context.lore.format(listOf(display.name()), pass, tier, player, track.type).firstOrNull()
 
         val item = ItemStackBuilder(Items.lookup(context.text.render(display.item(), tier, pass, player)))

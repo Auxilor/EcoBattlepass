@@ -23,31 +23,31 @@ class EffectGiveTaskExp(
 
     override val arguments: ConfigArguments = arguments {
         require(
-            "amount",
-            "You must specify the exp amount!",
+            name = "amount",
+            message = "You must specify the exp amount!",
             description = "The amount of task progress to give.",
             type = ArgType.EXPRESSION,
             example = "%level% * 10"
         )
         require(
-            "task",
-            "You must specify the task to give exp for!",
+            name = "task",
+            message = "You must specify the task to give exp for!",
             description = "The ID of the task to give progress towards.",
             type = ArgType.STRING,
             example = "click_doors"
         )
         require(
-            "quest",
-            "You must specify the quest to give exp for!",
+            name = "quest",
+            message = "You must specify the quest to give exp for!",
             description = "The ID of the quest that the task belongs to.",
             type = ArgType.STRING,
             example = "mining"
         )
         require(
-            "battlepass",
-            "You must specify a battlepass!",
-            { passId -> passes.getPass(passId) },
-            { battlepass -> battlepass != null }
+            name = "battlepass",
+            message = "You must specify a battlepass!",
+            getter = { passId -> passes.getPass(passId) },
+            predicate = { battlepass -> battlepass != null }
         )
         describe(
             "battlepass",
@@ -61,13 +61,12 @@ class EffectGiveTaskExp(
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val pass = passes.getPass(config.getString("battlepass")) ?: return false
-        val task = categoryService.findQuest(pass, config.getString("quest"))
+        val task = passes.getPass(config.getString("battlepass"))
+            ?.let { pass -> categoryService.findQuest(pass, config.getString("quest")) }
             ?.run { tasks.firstOrNull { it.id.equals(config.getString("task"), true) } }
-            ?: return false
 
-        tasks.giveXp(player, task, config.getDoubleFromExpression("amount", player))
+        task?.let { activeTask -> tasks.giveXp(player, activeTask, config.getDoubleFromExpression("amount", player)) }
 
-        return true
+        return task != null
     }
 }
