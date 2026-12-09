@@ -1,15 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>ReturnCount:EffectGiveBPTier.kt:EffectGiveBPTier$override fun onTrigger: Boolean</ID>
-    <ID>ReturnCount:EffectGiveTaskExp.kt:EffectGiveTaskExp$override fun onTrigger: Boolean</ID>
-    <ID>ReturnCount:EffectSetBPTier.kt:EffectSetBPTier$override fun onTrigger: Boolean</ID>
-    <ID>UnnamedParameterUse:BattleTierComponent.kt:BattleTierComponent$coerceIn</ID>
-    <ID>UnnamedParameterUse:ConditionHasBPPremium.kt:ConditionHasBPPremium$require</ID>
-    <ID>UnnamedParameterUse:EffectGiveBPTier.kt:EffectGiveBPTier$require</ID>
-    <ID>UnnamedParameterUse:EffectGiveTaskExp.kt:EffectGiveTaskExp$require</ID>
-    <ID>UnnamedParameterUse:EffectSetBPTier.kt:EffectSetBPTier$require</ID>
-    <ID>UnnamedParameterUse:EffectTaskExpMultiplier.kt:EffectTaskExpMultiplier$require</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

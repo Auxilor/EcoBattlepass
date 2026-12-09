@@ -23,8 +23,8 @@ class ConditionHasBPPremium(
 
     override val arguments: ConfigArguments = arguments {
         require(
-            "battlepass",
-            "You must specify a battlepass!",
+            name = "battlepass",
+            message = "You must specify a battlepass!",
             description = "The ID of the battlepass to check premium access for.",
             type = ArgType.STRING,
             example = "halloween_pass"
