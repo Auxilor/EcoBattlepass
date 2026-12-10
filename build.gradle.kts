@@ -102,7 +102,7 @@ allprojects {
     }
 
     dependencies {
-        compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+        compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
 
         compileOnly("com.willfp:eco:$ecoVersion")
         compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0")
