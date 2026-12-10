@@ -9,7 +9,9 @@ import org.bukkit.event.player.PlayerEvent
 /** A player reaches [level] in a battle pass. Cancelling keeps them on their current tier. */
 open class PlayerTierLevelUpEvent(
     player: Player,
+    /** The battle pass. */
     val battlepass: BattlePass,
+    /** The tier being reached. */
     val level: Int
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -22,9 +24,11 @@ open class PlayerTierLevelUpEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list shared by every instance of this event. */
     companion object {
         private val handlerList = HandlerList()
 
+        /** Bukkit's static handler list lookup. */
         @JvmStatic
         fun getHandlerList(): HandlerList = handlerList
     }

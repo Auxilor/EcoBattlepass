@@ -2,7 +2,9 @@ package com.exanthiax.ecobattlepass.api.pass
 
 import java.time.LocalDateTime
 
+/** A battle pass: a season of tiers with free and premium rewards. */
 interface BattlePass {
+    /** The pass's id. */
     val id: String
 
     /** The display name, formatted. */

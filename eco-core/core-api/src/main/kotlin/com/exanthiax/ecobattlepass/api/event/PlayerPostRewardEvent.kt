@@ -9,6 +9,7 @@ import org.bukkit.event.player.PlayerEvent
 /** A reward has been given. */
 class PlayerPostRewardEvent(
     player: Player,
+    /** The reward that was given. */
     val reward: Reward
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -21,9 +22,11 @@ class PlayerPostRewardEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list shared by every instance of this event. */
     companion object {
         private val handlerList = HandlerList()
 
+        /** Bukkit's static handler list lookup. */
         @JvmStatic
         fun getHandlerList(): HandlerList = handlerList
     }

@@ -5,7 +5,16 @@ import com.exanthiax.ecobattlepass.api.pass.ReceivedTierState
 import com.exanthiax.ecobattlepass.api.pass.TierType
 import org.bukkit.entity.Player
 
+/** Reads and changes which tiers players have claimed. */
 interface TierClaimsManager {
+    /**
+     * Get which tracks of a tier a player has claimed.
+     *
+     * @param player The player.
+     * @param pass The battle pass.
+     * @param tier The tier number.
+     * @return The claim state.
+     */
     fun getClaimState(player: Player, pass: BattlePass, tier: Int): ReceivedTierState
 
     /** How many unlocked tiers still have something to claim. */

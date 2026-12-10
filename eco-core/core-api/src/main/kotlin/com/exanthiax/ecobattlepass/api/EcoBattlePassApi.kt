@@ -8,6 +8,11 @@ import com.exanthiax.ecobattlepass.api.quest.QuestProgressManager
 import com.exanthiax.ecobattlepass.api.reward.RewardsManager
 import org.bukkit.Bukkit
 
+/**
+ * Entry point to the EcoBattlePass API.
+ *
+ * Registered with the Bukkit services manager while the plugin is enabled.
+ */
 interface EcoBattlePassApi {
     /** Every battle pass. */
     val passes: BattlePassesManager
@@ -27,7 +32,14 @@ interface EcoBattlePassApi {
     /** Every reward, and giving one to a player. */
     val rewards: RewardsManager
 
+    /** Static access to the registered API. */
     companion object {
+        /**
+         * Get the registered API.
+         *
+         * @return The API.
+         * @throws IllegalStateException If EcoBattlePass is not enabled.
+         */
         @JvmStatic
         fun get(): EcoBattlePassApi =
             Bukkit.getServicesManager().load(EcoBattlePassApi::class.java) ?: error("EcoBattlePass is not enabled")
