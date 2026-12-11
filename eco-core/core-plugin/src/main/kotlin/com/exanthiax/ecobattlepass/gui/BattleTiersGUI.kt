@@ -5,6 +5,7 @@ import com.exanthiax.ecobattlepass.battlepass.BattlePass
 import com.exanthiax.ecobattlepass.gui.components.BattleTierComponent
 import com.exanthiax.ecobattlepass.gui.components.EmptyDisplayMode
 import com.exanthiax.ecobattlepass.gui.components.LayoutMode
+import com.exanthiax.ecobattlepass.gui.components.TierMarkerComponent
 import com.exanthiax.ecobattlepass.plugin
 import com.exanthiax.ecobattlepass.tiers.TierType
 import com.exanthiax.ecobattlepass.utils.InternalPlaceholders
@@ -14,6 +15,7 @@ import com.willfp.eco.core.gui.component.ConfigButton
 import com.willfp.eco.core.gui.component.addComponent
 import com.willfp.eco.core.gui.component.closeButton
 import com.willfp.eco.core.gui.menu
+import com.willfp.eco.core.gui.component.LevelComponent
 import com.willfp.eco.core.gui.menu.MenuLayer
 import com.willfp.eco.core.gui.page.PageChanger
 import com.willfp.eco.core.gui.setMask
@@ -74,7 +76,7 @@ object BattleTiersGUI {
 
         val pageChangeSound = PlayableSound.create(plugin.configYml.getSubsection("sound.page-turn"))
 
-        val components: List<BattleTierComponent>
+        val components: List<LevelComponent>
         val totalPages: Int
 
         when (layoutMode) {
@@ -97,7 +99,10 @@ object BattleTiersGUI {
                     emptyTierDisplayMode = emptyDisplayMode,
                     maxItemAmount = maxItemAmount
                 )
-                components = listOf(freeComponent, premiumComponent)
+                val markerComponent = TierMarkerComponent.patternOrNull(plugin)?.let {
+                    TierMarkerComponent(plugin, pass, it, maxItemAmount)
+                }
+                components = listOfNotNull(freeComponent, premiumComponent, markerComponent)
                 totalPages = maxOf(freeComponent.pages, premiumComponent.pages)
             }
 
