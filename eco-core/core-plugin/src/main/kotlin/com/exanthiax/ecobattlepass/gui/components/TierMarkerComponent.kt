@@ -20,7 +20,8 @@ import kotlin.math.roundToInt
  * Shows the player's progress through the tiers of [pass] in split layout, one marker per tier.
  *
  * Each marker shows `tiers-gui.buttons.marker.<state>`, where the state is `unlocked`,
- * `in-progress` or `locked`. The marker does not show rewards and does nothing when clicked.
+ * `in-progress` or `locked`, with the amount from `tiers-gui.buttons.marker.item-amount`.
+ * The marker does not show rewards and does nothing when clicked.
  */
 class TierMarkerComponent(
     private val plugin: EcoPlugin,
@@ -41,7 +42,7 @@ class TierMarkerComponent(
             player
         )
         val amount = evaluateExpression(
-            plugin.configYml.getString("tiers-gui.buttons.item-amount")
+            plugin.configYml.getString("tiers-gui.buttons.marker.item-amount")
                 .replace(oldValue = "%level%", newValue = level.toString()),
             placeholderContext(player = player)
         ).roundToInt().coerceIn(minimumValue = 1, maximumValue = maxItemAmount)
