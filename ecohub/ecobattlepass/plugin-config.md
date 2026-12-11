@@ -169,6 +169,15 @@ tiers-gui:
         - "123456789"
         - "000000000"
         - "000000000"
+      # Optional tier markers showing the player's progress, one per tier (all zeros = off).
+      # For example, "123456789" on the third row puts a marker between the two tracks.
+      marker-pattern:
+        - "000000000"
+        - "000000000"
+        - "000000000"
+        - "000000000"
+        - "000000000"
+        - "000000000"
 
   buttons:
     # The amount of the item as a function of the level
@@ -318,6 +327,25 @@ tiers-gui:
         - "%claimed-premium-rewards%"
         - ""
         - "&aCLAIMED"
+
+    # Tier markers in split layout (only used when layouts.split.marker-pattern has markers).
+    marker:
+      unlocked:
+        item: lime_stained_glass_pane
+        name: "&aTier %tier_numeral%"
+        lore:
+          - "&aREACHED"
+      in-progress:
+        item: yellow_stained_glass_pane
+        name: "&eTier %tier_numeral%"
+        lore:
+          - "&fProgress:"
+          - "&8» &e%percentage_progress%%"
+      locked:
+        item: red_stained_glass_pane
+        name: "&cTier %tier_numeral%"
+        lore:
+          - "&cLOCKED"
 
     # When a tier has no rewards (only used with empty-tier-display-mode: "icon").
     # Add no-reward under free-track or premium-track to change it for one track.
