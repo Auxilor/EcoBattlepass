@@ -7,7 +7,8 @@ enum class EmptyDisplayMode(val configKey: String) {
     HIDDEN("hidden"),
     HIDDEN_BEHIND_LEVEL("hidden-behind-level"),
     BEHIND_LEVEL("behind-level"),
-    ALL_CLAIMED("all");
+    ALL_CLAIMED("all"),
+    ICON("icon");
 
     companion object {
         private val BY_KEY = entries.associateBy { it.configKey }

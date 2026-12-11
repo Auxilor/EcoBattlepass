@@ -108,6 +108,7 @@ tiers-gui:
   # "hidden-behind-level" - Empty tiers at or below the player's level are hidden; others show normal
   # "behind-level"        - Empty tiers at or below the player's level show as claimed; others show normal
   # "all"                 - All empty tiers show as claimed regardless of level
+  # "icon"                - All empty tiers show the no-reward button
   empty-tier-display-mode: "normal"
 
   # Layout mode: "combined" (default, original behavior) or "split" (free on one row, premium on another)
@@ -312,6 +313,14 @@ tiers-gui:
         - "%claimed-premium-rewards%"
         - ""
         - "&aCLAIMED"
+
+    # When a tier has no rewards (only used with empty-tier-display-mode: "icon").
+    # Add no-reward under free-track or premium-track to change it for one track.
+    no-reward:
+      item: gray_stained_glass_pane
+      name: "&7Tier %tier_numeral%"
+      lore:
+        - "&7No rewards"
 
     # Split mode button configurations (only used when layout: split)
     # These override the default buttons for their respective tracks

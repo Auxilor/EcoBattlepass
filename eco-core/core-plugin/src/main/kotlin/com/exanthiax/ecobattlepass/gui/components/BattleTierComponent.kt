@@ -65,6 +65,7 @@ class BattleTierComponent(
             EmptyDisplayMode.ALL_CLAIMED -> "claimed"
             EmptyDisplayMode.BEHIND_LEVEL -> if (levelState == LevelState.UNLOCKED) "claimed" else levelState.key
             EmptyDisplayMode.NORMAL -> levelState.key
+            EmptyDisplayMode.ICON -> "no-reward"
         }
 
         // 2. Tier with no relevant rewards + NOT normal mode → apply special display mode
@@ -76,6 +77,7 @@ class BattleTierComponent(
                 EmptyDisplayMode.HIDDEN_BEHIND_LEVEL -> if (levelState == LevelState.UNLOCKED) "hidden" else levelState.key
                 EmptyDisplayMode.ALL_CLAIMED -> "claimed"
                 EmptyDisplayMode.BEHIND_LEVEL -> if (levelState == LevelState.UNLOCKED) "claimed" else levelState.key
+                EmptyDisplayMode.ICON -> "no-reward"
             }
         }
 
