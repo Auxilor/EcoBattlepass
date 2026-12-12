@@ -14,7 +14,7 @@ import com.willfp.eco.core.placeholder.context.placeholderContext
 import com.willfp.eco.util.NumberUtils.evaluateExpression
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import kotlin.math.roundToInt
+import kotlin.math.floor
 
 /**
  * Shows the player's progress through the tiers of [pass] in split layout, one marker per tier.
@@ -41,11 +41,13 @@ class TierMarkerComponent(
             pass,
             player
         )
-        val amount = evaluateExpression(
-            plugin.configYml.getString("tiers-gui.buttons.marker.item-amount")
-                .replace(oldValue = "%level%", newValue = level.toString()),
-            placeholderContext(player = player)
-        ).roundToInt().coerceIn(minimumValue = 1, maximumValue = maxItemAmount)
+        val amount = floor(
+            evaluateExpression(
+                plugin.configYml.getString("tiers-gui.buttons.marker.item-amount")
+                    .replace(oldValue = "%level%", newValue = level.toString()),
+                placeholderContext(player = player)
+            )
+        ).toInt().coerceIn(minimumValue = 1, maximumValue = maxItemAmount)
 
         return ItemStackBuilder(Items.lookup(item))
             .setDisplayName(tier.format(plugin.configYml.getString("$path.name"), player, null).firstOrNull().orEmpty())
