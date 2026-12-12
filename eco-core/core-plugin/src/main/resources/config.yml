@@ -166,6 +166,7 @@ tiers-gui:
         - "000000000"
       # Optional tier markers showing the player's progress, one per tier (all zeros = off).
       # For example, "123456789" on the third row puts a marker between the two tracks.
+      # It must have as many slots as free-pattern, or the markers are hidden.
       marker-pattern:
         - "000000000"
         - "000000000"

@@ -40,7 +40,11 @@ object BattleTiersGUI {
     var maxItemAmount: Int = 64
         private set
 
+    @Volatile
+    private var markerMismatchWarned = false
+
     fun onReload() {
+        markerMismatchWarned = false
         layoutMode = LayoutMode.fromConfig(
             plugin.configYml.getStringOrNull("tiers-gui.layout")
         )
@@ -66,6 +70,18 @@ object BattleTiersGUI {
         } else {
             64
         }
+    }
+
+    private fun matchesTierSlots(markerSlots: Int, tierSlots: Int): Boolean {
+        if (markerSlots != tierSlots && !markerMismatchWarned) {
+            markerMismatchWarned = true
+            plugin.logger.warning(
+                "tiers-gui.layouts.split.marker-pattern has $markerSlots markers, but free-pattern has " +
+                        "$tierSlots tiers. Tier markers are hidden until both have the same number of slots."
+            )
+        }
+
+        return markerSlots == tierSlots
     }
 
     fun createAndOpen(player: Player, pass: BattlePass, backButton: Boolean = false) {
@@ -99,8 +115,10 @@ object BattleTiersGUI {
                     emptyTierDisplayMode = emptyDisplayMode,
                     maxItemAmount = maxItemAmount
                 )
-                val markerComponent = TierMarkerComponent.patternOrNull(plugin)?.let {
-                    TierMarkerComponent(plugin, pass, it, maxItemAmount)
+                val markerComponent = TierMarkerComponent.patternOrNull(plugin)?.let { markerPattern ->
+                    TierMarkerComponent(plugin, pass, markerPattern, maxItemAmount).takeIf {
+                        matchesTierSlots(markerSlots = it.levelsPerPage, tierSlots = freeComponent.levelsPerPage)
+                    }
                 }
                 components = listOfNotNull(freeComponent, premiumComponent, markerComponent)
                 totalPages = maxOf(freeComponent.pages, premiumComponent.pages)
