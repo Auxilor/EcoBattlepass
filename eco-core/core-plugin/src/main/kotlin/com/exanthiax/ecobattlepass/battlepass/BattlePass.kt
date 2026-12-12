@@ -7,6 +7,8 @@ import com.exanthiax.ecobattlepass.api.hasPremium
 import com.exanthiax.ecobattlepass.categories.Categories
 import com.exanthiax.ecobattlepass.categories.Category
 import com.exanthiax.ecobattlepass.commands.dynamic.DynamicPassCommand
+import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
+import com.exanthiax.ecobattlepass.gui.components.EmptyDisplayMode
 import com.exanthiax.ecobattlepass.plugin
 import com.exanthiax.ecobattlepass.quests.ActiveBattleQuest
 import com.exanthiax.ecobattlepass.tiers.BPTier
@@ -168,15 +170,19 @@ class BattlePass(private val _id: String, val config: Config) : Registrable {
     }
 
     fun getClaimable(player: Player): Int {
-        return tiers.filter { tier ->
-            player.getTier(this) >= tier.number && when (player.hasReceivedTier(this, tier.number)) {
-                ReceivedTierState.RECEIVED -> false
-                ReceivedTierState.RECEIVED_FREE -> player.hasPremium(this)
-                ReceivedTierState.RECEIVED_PREMIUM -> true
-                ReceivedTierState.NOT_RECEIVED -> true
-            }
-        }.size
+        return tiers.count { tier ->
+            isClaimableInGui(tier) && player.getTier(this) >= tier.number &&
+                when (player.hasReceivedTier(this, tier.number)) {
+                    ReceivedTierState.RECEIVED -> false
+                    ReceivedTierState.RECEIVED_FREE -> player.hasPremium(this)
+                    ReceivedTierState.RECEIVED_PREMIUM -> true
+                    ReceivedTierState.NOT_RECEIVED -> true
+                }
+        }
     }
+
+    private fun isClaimableInGui(tier: BPTier): Boolean =
+        tier.rewards.isNotEmpty() || BattleTiersGUI.emptyDisplayMode == EmptyDisplayMode.NORMAL
 
     fun getClaimableTiers(player: Player): List<BPTier> {
         return tiers.filter {

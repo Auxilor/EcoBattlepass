@@ -113,6 +113,7 @@ tiers-gui:
   # "hidden-behind-level" - Empty tiers at or below the player's level are hidden; others show normal
   # "behind-level"        - Empty tiers at or below the player's level show as claimed; others show normal
   # "all"                 - All empty tiers show as claimed regardless of level
+  # "icon"                - All empty tiers show the no-reward button
   empty-tier-display-mode: "normal"
 
   # Layout mode: "combined" (default, original behavior) or "split" (free on one row, premium on another)
@@ -166,6 +167,16 @@ tiers-gui:
         - "000000000"
         - "000000000"
         - "123456789"
+        - "000000000"
+        - "000000000"
+      # Optional tier markers showing the player's progress, one per tier (all zeros = off).
+      # For example, "123456789" on the third row puts a marker between the two tracks.
+      # It must have as many slots as free-pattern, or the markers are hidden.
+      marker-pattern:
+        - "000000000"
+        - "000000000"
+        - "000000000"
+        - "000000000"
         - "000000000"
         - "000000000"
 
@@ -318,6 +329,36 @@ tiers-gui:
         - ""
         - "&aCLAIMED"
 
+    # Tier markers in split layout (only used when layouts.split.marker-pattern has markers).
+    marker:
+      # The amount of the marker as a function of the level, like item-amount above.
+      # For example, set item-amount to "1" to show the tier number only on the markers.
+      item-amount: "%level%"
+      unlocked:
+        item: lime_stained_glass_pane
+        name: "&aTier %tier_numeral%"
+        lore:
+          - "&aREACHED"
+      in-progress:
+        item: yellow_stained_glass_pane
+        name: "&eTier %tier_numeral%"
+        lore:
+          - "&fProgress:"
+          - "&8» &e%percentage_progress%%"
+      locked:
+        item: red_stained_glass_pane
+        name: "&cTier %tier_numeral%"
+        lore:
+          - "&cLOCKED"
+
+    # When a tier has no rewards (only used with empty-tier-display-mode: "icon").
+    # free-track and premium-track have their own no-reward for split layout.
+    no-reward:
+      item: gray_stained_glass_pane
+      name: "&7Tier %tier_numeral%"
+      lore:
+        - "&7No rewards"
+
     # Split mode button configurations (only used when layout: split)
     # These override the default buttons for their respective tracks
     free-track:
@@ -354,6 +395,11 @@ tiers-gui:
           - "%claimed-free-rewards%"
           - ""
           - "&aCLAIMED"
+      no-reward:
+        item: gray_stained_glass_pane
+        name: "&7Free Tier %tier_numeral%"
+        lore:
+          - "&7No rewards"
 
     premium-track:
       unlocked:
@@ -397,6 +443,11 @@ tiers-gui:
           - "%claimed-premium-rewards%"
           - ""
           - "&aCLAIMED"
+      no-reward:
+        item: gray_stained_glass_pane
+        name: "&7Premium Tier %tier_numeral%"
+        lore:
+          - "&7No rewards"
 
     # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages
     custom-slots: []
