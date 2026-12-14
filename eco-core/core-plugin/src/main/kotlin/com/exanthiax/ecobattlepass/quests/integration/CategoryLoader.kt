@@ -7,6 +7,7 @@ import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.quests.model.CategorySchedule
 import com.exanthiax.ecobattlepass.quests.service.category.Category
 import com.exanthiax.ecobattlepass.quests.service.category.CategoryDisplay
+import com.exanthiax.ecobattlepass.quests.service.category.LockedCategoryDisplay
 import com.exanthiax.ecobattlepass.quests.service.quest.ActiveQuest
 import com.exanthiax.ecobattlepass.quests.service.quest.BattleQuest
 import com.exanthiax.ecobattlepass.quests.service.quest.QuestSelectionService
@@ -56,9 +57,11 @@ class CategoryLoader(
                 item = item,
                 lore = lore,
                 priority = config.getInt("priority"),
-                lockedItem = config.getStringOrNull("locked.item") ?: item,
-                lockedName = config.getStringOrNull("locked.name") ?: name,
-                lockedLore = if (config.has("locked.lore")) config.getStrings("locked.lore") else lore
+                locked = LockedCategoryDisplay(
+                    item = config.getStringOrNull("locked.item") ?: item,
+                    name = config.getStringOrNull("locked.name") ?: name,
+                    lore = if (config.has("locked.lore")) config.getStrings("locked.lore") else lore
+                )
             ),
             schedule = CategorySchedule(
                 start = start,

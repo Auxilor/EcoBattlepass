@@ -41,7 +41,8 @@ class ClaimService(
         val countsEmpty = countsEmptyTiers()
 
         return pass.tiers.count { tier ->
-            (countsEmpty || tier.rewards.isNotEmpty()) && playerTier >= tier.number && when (state(player, pass, tier.number)) {
+            val isCounted = (countsEmpty || tier.rewards.isNotEmpty()) && playerTier >= tier.number
+            isCounted && when (state(player, pass, tier.number)) {
                 ReceivedTierState.RECEIVED -> false
                 ReceivedTierState.RECEIVED_FREE -> premium.hasPremium(player, pass)
                 ReceivedTierState.RECEIVED_PREMIUM, ReceivedTierState.NOT_RECEIVED -> true

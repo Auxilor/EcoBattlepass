@@ -33,10 +33,13 @@ class BattleTiersMenu(
             LayoutMode.SPLIT -> listOf(TierTrack.FREE, TierTrack.PREMIUM)
             LayoutMode.COMBINED -> listOf(TierTrack.COMBINED)
         }.map { BattleTierComponent(context, settings, cache, pass, it) }
-        val markers = TierMarkerComponent.patternOrNull(context.plugin)
-            ?.takeIf { settings.layoutMode == LayoutMode.SPLIT }
-            ?.let { TierMarkerComponent(context, pass, it, settings.maxItemAmount) }
-            ?.takeIf { settings.markersMatchTiers(markerSlots = it.levelsPerPage, tierSlots = tracks.first().levelsPerPage) }
+        val markerPattern = TierMarkerComponent.patternOrNull(context.plugin)
+            .takeIf { settings.layoutMode == LayoutMode.SPLIT }
+        val marker = markerPattern?.let { TierMarkerComponent(context, pass, it, settings.maxItemAmount) }
+        val markers = marker.takeIf {
+            marker != null &&
+                settings.markersMatchTiers(markerSlots = marker.levelsPerPage, tierSlots = tracks.first().levelsPerPage)
+        }
 
         menu(config.getStrings("tiers-gui.mask.pattern").size) {
             setTitle(format(config.getString("tiers-gui.title")).replace(

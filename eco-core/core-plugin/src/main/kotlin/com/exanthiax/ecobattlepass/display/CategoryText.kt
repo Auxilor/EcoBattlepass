@@ -40,10 +40,10 @@ class CategoryText(
         val locked = category.isLocked
 
         return ItemStackBuilder(
-            Items.lookup(render(if (locked) display.lockedItem else display.item, category, player)).getItem().clone()
+            Items.lookup(render(if (locked) display.locked.item else display.item, category, player)).getItem().clone()
         )
-            .setDisplayName(render(if (locked) display.lockedName else display.name, category, player))
-            .addLoreLines(render(if (locked) display.lockedLore else display.lore, category, player))
+            .setDisplayName(render(if (locked) display.locked.name else display.name, category, player))
+            .addLoreLines(render(if (locked) display.locked.lore else display.lore, category, player))
             .build()
     }
 

@@ -37,7 +37,7 @@ class Category(
 
     /** When the category opens: its own start, or its pass's start if that is later. */
     val unlockDate: LocalDateTime
-        get() = maxOf(pass.startDate, schedule.start)
+        get() = maxOf(a = pass.startDate, b = schedule.start)
 
     /** If the category has not opened yet. */
     val isLocked: Boolean

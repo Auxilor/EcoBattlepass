@@ -44,7 +44,9 @@ class TierMarkerComponent(
         ).toInt().coerceIn(minimumValue = 1, maximumValue = maxItemAmount)
 
         return ItemStackBuilder(Items.lookup(context.text.render(config.getString("$path.item"), tier, pass, player)))
-            .setDisplayName(context.lore.format(listOf(config.getString("$path.name")), pass, tier, player).firstOrNull().orEmpty())
+            .setDisplayName(
+                context.lore.format(listOf(config.getString("$path.name")), pass, tier, player).firstOrNull().orEmpty()
+            )
             .addLoreLines(context.lore.format(config.getStrings("$path.lore"), pass, tier, player))
             .setAmount(amount)
             .build()
