@@ -32,6 +32,7 @@ class TaskStore(private val activeTasks: () -> Sequence<ActiveTask>) {
         retireLegacy(profile, task)
         profile.write(task.keys.completed, false)
         profile.write(task.keys.progress, 0.0)
+        profile.write(task.quest.keys.completed, false)
     }
 
     private fun retireLegacy(profile: Profile, task: ActiveTask) {

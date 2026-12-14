@@ -27,6 +27,7 @@ class CategoryText(
             "%pass_id%" to category.pass.id,
             "%completed%" to quests.completedIn(player, category).toString(),
             "%total%" to category.quests.size.toString(),
+            "%timer%" to displayableTimer(category),
             "%time%" to displayableTime(category)
         )
         .formatEco(player = player, formatPlaceholders = true)
@@ -34,11 +35,26 @@ class CategoryText(
     fun render(inputs: List<String>, category: Category, player: Player): List<String> =
         inputs.map { render(it, category, player) }
 
-    fun displayItem(category: Category, player: Player): ItemStack =
-        ItemStackBuilder(Items.lookup(render(category.display.item, category, player)).getItem().clone())
-            .setDisplayName(render(category.display.name, category, player))
-            .addLoreLines(render(category.display.lore, category, player))
+    fun displayItem(category: Category, player: Player): ItemStack {
+        val display = category.display
+        val locked = category.isLocked
+
+        return ItemStackBuilder(
+            Items.lookup(render(if (locked) display.lockedItem else display.item, category, player)).getItem().clone()
+        )
+            .setDisplayName(render(if (locked) display.lockedName else display.name, category, player))
+            .addLoreLines(render(if (locked) display.lockedLore else display.lore, category, player))
             .build()
+    }
+
+    /** The category timer in `categories-gui.timer-format`, or `quests-icon.timer-format` without it. */
+    fun displayableTimer(category: Category): String {
+        val key = statusKey(category)
+
+        return (plugin.configYml.getStringOrNull("categories-gui.timer-format.$key")
+            ?: plugin.configYml.getString("quests-icon.timer-format.$key"))
+            .replace(oldValue = "%time%", newValue = displayableTime(category))
+    }
 
     /** What the category timer counts down to: `start`, `reset`, `end`, or `none`. */
     fun statusKey(category: Category): String = category.schedule.statusKey(LocalDateTime.now(), category.isActive)
@@ -53,7 +69,8 @@ class CategoryText(
                 LocalDateTime.now(),
                 category.isActive,
                 OffsetDateTime.now().offset,
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                category.unlockDate
             )
         )
     }

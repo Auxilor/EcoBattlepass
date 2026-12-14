@@ -17,7 +17,8 @@ class ClaimService(
     private val store: PassProgressStore,
     private val premium: PremiumService,
     private val rewards: RewardService,
-    private val events: EventDispatcher
+    private val events: EventDispatcher,
+    private val countsEmptyTiers: () -> Boolean = { true }
 ) {
     /** The claim state of the tier numbered [tier], or of the first tier above it. */
     fun state(player: Player, pass: BattlePass, tier: Int): ReceivedTierState {
@@ -31,12 +32,16 @@ class ClaimService(
         )
     }
 
-    /** How many unlocked tiers still have something [player] can claim. */
+    /**
+     * How many unlocked tiers still have something [player] can claim. A tier with no rewards counts
+     * only when [countsEmptyTiers], as the tiers menu shows it claimable then.
+     */
     fun claimable(player: Player, pass: BattlePass): Int {
         val playerTier = store.tier(player, pass)
+        val countsEmpty = countsEmptyTiers()
 
         return pass.tiers.count { tier ->
-            playerTier >= tier.number && when (state(player, pass, tier.number)) {
+            (countsEmpty || tier.rewards.isNotEmpty()) && playerTier >= tier.number && when (state(player, pass, tier.number)) {
                 ReceivedTierState.RECEIVED -> false
                 ReceivedTierState.RECEIVED_FREE -> premium.hasPremium(player, pass)
                 ReceivedTierState.RECEIVED_PREMIUM, ReceivedTierState.NOT_RECEIVED -> true

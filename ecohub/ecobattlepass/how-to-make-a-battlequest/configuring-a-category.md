@@ -30,6 +30,7 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 | Part | What it controls |
 | --- | --- |
 | **Display** | The name, item, and lore shown in the Categories GUI |
+| **Locked display** | The name, item, and lore shown before the category starts |
 | **Schedule** | Which pass it belongs to, its sort priority, and its start/duration/reset timing |
 | **Quests** | The quest IDs in the category, in display order |
 
@@ -39,7 +40,14 @@ name: "&8»&e Daily Challenges" # Category name
 item: nether_star 1 # Icon item
 lore:
   - "&a%completed%/%total% Complete"
-  - "&7%time%"
+  - "&7%timer%"
+
+# === Locked display: shown before the category starts ===
+locked:
+  item: gray_dye # Icon item while locked
+  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked
+  lore:
+    - "&7%timer%"
 
 # === Schedule: where and when it appears ===
 battlepass: battlepass # ID of the pass this category belongs to
@@ -63,8 +71,24 @@ name: "&8»&e Daily Challenges" # Category name
 item: nether_star 1 # Icon item
 lore:
   - "&a%completed%/%total% Complete"
-  - "&7%time%" # Start/reset/end timer for the category
+  - "&7%timer%" # Start/reset/end timer for the category
 ```
+
+### Locked display
+
+The optional `locked` section sets the icon shown while the category has not started, or while its pass has not started. Any key left out uses the normal `item`, `name` or `lore`, so a category with no `locked` section looks the same before and after it starts.
+
+```yaml
+locked:
+  item: gray_dye # Icon item while locked
+  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked
+  lore:
+    - "&7%timer%" # Shows "Locked, unlocks in ..." by default
+```
+
+:::tip
+The text `%timer%` shows for each state is set in `categories-gui.timer-format` in `config.yml`.
+:::
 
 ### Schedule
 
@@ -98,6 +122,7 @@ quests:
 | `%completed%` | The number of completed quests in the category. |
 | `%total%` | The total number of quests in the category. |
 | `%time%` | The time until the category's start, reset, or end. |
+| `%timer%` | The same time with its status text, such as "Locked, unlocks in 2d 4h", from `categories-gui.timer-format` in `config.yml`. |
 
 :::tip Troubleshooting
 - **Category doesn't appear?** The `battlepass` ID is wrong, or `start-date` is in the future. Check the ID matches a real pass and the date has passed.

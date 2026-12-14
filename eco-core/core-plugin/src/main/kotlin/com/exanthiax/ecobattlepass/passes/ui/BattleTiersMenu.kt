@@ -29,10 +29,14 @@ class BattleTiersMenu(
     fun open(player: Player, pass: BattlePass, backButton: Boolean = false) {
         val config = context.plugin.configYml
         val format = { line: String -> context.text.render(line, pass, player) }
-        val components = when (settings.layoutMode) {
+        val tracks = when (settings.layoutMode) {
             LayoutMode.SPLIT -> listOf(TierTrack.FREE, TierTrack.PREMIUM)
             LayoutMode.COMBINED -> listOf(TierTrack.COMBINED)
         }.map { BattleTierComponent(context, settings, cache, pass, it) }
+        val markers = TierMarkerComponent.patternOrNull(context.plugin)
+            ?.takeIf { settings.layoutMode == LayoutMode.SPLIT }
+            ?.let { TierMarkerComponent(context, pass, it, settings.maxItemAmount) }
+            ?.takeIf { settings.markersMatchTiers(markerSlots = it.levelsPerPage, tierSlots = tracks.first().levelsPerPage) }
 
         menu(config.getStrings("tiers-gui.mask.pattern").size) {
             setTitle(format(config.getString("tiers-gui.title")).replace(
@@ -40,14 +44,15 @@ class BattleTiersMenu(
                 newValue = pass.name
             ).formatEco())
 
-            maxPages(components.maxOf { it.pages })
+            maxPages(tracks.maxOf { it.pages })
 
             setMask(config, "tiers-gui")
 
-            components.forEach { addComponent(1, 1, it) }
+            tracks.forEach { addComponent(1, 1, it) }
+            markers?.let { addComponent(1, 1, it) }
 
             if (settings.openAtCurrentTier) {
-                defaultPage { components.first().getPageOf(context.store.tier(it, pass)).coerceAtLeast(1) }
+                defaultPage { tracks.first().getPageOf(context.store.tier(it, pass)).coerceAtLeast(1) }
             }
 
             if (backButton) {

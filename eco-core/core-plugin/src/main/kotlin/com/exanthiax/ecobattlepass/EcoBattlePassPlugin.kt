@@ -27,6 +27,7 @@ import com.exanthiax.ecobattlepass.passes.integration.BattlePassPlaceholders
 import com.exanthiax.ecobattlepass.passes.integration.MaxTierListener
 import com.exanthiax.ecobattlepass.passes.integration.PremiumListener
 import com.exanthiax.ecobattlepass.passes.integration.TierMenuSettings
+import com.exanthiax.ecobattlepass.passes.model.EmptyDisplayMode
 import com.exanthiax.ecobattlepass.passes.service.BattlePass
 import com.exanthiax.ecobattlepass.passes.service.BattlePassService
 import com.exanthiax.ecobattlepass.passes.service.PassProgressService
@@ -134,7 +135,10 @@ class EcoBattlePassPlugin : EcoPlugin() {
     private val taskStore = TaskStore { categoryService.activeTasks() }
     private val questCompletion = QuestCompletionService(taskStore, BukkitEventDispatcher)
     private val premium = PremiumService(this, store, BukkitEventDispatcher)
-    private val claims = ClaimService(store, premium, rewardService, BukkitEventDispatcher)
+    private val tierSettings = TierMenuSettings(this)
+    private val claims = ClaimService(store, premium, rewardService, BukkitEventDispatcher) {
+        tierSettings.emptyDisplayMode == EmptyDisplayMode.NORMAL
+    }
     private val claimRequests = ClaimRequestService(store, premium, claims)
     private val progression = ProgressionService(store, BukkitEventDispatcher, ::multiplierOf, logger)
     private val taskProgress = TaskProgressService(
@@ -161,7 +165,6 @@ class EcoBattlePassPlugin : EcoPlugin() {
     private val categoryText = CategoryText(this, questCompletion, durations)
     private val taskText = TaskText(this, taskProgress)
     private val tierLore = TierLore(this, premium, passText)
-    private val tierSettings = TierMenuSettings(this)
     private val tierCache = TierItemCache(this)
     private val questIcons = QuestIcon(this, categoryText, taskText)
 

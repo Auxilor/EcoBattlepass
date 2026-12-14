@@ -34,13 +34,19 @@ data class CategorySchedule(
         }
     }
 
-    /** Milliseconds until whatever [statusKey] names, from [nowMillis]. */
-    fun millisLeft(now: LocalDateTime, active: Boolean, offset: ZoneOffset, nowMillis: Long): Long {
+    /** Milliseconds until whatever [statusKey] names, from [nowMillis]; a closed category counts down to [unlock]. */
+    fun millisLeft(
+        now: LocalDateTime,
+        active: Boolean,
+        offset: ZoneOffset,
+        nowMillis: Long,
+        unlock: LocalDateTime = start
+    ): Long {
         val endMillis = end?.toInstant(offset)?.toEpochMilli() ?: Long.MAX_VALUE
         val reset = nextReset(now)
 
         val target = when {
-            !active -> start.toInstant(offset).toEpochMilli()
+            !active -> unlock.toInstant(offset).toEpochMilli()
             reset != null -> min(a = reset.toInstant(offset).toEpochMilli(), b = endMillis)
             else -> endMillis
         }

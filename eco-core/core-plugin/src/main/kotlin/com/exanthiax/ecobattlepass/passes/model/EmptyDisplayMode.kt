@@ -8,7 +8,8 @@ enum class EmptyDisplayMode(private val configKey: String) {
     HIDDEN("hidden"),
     HIDDEN_BEHIND_LEVEL("hidden-behind-level"),
     BEHIND_LEVEL("behind-level"),
-    ALL_CLAIMED("all");
+    ALL_CLAIMED("all"),
+    ICON("icon");
 
     /** The button key for an empty tier whose level state is [levelKey]; [NORMAL] keeps it. */
     fun keyFor(levelKey: String, unlocked: Boolean): String = when (this) {
@@ -17,6 +18,7 @@ enum class EmptyDisplayMode(private val configKey: String) {
         HIDDEN_BEHIND_LEVEL -> if (unlocked) "hidden" else levelKey
         BEHIND_LEVEL -> if (unlocked) "claimed" else levelKey
         ALL_CLAIMED -> "claimed"
+        ICON -> "no-reward"
     }
 
     companion object {

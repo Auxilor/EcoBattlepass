@@ -43,16 +43,22 @@ class CategoryLoader(
             DateTimeFormatter.ofPattern(plugin.configYml.getString("date-format"))
         )
         val duration = config.getInt("duration")
+        val name = config.getString("name")
+        val item = config.getString("item")
+        val lore = config.getStrings("lore")
 
         return Category(
             id = id,
             pass = pass,
             display = CategoryDisplay(
-                name = config.getString("name"),
+                name = name,
                 title = config.getString("gui-title"),
-                item = config.getString("item"),
-                lore = config.getStrings("lore"),
-                priority = config.getInt("priority")
+                item = item,
+                lore = lore,
+                priority = config.getInt("priority"),
+                lockedItem = config.getStringOrNull("locked.item") ?: item,
+                lockedName = config.getStringOrNull("locked.name") ?: name,
+                lockedLore = if (config.has("locked.lore")) config.getStrings("locked.lore") else lore
             ),
             schedule = CategorySchedule(
                 start = start,

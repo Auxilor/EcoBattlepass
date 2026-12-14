@@ -35,6 +35,14 @@ class Category(
     override val isActive: Boolean
         get() = pass.isActive && schedule.isOpen(LocalDateTime.now())
 
+    /** When the category opens: its own start, or its pass's start if that is later. */
+    val unlockDate: LocalDateTime
+        get() = maxOf(pass.startDate, schedule.start)
+
+    /** If the category has not opened yet. */
+    val isLocked: Boolean
+        get() = !isActive && LocalDateTime.now().isBefore(unlockDate)
+
     /** If the category's tasks were bound as active at the last binding update. */
     @Volatile
     var consideredActive: Boolean = isActive
