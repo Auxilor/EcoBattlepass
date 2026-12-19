@@ -1,5 +1,5 @@
 display:
-  display-name: "Chatter"
+  name: "Chatter"
   lore:
     - "&8»&7 Send &cVictory belongs to the bold! &a%required_task_xp%&7 times"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

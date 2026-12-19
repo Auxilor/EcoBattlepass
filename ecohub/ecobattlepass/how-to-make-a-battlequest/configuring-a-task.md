@@ -8,7 +8,7 @@ A **task** is the trackable action behind a quest, e.g. "kill 100 chickens". Eac
 ## Quick start
 
 1. Open the `/plugins/EcoBattlepass/tasks/` folder and copy `_example.yml` to a new file, e.g. `chickens.yml`. The file name is the task ID.
-2. Set the `display` `display-name` and `lore` shown in the quest.
+2. Set the `display` `name` and `lore` shown in the quest.
 3. Under `xp-gain-methods:`, set a `trigger`, a `value` or `multiplier`, and optional `filters`. See the triggers list.
 4. Reference the task ID from a [quest](configuring-a-quest), run `/ecobattlepass reload`, and confirm the action raises the task's progress in game.
 
@@ -34,7 +34,7 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 # === Display: what shows in the quest ===
 display:
-  display-name: Chickens # Task name
+  name: Chickens # Task name
   lore:
     - "&7Kill chickens"
     - "&7%current_task_xp%/%required_task_xp%"
@@ -50,11 +50,11 @@ xp-gain-methods:
 
 ### Display
 
-The `display` block is the task's name and lore inside the quest.
+The `display` block is the task's name and lore inside the quest. The older `display-name` key still works; `name` wins when both are set.
 
 ```yaml
 display:
-  display-name: Chickens # Task name
+  name: Chickens # Task name
   lore:
     - "&7Kill chickens"
     - "&7%current_task_xp%/%required_task_xp%"

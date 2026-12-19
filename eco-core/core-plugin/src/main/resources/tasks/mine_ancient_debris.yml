@@ -1,5 +1,5 @@
 display:
-  display-name: "Miner"
+  name: "Miner"
   lore:
     - "&8»&7 Mine &a%required_task_xp%&7 ancient debris"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

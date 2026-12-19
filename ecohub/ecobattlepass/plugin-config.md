@@ -35,7 +35,7 @@ battlepass-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -50,7 +50,7 @@ battlepass-gui:
   buttons:
     tiers:
       # Supports PlaceholderAPI placeholders, resolved per-player at display time. Examples:
-      # item: player_head name:%player_name%         # Player's own head
+      # item: player_head head:%player_name%         # Player's own head
       # item: diamond_sword                          # A simple item
       item: lime_stained_glass_pane
       name: "&aTiers"
@@ -124,7 +124,7 @@ tiers-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -193,8 +193,11 @@ tiers-gui:
 
     prev-page:
       item:
-        active: orange_stained_glass_pane name:"&aPrevious page"
-        inactive: gray_stained_glass_pane name:"&7No more pages"
+        active: orange_stained_glass_pane
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&aPrevious page"
+        inactive: "&7No more pages"
       lore:
         active: []
         inactive: []
@@ -205,8 +208,11 @@ tiers-gui:
 
     next-page:
       item:
-        active: orange_stained_glass_pane name:"&aNext Page"
-        inactive: gray_stained_glass_pane name:"&7No more pages"
+        active: orange_stained_glass_pane
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&aNext Page"
+        inactive: "&7No more pages"
       lore:
         active: []
         inactive: []
@@ -217,8 +223,8 @@ tiers-gui:
 
     close:
       enabled: true
-      # Supports both "material" (legacy) and "item" key.
-      # Also supports separate "name" key or inline name in item string.
+      # The item is set with the "item" key.
+      # The name is set with the separate "name" key.
       item: barrier
       name: "&cClose"
       location:
@@ -467,7 +473,7 @@ categories-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -486,8 +492,11 @@ categories-gui:
   buttons:
     next-page:
       item:
-        active: orange_stained_glass_pane name:"&aNext page"
-        inactive: gray_stained_glass_pane name:""
+        active: orange_stained_glass_pane
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&aNext page"
+        inactive: ""
       lore:
         active: []
         inactive: []
@@ -497,8 +506,11 @@ categories-gui:
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
       item:
-        active: orange_stained_glass_pane name:"&aPrevious page"
-        inactive: gray_stained_glass_pane name:""
+        active: orange_stained_glass_pane
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&aPrevious page"
+        inactive: ""
       lore:
         active: []
         inactive: []
@@ -530,13 +542,13 @@ quests-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
     # And so on, you can add up to 9.
     materials:
-      - black_stained_glass_pane name:" "
+      - black_stained_glass_pane
     pattern:
       # For this GUI, "q" represents a slot for a quest.
       # Quests are sorted in the order they are in the categories.yml file.
@@ -549,8 +561,11 @@ quests-gui:
   buttons:
     next-page:
       item:
-        active: orange_stained_glass_pane name:"&aNext page"
-        inactive: black_stained_glass_pane name:" "
+        active: orange_stained_glass_pane
+        inactive: black_stained_glass_pane
+      name:
+        active: "&aNext page"
+        inactive: " "
       lore:
         active: []
         inactive: []
@@ -560,8 +575,11 @@ quests-gui:
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
       item:
-        active: orange_stained_glass_pane name:"&aPrevious page"
-        inactive: black_stained_glass_pane name:" "
+        active: orange_stained_glass_pane
+        inactive: black_stained_glass_pane
+      name:
+        active: "&aPrevious page"
+        inactive: " "
       lore:
         active: []
         inactive: []

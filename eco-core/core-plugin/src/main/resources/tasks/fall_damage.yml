@@ -1,5 +1,5 @@
 display:
-  display-name: "Clumsy"
+  name: "Clumsy"
   lore:
     - "&8»&7 Take &a%required_task_xp%&7 fall damage"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"
