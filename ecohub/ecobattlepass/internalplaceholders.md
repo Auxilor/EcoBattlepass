@@ -47,6 +47,16 @@ All the placeholders from the BattlePass GUI work here. Additionally:
 | `%time%`          | Time until the category start/reset/end    |                                 |
 | `%timer%`         | The start/reset/end timer with its status text, from `categories-gui.timer-format` in `config.yml` | |
 
+## Quest icons
+
+| Placeholder | Description |
+| --- | --- |
+| `%quest_name%` | The quest's name |
+| `%quest_description%` | The quest's lore, one line per lore line |
+| `%quest_tasks%` | The quest's tasks, split by `quests-icon.tasks-separator` in `config.yml` |
+| `%quest_tier%` | The track the quest gives XP on, free or premium |
+| `%quest_timer%` | The category's timer, from `quests-icon.timer-format` in `config.yml` |
+
 ## Tasks lore
 
 | Placeholder          | Description                      | Options                     |
@@ -54,6 +64,7 @@ All the placeholders from the BattlePass GUI work here. Additionally:
 | `%task%`             | The name of the task             | add `_id` for the task ID   |
 | `%current_task_xp%`  | Player's current XP in the task  | add `_formatted` for commas |
 | `%required_task_xp%` | XP required to complete the task | add `_formatted` for commas |
+| `%task_lore%`        | The task's lore, one line per lore line | |
 
 ## Other internal placeholders
 
@@ -62,6 +73,8 @@ All the placeholders from the BattlePass GUI work here. Additionally:
 | `%level%`    | The battlepass tier  | Useful for math inside battlepass config             |
 | `%page%`     | The current page     | Available in Category, Quest and Tiers GUI titles    |
 | `%max_page%` | The total page count | Available in Category, Quest and Tiers GUI titles    |
+| `%next_tier%` | The tier after the current one | Add `_numeral` for numerals. Available alongside `%tier%` |
+| `%reward%` | The reward's name | Available in the `reward-claim` and `premium-required` messages in `lang.yml` |
 | `%category%` | The category name    | Available for Quest GUI title                        |
 
 <hr/>
