@@ -3,7 +3,7 @@ title: "Configuring a Category"
 sidebar_position: 1
 ---
 
-A **category** groups quests together in the Quests GUI and controls when they're available. Each category is one config file that sets its **display**, its **schedule** (start, duration, reset), and the **quests** it contains. This page builds one from scratch.
+A **category** groups quests together in the Quests GUI and controls when they're available. Each category is one config file that sets its **display**, its **schedule** (start, duration, reset), and the **quests** it contains. This page covers making one from scratch.
 
 ## Quick start
 
@@ -36,25 +36,26 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ```yaml
 # === Display: what shows in the Categories GUI ===
-name: "&8»&e Daily Challenges" # Category name
-item: nether_star 1 # Icon item
+name: "&8»&e Daily Challenges" # Category name.
+gui-title: "Daily Challenges" # Optional. The title of this category's Quests GUI.
+item: nether_star 1 # Icon item.
 lore:
   - "&a%completed%/%total% Complete"
   - "&7%timer%"
 
 # === Locked display: shown before the category starts ===
 locked:
-  item: gray_dye # Icon item while locked
-  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked
+  item: gray_dye # Icon item while locked.
+  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked.
   lore:
     - "&7%timer%"
 
 # === Schedule: where and when it appears ===
-battlepass: battlepass # ID of the pass this category belongs to
-priority: 0 # Sort order; 0 is highest and shows first
-start-date: 2025-03-23 00:00 # When it starts; format YYYY-MM-DD HH:MM
-duration: 100000 # Minutes it stays open; -1 for no end
-reset-time: 1440 # Minutes between resets; 1440 = daily, -1 for no reset
+battlepass: battlepass # ID of the pass this category belongs to.
+priority: 0 # Sort order. 0 is highest and shows first.
+start-date: 2025-03-23 00:00 # When it starts, in the date-format from config.yml.
+duration: 100000 # Minutes it stays open; -1 for no end.
+reset-time: 1440 # Minutes between resets. 1440 = daily, -1 for no reset.
 
 # === Quests: the quests in this category ===
 quests:
@@ -67,11 +68,11 @@ quests:
 The display fields set the category's icon in the Categories GUI.
 
 ```yaml
-name: "&8»&e Daily Challenges" # Category name
-item: nether_star 1 # Icon item
+name: "&8»&e Daily Challenges" # Category name.
+item: nether_star 1 # Icon item.
 lore:
   - "&a%completed%/%total% Complete"
-  - "&7%timer%" # Start/reset/end timer for the category
+  - "&7%timer%" # Start/reset/end timer for the category.
 ```
 
 ### Locked display
@@ -80,10 +81,10 @@ The optional `locked` section sets the icon shown while the category has not sta
 
 ```yaml
 locked:
-  item: gray_dye # Icon item while locked
-  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked
+  item: gray_dye # Icon item while locked.
+  name: "&8»&7 Daily Challenges &c(Locked)" # Category name while locked.
   lore:
-    - "&7%timer%" # Shows "Locked, unlocks in ..." by default
+    - "&7%timer%" # Shows "Locked, unlocks in ..." by default.
 ```
 
 :::tip
@@ -95,11 +96,11 @@ The text `%timer%` shows for each state is set in `categories-gui.timer-format` 
 These fields tie the category to a pass and control its timing.
 
 ```yaml
-battlepass: battlepass # ID of the pass this category belongs to
-priority: 0 # Sort order; 0 is highest priority and shows first
-start-date: 2025-03-23 00:00 # When it starts; format YYYY-MM-DD HH:MM
-duration: 100000 # Minutes the category stays open; -1 for no end
-reset-time: 1440 # Minutes between resets; 1440 = daily, -1 for no reset
+battlepass: battlepass # ID of the pass this category belongs to.
+priority: 0 # Sort order. 0 is highest priority and shows first.
+start-date: 2025-03-23 00:00 # When it starts, in the date-format from config.yml.
+duration: 100000 # Minutes the category stays open; -1 for no end.
+reset-time: 1440 # Minutes between resets. 1440 = daily, -1 for no reset.
 ```
 
 Resets are counted from `start-date`, so a `reset-time` of `1440` resets at the same time every day. A reset that falls while the server is offline runs on the next start, and each quest picks a new set of tasks when it resets.

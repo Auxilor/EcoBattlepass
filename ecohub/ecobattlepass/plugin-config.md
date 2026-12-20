@@ -8,7 +8,7 @@ The main config file is `config.yml`, found at `/plugins/EcoBattlepass/config.ym
 ## Default config.yml
 
 ```yaml
-# Worlds that EcoBattlepass should be disabled in
+# Worlds that EcoBattlepass should be disabled in.
 disabled-in-worlds: []
 
 # The amount of time (in milliseconds) that the GUI icons should be cached for
@@ -27,7 +27,7 @@ time-format:
   minutes: "&6%value%&fm"
   seconds: "&6%value%&fs"
 
-# GUI Configuration for the Battlepass GUI (/battlepass)
+# GUI Configuration for the Battlepass GUI (/battlepass).
 battlepass-gui:
   title: "EcoBattlepass"
   mask:
@@ -67,7 +67,7 @@ battlepass-gui:
       location:
         row: 2
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
     # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
@@ -84,7 +84,7 @@ battlepass-gui:
       location:
         row: 2
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     close:
       enabled: true
@@ -93,14 +93,14 @@ battlepass-gui:
       location:
         row: 3
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-    # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
     custom-slots: []
 
-# GUI Configuration for the Tiers GUI (/battlepass tiers)
+# GUI Configuration for the Tiers GUI (/battlepass tiers).
 tiers-gui:
-  # Supports %page% and %max_page% placeholders
+  # Supports %page% and %max_page% placeholders.
   title: "EcoBattlepass: Tiers (%page%/%max_page%)"
 
   # Whether to open the tiers GUI at the player's current tier page.
@@ -116,7 +116,7 @@ tiers-gui:
   # "icon"                - All empty tiers show the no-reward button
   empty-tier-display-mode: "normal"
 
-  # Layout mode: "combined" (default, original behavior) or "split" (free on one row, premium on another)
+  # Layout mode: "combined" (default, original behavior) or "split" (free on one row, premium on another).
   layout: "combined"
 
   mask:
@@ -181,7 +181,7 @@ tiers-gui:
         - "000000000"
 
   buttons:
-    # The amount of the item as a function of the level
+    # The amount of the item as a function of the level.
     item-amount: "%level%"
     # For example, increasing every 10 levels would be "ceil((%level% + 1) / 10)"
     # The value is always rounded down.
@@ -204,7 +204,7 @@ tiers-gui:
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
       item:
@@ -219,7 +219,7 @@ tiers-gui:
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     close:
       enabled: true
@@ -230,7 +230,7 @@ tiers-gui:
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # Reward placeholders documentation:
     # These placeholders are used in tier button lore to display rewards
@@ -455,12 +455,12 @@ tiers-gui:
         lore:
           - "&7No rewards"
 
-    # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
     custom-slots: []
 
-# GUI Configuration for the Categories GUI (/battlepass quests)
+# GUI Configuration for the Categories GUI (/battlepass quests).
 categories-gui:
-  # Supports %page% and %max_page% placeholders
+  # Supports %page% and %max_page% placeholders.
   title: "&8Categories: %page%/%max_page%"
   # The text of the %timer% placeholder in category names and lore, by category state.
   timer-format:
@@ -503,7 +503,7 @@ categories-gui:
       location:
         row: 5
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     prev-page:
       item:
         active: orange_stained_glass_pane
@@ -517,7 +517,7 @@ categories-gui:
       location:
         row: 5
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     close:
       enabled: true
       item: barrier
@@ -525,17 +525,17 @@ categories-gui:
       location:
         row: 5
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
     # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
 
-    # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
     custom-slots: []
 
-# GUI Configuration for the Quests GUI
+# GUI Configuration for the Quests GUI.
 quests-gui:
-  # Supports %category%, %page% and %max_page% placeholders
+  # Supports %category%, %page% and %max_page% placeholders.
   title: "&8%category%: %page%/%max_page%"
   mask:
     # The way the mask works is by having a list of materials
@@ -572,7 +572,7 @@ quests-gui:
       location:
         row: 5
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     prev-page:
       item:
         active: orange_stained_glass_pane
@@ -586,7 +586,7 @@ quests-gui:
       location:
         row: 5
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     close:
       enabled: true
       item: barrier
@@ -594,15 +594,15 @@ quests-gui:
       location:
         row: 5
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
     # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#quest-gui
 
-    # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
     custom-slots: []
 
-# GUI Configuration for the Quest Icon
+# GUI Configuration for the Quest Icon.
 quests-icon:
   timer-format:
     start: "Starts in %time%"
@@ -613,21 +613,21 @@ quests-icon:
     - "&a%task%"
     - " %task_lore%"
   tasks-separator: []
-  name: "&6%quest_name%" # The name of the quest
+  name: "&6%quest_name%" # The name of the quest.
   lore:
-    - "&7%quest_description%" # This shows the description of the quest
+    - "&7%quest_description%" # This shows the description of the quest.
     - ""
-    - "&a%quest_tasks%" # This shows the tasks and their progress
+    - "&a%quest_tasks%" # This shows the tasks and their progress.
     - ""
-    - "&7%quest_tier%" # Premium or Both
+    - "&7%quest_tier%" # Premium or Both.
     - "&7%quest_timer%" # This shows either: When it unlocks, when it started, or the time until it resets.
 
 sound:
   tier-up:
-    enabled: true # Whether the sound is enabled
-    sound: block.anvil.use # The sound to play
-    volume: 1 # The volume of the sound
-    pitch: 1 # The pitch of the sound
+    enabled: true # Whether the sound is enabled.
+    sound: block.anvil.use # The sound to play.
+    volume: 1 # The volume of the sound.
+    pitch: 1 # The pitch of the sound.
   reward-claim:
     enabled: true
     sound: block.anvil.use

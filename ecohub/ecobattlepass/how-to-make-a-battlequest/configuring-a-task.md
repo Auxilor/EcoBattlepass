@@ -3,7 +3,7 @@ title: "Configuring a Task"
 sidebar_position: 3
 ---
 
-A **task** is the trackable action behind a quest, e.g. "kill 100 chickens". Each task is one config file with a **display** and one or more **XP gain methods** that turn in-game triggers into progress. This page builds one from scratch.
+A **task** is the trackable action behind a quest, e.g. "kill 100 chickens". Each task is one config file with a **display** and one or more **XP gain methods** that turn in-game triggers into progress. This page covers making one from scratch.
 
 ## Quick start
 
@@ -34,16 +34,17 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 # === Display: what shows in the quest ===
 display:
-  name: Chickens # Task name
+  item: feather # Optional. The task's icon.
+  name: Chickens # Task name.
   lore:
     - "&7Kill chickens"
     - "&7%current_task_xp%/%required_task_xp%"
 
 # === XP gain methods: how progress is earned ===
 xp-gain-methods:
-  - trigger: kill # The libreforge trigger to listen for
-    value: 1 # Flat progress per trigger; use "multiplier" to scale the trigger's value
-    filters: # Optional; restrict which triggers count
+  - trigger: kill # The libreforge trigger to listen for.
+    value: 1 # Flat progress per trigger. Use "multiplier" to scale the trigger's value.
+    filters: # Optional. Restrict which triggers count.
       entities:
         - chicken
 ```
@@ -54,7 +55,8 @@ The `display` block is the task's name and lore inside the quest. The older `dis
 
 ```yaml
 display:
-  name: Chickens # Task name
+  item: feather # Optional. The task's icon.
+  name: Chickens # Task name.
   lore:
     - "&7Kill chickens"
     - "&7%current_task_xp%/%required_task_xp%"
@@ -66,9 +68,9 @@ Each method takes a trigger, a count, optional conditions, args, and filters. Us
 
 ```yaml
 xp-gain-methods:
-  - trigger: kill # See the triggers list for all options
-    value: 1 # Use "multiplier" instead to scale the trigger's value
-    filters: # Optional; here, only chickens count
+  - trigger: kill # See the triggers list for all options.
+    value: 1 # Use "multiplier" instead to scale the trigger's value.
+    filters: # Optional. Here, only chickens count.
       entities:
         - chicken
 ```
@@ -95,5 +97,5 @@ xp-gain-methods:
 ## Where to go next
 
 - **Use the task:** [Configuring a quest](configuring-a-quest) is where you attach task IDs.
-- **Triggers:** the triggers list covers every `trigger` you can use.
+- **Triggers:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) covers the `trigger` and `filters` you can use.
 - **Defaults:** the shipped tasks live [here](https://github.com/Auxilor/EcoBattlepass/tree/master/eco-core/core-plugin/src/main/resources/tasks).
