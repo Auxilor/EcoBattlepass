@@ -128,7 +128,7 @@ Override priority, highest to lowest: track-specific override, then generic over
 | `%level%` | The battlepass tier/level. Useful for XP scaling in `xp-formula`. |
 
 :::tip Troubleshooting
-- **Pass command does nothing?** The `command` value is wrong or the player lacks `ecobattlepass.command.<command>`, which only operators have until it is granted. Check the command name and permission.
+- **Pass command does nothing?** The `command` value is wrong or the player lacks `ecobattlepass.command.<command>`. Check the command name and permission.
 - **Premium rewards won't claim?** The player is missing the `premium-permission` you set. Grant it, or set the reward's `tier` to `free`.
 - **Config won't load after editing?** The file name (the ID) has invalid characters. Use lowercase letters, numbers, and underscores only.
 - **Tiers look wrong in the GUI?** A per-tier `display` override is taking priority over `config.yml`. Remove the override to fall back to the defaults.

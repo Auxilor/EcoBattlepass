@@ -27,10 +27,6 @@ Every command and permission EcoBattlepass registers, for looking up what each o
 
 `all` targets every online player.
 
-:::warning
-EcoBattlepass does not declare its permissions, so every node above is for operators only until you grant it. Grant `ecobattlepass.command.<command>` to players so they can open the pass.
-:::
-
 ## Additional permissions
 
 | Permission                               | Description                                                                                                |
