@@ -1,5 +1,5 @@
 display:
-  display-name: "Chatter"
+  name: "Chatter"
   lore:
     - "&8»&7 Send &a%required_task_xp%&7 messages"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

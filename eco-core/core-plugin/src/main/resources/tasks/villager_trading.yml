@@ -1,5 +1,5 @@
 display:
-  display-name: "Master Bargainer"
+  name: "Master Bargainer"
   lore:
     - "&8»&7 Earn &a%required_task_xp%&7 villager trading experience"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

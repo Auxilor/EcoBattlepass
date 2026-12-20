@@ -74,7 +74,7 @@ All the placeholders from the BattlePass GUI work here. Additionally:
 | `%page%`     | The current page     | Available in Category, Quest and Tiers GUI titles    |
 | `%max_page%` | The total page count | Available in Category, Quest and Tiers GUI titles    |
 | `%next_tier%` | The tier after the current one | Add `_numeral` for numerals. Available alongside `%tier%` |
-| `%reward%` | The reward's name | Available in the `reward-claim` and `premium-required` messages in `lang.yml` |
+| `%reward%` | The reward's name | Available in the `reward-claim` and `premium-required` messages in your language file |
 | `%category%` | The category name    | Available for Quest GUI title                        |
 
 <hr/>

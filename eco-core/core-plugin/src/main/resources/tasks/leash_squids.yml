@@ -1,5 +1,5 @@
 display:
-  display-name: "Why Squid?"
+  name: "Why Squid?"
   lore:
     - "&8»&7 Leash &a%required_task_xp%&7 squids"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

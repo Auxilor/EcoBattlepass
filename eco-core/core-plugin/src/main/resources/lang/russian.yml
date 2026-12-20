@@ -1,0 +1,280 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "Перезагружено за %time% мс! Загружено боевых пропусков: %count%."
+  invalid-command: "&cНеизвестная подкоманда!"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  tier-up: "&7Ты достиг уровня &a%tier%&7."
+  quest-complete: "&7Ты выполнил квест &a%quest%&7."
+  reward-claim: "&7Ты получил награду &a%reward%&7."
+  premium-required: "&cНужен премиум &6%pass%&c, чтобы забрать &a%reward%&c!"
+  # Command input errors
+  player-required: "&cУкажи игрока!"
+  player-not-found: "&cИгрок не найден!"
+  pass-required: "&cУкажи боевой пропуск!"
+  pass-not-found: "&cНеверный боевой пропуск!"
+  amount-required: "&cУкажи количество!"
+  invalid-amount: "&cНеверное количество!"
+  category-required: "&cУкажи категорию!"
+  quest-required: "&cУкажи квест!"
+  task-required: "&cУкажи задачу!"
+  invalid-category: "&cНеверная категория!"
+  invalid-quest: "&cНеверный квест!"
+  invalid-task: "&cНеверная задача!"
+  # Success Messages
+  given-experience: "&7Игроку &6%playername%&7 выдано &b%amount%&7 опыта &r%pass%&7."
+  received-experience: "&7Ты получил &b%amount%&7 опыта &r%pass%&7."
+  given-tiers: "&7Игроку &6%playername%&7 выдано уровней &r%pass%&7: &b%amount%&7."
+  received-tiers: "&7Ты получил уровней &r%pass%&7: &b%amount%&7."
+  given-task-progress: "&7Игроку &6%playername%&7 выдано &b%amount%&7 прогресса задачи &e%task%&7 в &r%pass%&7."
+  received-task-progress: "&7Ты получил &b%amount%&7 прогресса задачи &e%task%&7 в &r%pass%&7."
+  reset-player: "&7Данные боевого пропуска &r%pass% &7сброшены для игрока &6%playername%&7."
+  reset-task: "&7Задача '&e%task%&7' в &r%pass% &7сброшена для &6%playername%&7."
+  premium-given: "&7Премиум &6%pass% &7выдан игроку &6%playername%&7."
+  premium-removed: "&7Премиум &6%pass% &7снят с игрока &6%playername%&7."
+  already-premium: "&cУ игрока &6%playername% &cуже есть премиум &6%pass%&c!"
+  not-premium: "&cУ игрока &6%playername% &cнет премиума &6%pass%&c!"
+  premium-unlocked: "&7Ты открыл премиум &6%pass%&7!"
+  premium-revoked: "&7Твой премиум &6%pass% &7отозван."
+  premium-broadcast: "&b%playername% &7открыл премиум &6%pass%&7!"
+  completed-task: "&7Задача '&e%task%&7' в &r%pass% &7выполнена для &6%playername%&7."
+  task-already-completed: "&eЗадача %task% в %pass% уже выполнена для %playername%."
+  # Claim command errors
+  tier-not-found: "&cУровень %tier% не найден!"
+  tier-not-unlocked: "&cТы ещё не открыл уровень &a%tier%&7!"
+  tier-already-claimed: "&cТы уже забрал все награды уровня &a%tier%&7!"
+  no-rewards-to-claim: "&cУ тебя нет наград, которые можно забрать!"
+  claim-no-premium: "&cУ тебя нет премиум-доступа, чтобы забрать премиум-награды!"
+  # Claim command success
+  claim-all-success: "&7Забраны награды уровней: &a%count%&7."
+
+
+pass-type:
+  free: "&9Бесплатный"
+  premium: "&6Премиум"
+
+"yes": "&aДа"
+"no": "&cНет"
+infinity: "∞"
+category-expired: "&cКатегория истекла"
+category-in-progress: "&aКатегория открыта"
+season-finished: "&cЗавершён"
+season-not-started: "&eскоро"
+waiting-for-week: "&eОжидание..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&fд"
+      hours: "&6%value%&fч"
+      minutes: "&6%value%&fм"
+      seconds: "&6%value%&fс"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&aУровни"
+          lore:
+            - ""
+            - "&aЛКМ&7, чтобы увидеть свой"
+            - "&7прогресс боевого пропуска"
+            - "&7и забрать награды"
+            - ""
+            - "&7Уровень: &a%tier%"
+            - "&7Опыт: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7Прогресс: &a%percentage_progress%%"
+            - "&7Можно забрать уровней: &a%claimable_tiers%"
+        quests:
+          name: "&6Квесты"
+          lore:
+            - ""
+            - "&6ЛКМ&7, чтобы увидеть"
+            - "&7все доступные квесты"
+            - "&7и свой прогресс"
+            - ""
+        close:
+          name: "&cЗакрыть"
+    tiers-gui:
+      title: "EcoBattlepass: Уровни (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          name:
+            active: "&aПредыдущая страница"
+            inactive: "&7Больше страниц нет"
+        next-page:
+          name:
+            active: "&aСледующая страница"
+            inactive: "&7Больше страниц нет"
+        close:
+          name: "&cЗакрыть"
+        empty-rewards-format: "&8&oНа этом уровне нет наград!"
+        unlocked-free:
+          name: "&aУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%premium-rewards%"
+            - ""
+            - "&aЗАБРАТЬ"
+        unlocked:
+          name: "&aУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%premium-rewards%"
+            - ""
+            - "&aЗАБРАТЬ"
+        premium-required:
+          name: "&aУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%claimed-free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%premium-rewards%"
+            - ""
+            - "&6КУПИ БОЕВОЙ ПРОПУСК, ЧТОБЫ ЗАБРАТЬ ПРЕМИУМ-НАГРАДЫ"
+        in-progress:
+          name: "&eУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%premium-rewards%"
+            - ""
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &fопыта"
+        locked:
+          name: "&cУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%premium-rewards%"
+            - ""
+            - "&cЗАКРЫТО"
+        claimed:
+          name: "&aУровень %tier_numeral%"
+          lore:
+            - "&7Награды:"
+            - "&7Бесплатный уровень:"
+            - "%claimed-free-rewards%"
+            - "&7Премиум-уровень:"
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&aПОЛУЧЕНО"
+        free-track:
+          unlocked:
+            name: "&aБесплатный уровень %tier_numeral%"
+            lore:
+              - "&7Бесплатные награды:"
+              - "%free-rewards%"
+              - ""
+              - "&aЗАБРАТЬ"
+          locked:
+            name: "&cБесплатный уровень %tier_numeral%"
+            lore:
+              - "&7Бесплатные награды:"
+              - "%free-rewards%"
+              - ""
+              - "&cЗАКРЫТО"
+          in-progress:
+            name: "&eБесплатный уровень %tier_numeral%"
+            lore:
+              - "&7Бесплатные награды:"
+              - "%free-rewards%"
+              - ""
+              - "&fПрогресс:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aБесплатный уровень %tier_numeral%"
+            lore:
+              - "&7Бесплатные награды:"
+              - "%claimed-free-rewards%"
+              - ""
+              - "&aПОЛУЧЕНО"
+        premium-track:
+          unlocked:
+            name: "&bПремиум-уровень %tier_numeral%"
+            lore:
+              - "&7Премиум-награды:"
+              - "%premium-rewards%"
+              - ""
+              - "&aЗАБРАТЬ"
+          premium-required:
+            name: "&6Премиум-уровень %tier_numeral%"
+            lore:
+              - "&7Премиум-награды:"
+              - "%premium-rewards%"
+              - ""
+              - "&6КУПИ БОЕВОЙ ПРОПУСК, ЧТОБЫ ЗАБРАТЬ"
+          locked:
+            name: "&cПремиум-уровень %tier_numeral%"
+            lore:
+              - "&7Премиум-награды:"
+              - "%premium-rewards%"
+              - ""
+              - "&cЗАКРЫТО"
+          in-progress:
+            name: "&eПремиум-уровень %tier_numeral%"
+            lore:
+              - "&7Премиум-награды:"
+              - "%premium-rewards%"
+              - ""
+              - "&fПрогресс:"
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&aПремиум-уровень %tier_numeral%"
+            lore:
+              - "&7Премиум-награды:"
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&aПОЛУЧЕНО"
+    categories-gui:
+      title: "&8Категории: %page%/%max_page%"
+      buttons:
+        next-page:
+          name:
+            active: "&aСледующая страница"
+        prev-page:
+          name:
+            active: "&aПредыдущая страница"
+        close:
+          name: "&cЗакрыть"
+    quests-gui:
+      buttons:
+        next-page:
+          name:
+            active: "&aСледующая страница"
+        prev-page:
+          name:
+            active: "&aПредыдущая страница"
+        close:
+          name: "&cЗакрыть"
+    quests-icon:
+      timer-format:
+        start: "Начнётся через %time%"
+        end: "Закончится через %time%"
+        reset: "Сброс через %time%"
+        none: "Разовый квест (не заканчивается и не сбрасывается)"

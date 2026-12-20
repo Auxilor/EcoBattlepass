@@ -5,7 +5,7 @@
 # _example.yml is not loaded.
 
 display:
-  display-name: Chickens # The display name of the task
+  name: Chickens # The display name of the task
   lore: # The lore of the task
     - "&8»&7 Kill chickens"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

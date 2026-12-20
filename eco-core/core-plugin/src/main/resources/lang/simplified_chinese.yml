@@ -1,0 +1,280 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  # General
+  prefix: "&#fd9d1cEcoBattlepass &8>> "
+  reloaded: "重载完成，用时 %time%ms！已加载 %count% 个战令。"
+  invalid-command: "&c未知的子命令！"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  tier-up: "&7你已升至等级 &a%tier%&7。"
+  quest-complete: "&7你完成了任务 &a%quest%&7。"
+  reward-claim: "&7你获得了奖励 &a%reward%&7。"
+  premium-required: "&c你需要高级 &6%pass% &c才能领取 &a%reward%&c！"
+  # Command input errors
+  player-required: "&c你必须指定一名玩家！"
+  player-not-found: "&c未找到玩家！"
+  pass-required: "&c你必须指定一个战令！"
+  pass-not-found: "&c无效的战令！"
+  amount-required: "&c你必须指定数量！"
+  invalid-amount: "&c无效的数量！"
+  category-required: "&c你必须指定一个分类！"
+  quest-required: "&c你必须指定一个任务！"
+  task-required: "&c你必须指定一个目标！"
+  invalid-category: "&c无效的分类！"
+  invalid-quest: "&c无效的任务！"
+  invalid-task: "&c无效的目标！"
+  # Success Messages
+  given-experience: "&7已给予 &6%playername%&7 &b%amount%&7 点 &r%pass% &7经验。"
+  received-experience: "&7你获得了 &b%amount%&7 点 &r%pass% &7经验。"
+  given-tiers: "&7已给予 &6%playername%&7 &b%amount%&7 个 &r%pass% &7等级。"
+  received-tiers: "&7你获得了 &b%amount%&7 个 &r%pass% &7等级。"
+  given-task-progress: "&7已给予 &6%playername%&7 &r%pass% &7中目标 &e%task%&7 的 &b%amount%&7 点进度。"
+  received-task-progress: "&7你获得了 &r%pass%&7 中目标 &e%task%&7 的 &b%amount%&7 点进度。"
+  reset-player: "&7已重置玩家 &6%playername%&7 的战令 &r%pass% &7数据。"
+  reset-task: "&7已为 &6%playername%&7 重置 &r%pass% &7中的目标 '&e%task%&7'。"
+  premium-given: "&7已给予玩家 &6%playername%&7 高级 &6%pass% &7。"
+  premium-removed: "&7已移除玩家 &6%playername%&7 的高级 &6%pass% &7。"
+  already-premium: "&c玩家 &6%playername% &c已拥有高级 &6%pass%&c！"
+  not-premium: "&c玩家 &6%playername% &c没有高级 &6%pass%&c！"
+  premium-unlocked: "&7你已解锁高级 &6%pass%&7！"
+  premium-revoked: "&7你的高级 &6%pass% &7已被撤销。"
+  premium-broadcast: "&b%playername% &7解锁了高级 &6%pass%&7！"
+  completed-task: "&7已为 &6%playername%&7 完成 &r%pass% &7中的目标 '&e%task%&7'。"
+  task-already-completed: "&e%playername% 已完成 %pass% 中的目标 %task%。"
+  # Claim command errors
+  tier-not-found: "&c未找到等级 %tier%！"
+  tier-not-unlocked: "&c你还没有解锁等级 &a%tier%&7！"
+  tier-already-claimed: "&c你已领取等级 &a%tier%&7 的所有奖励！"
+  no-rewards-to-claim: "&c你没有可领取的奖励！"
+  claim-no-premium: "&c你没有高级权限，无法领取高级奖励！"
+  # Claim command success
+  claim-all-success: "&7已领取 &a%count%&7 个等级的奖励。"
+
+
+pass-type:
+  free: "&9免费"
+  premium: "&6高级"
+
+"yes": "&a是"
+"no": "&c否"
+infinity: "∞"
+category-expired: "&c分类已过期"
+category-in-progress: "&a分类已解锁"
+season-finished: "&c已结束"
+season-not-started: "&e即将推出"
+waiting-for-week: "&e等待中..."
+
+configs:
+  config:
+    time-format:
+      days: "&6%value%&f天"
+      hours: "&6%value%&f时"
+      minutes: "&6%value%&f分"
+      seconds: "&6%value%&f秒"
+    battlepass-gui:
+      buttons:
+        tiers:
+          name: "&a等级"
+          lore:
+            - ""
+            - "&a左键点击&7查看你的"
+            - "&7战令进度"
+            - "&7并领取奖励"
+            - ""
+            - "&7等级: &a%tier%"
+            - "&7经验: &a%current_bp_xp%&8/&a%required_bp_xp%"
+            - "&7进度: &a%percentage_progress%%"
+            - "&7可领取等级: &a%claimable_tiers%"
+        quests:
+          name: "&6任务"
+          lore:
+            - ""
+            - "&6左键点击&7查看"
+            - "&7所有可用任务"
+            - "&7及你的进度"
+            - ""
+        close:
+          name: "&c关闭"
+    tiers-gui:
+      title: "EcoBattlepass: 等级 (%page%/%max_page%)"
+      buttons:
+        prev-page:
+          name:
+            active: "&a上一页"
+            inactive: "&7没有更多页面"
+        next-page:
+          name:
+            active: "&a下一页"
+            inactive: "&7没有更多页面"
+        close:
+          name: "&c关闭"
+        empty-rewards-format: "&8&o此等级没有奖励！"
+        unlocked-free:
+          name: "&a等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%free-rewards%"
+            - "&7高级等级："
+            - "%premium-rewards%"
+            - ""
+            - "&a领取"
+        unlocked:
+          name: "&a等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%free-rewards%"
+            - "&7高级等级："
+            - "%premium-rewards%"
+            - ""
+            - "&a领取"
+        premium-required:
+          name: "&a等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%claimed-free-rewards%"
+            - "&7高级等级："
+            - "%premium-rewards%"
+            - ""
+            - "&6购买战令以领取高级奖励"
+        in-progress:
+          name: "&e等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%free-rewards%"
+            - "&7高级等级："
+            - "%premium-rewards%"
+            - ""
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_bp_xp%&8/&7%required_bp_xp% &f经验"
+        locked:
+          name: "&c等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%free-rewards%"
+            - "&7高级等级："
+            - "%premium-rewards%"
+            - ""
+            - "&c未解锁"
+        claimed:
+          name: "&a等级 %tier_numeral%"
+          lore:
+            - "&7奖励："
+            - "&7免费等级："
+            - "%claimed-free-rewards%"
+            - "&7高级等级："
+            - "%claimed-premium-rewards%"
+            - ""
+            - "&a已领取"
+        free-track:
+          unlocked:
+            name: "&a免费等级 %tier_numeral%"
+            lore:
+              - "&7免费奖励："
+              - "%free-rewards%"
+              - ""
+              - "&a领取"
+          locked:
+            name: "&c免费等级 %tier_numeral%"
+            lore:
+              - "&7免费奖励："
+              - "%free-rewards%"
+              - ""
+              - "&c未解锁"
+          in-progress:
+            name: "&e免费等级 %tier_numeral%"
+            lore:
+              - "&7免费奖励："
+              - "%free-rewards%"
+              - ""
+              - "&f进度："
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&a免费等级 %tier_numeral%"
+            lore:
+              - "&7免费奖励："
+              - "%claimed-free-rewards%"
+              - ""
+              - "&a已领取"
+        premium-track:
+          unlocked:
+            name: "&b高级等级 %tier_numeral%"
+            lore:
+              - "&7高级奖励："
+              - "%premium-rewards%"
+              - ""
+              - "&a领取"
+          premium-required:
+            name: "&6高级等级 %tier_numeral%"
+            lore:
+              - "&7高级奖励："
+              - "%premium-rewards%"
+              - ""
+              - "&6购买战令以领取"
+          locked:
+            name: "&c高级等级 %tier_numeral%"
+            lore:
+              - "&7高级奖励："
+              - "%premium-rewards%"
+              - ""
+              - "&c未解锁"
+          in-progress:
+            name: "&e高级等级 %tier_numeral%"
+            lore:
+              - "&7高级奖励："
+              - "%premium-rewards%"
+              - ""
+              - "&f进度："
+              - "&8» &e%percentage_progress%%"
+          claimed:
+            name: "&a高级等级 %tier_numeral%"
+            lore:
+              - "&7高级奖励："
+              - "%claimed-premium-rewards%"
+              - ""
+              - "&a已领取"
+    categories-gui:
+      title: "&8分类: %page%/%max_page%"
+      buttons:
+        next-page:
+          name:
+            active: "&a下一页"
+        prev-page:
+          name:
+            active: "&a上一页"
+        close:
+          name: "&c关闭"
+    quests-gui:
+      buttons:
+        next-page:
+          name:
+            active: "&a下一页"
+        prev-page:
+          name:
+            active: "&a上一页"
+        close:
+          name: "&c关闭"
+    quests-icon:
+      timer-format:
+        start: "%time%后开始"
+        end: "%time%后结束"
+        reset: "%time%后重置"
+        none: "一次性任务（不会结束或重置）"
