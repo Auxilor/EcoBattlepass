@@ -3,7 +3,7 @@ title: "Configuring a Quest"
 sidebar_position: 2
 ---
 
-A **quest** is a goal a player works toward inside a category. Each quest is one config file with a **display**, its **reward** (battlepass XP and which track it counts for), and the **tasks** that track progress. This page builds one from scratch.
+A **quest** is a goal a player works toward inside a category. Each quest is one config file with a **display**, its **reward** (battlepass XP and which track it counts for), and the **tasks** that track progress. This page covers making one from scratch.
 
 ## Quick start
 
@@ -36,20 +36,20 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 # === Display: what shows in the Quests GUI ===
 display:
-  item: player_head texture:"..." # Icon; Item Lookup System syntax
-  display-name: Chickens # Quest name
+  item: player_head texture:"..." # Icon. Item Lookup System syntax.
+  display-name: Chickens # Quest name.
   description:
     - "Kill animals to earn points"
 
 # === Reward: battlepass XP and track ===
-battlepass-points: 100 # Battlepass XP awarded on completion
-battlepass-tier: premium # "premium" or "free"; free quests progress for everyone
+battlepass-points: 100 # Battlepass XP awarded on completion.
+battlepass-tier: premium # "premium" or "free". Free quests progress for everyone. Any other value stops the quest loading.
 
 # === Tasks: what tracks progress ===
 tasks:
-  - id: chickens # Task ID, from /tasks/
-    xp: 100 # Task XP required
-task-amount: 1 # How many tasks from the list must be completed
+  - id: chickens # Task ID, from /tasks/.
+    xp: 100 # Task XP required.
+task-amount: 1 # How many tasks from the list must be completed.
 ```
 
 ### Display
@@ -58,8 +58,8 @@ The `display` block is the quest's icon, name, and description.
 
 ```yaml
 display:
-  item: player_head texture:"..." # Icon; see the Item Lookup System
-  display-name: Chickens # Quest name
+  item: player_head texture:"..." # Icon. See the Item Lookup System.
+  display-name: Chickens # Quest name.
   description:
     - "Kill animals to earn points"
 ```
@@ -69,8 +69,8 @@ display:
 These fields set the battlepass XP and which track the quest counts toward.
 
 ```yaml
-battlepass-points: 100 # Battlepass XP awarded on completion
-battlepass-tier: premium # "premium" or "free"; with "free", premium users still progress
+battlepass-points: 100 # Battlepass XP awarded on completion.
+battlepass-tier: premium # "premium" or "free". With "free", premium users still progress.
 ```
 
 ### Tasks
@@ -79,9 +79,9 @@ The `tasks:` list is the task IDs the quest tracks. `task-amount` lets you requi
 
 ```yaml
 tasks:
-  - id: chickens # Task ID, from /tasks/
-    xp: 100 # Task XP required to finish this task
-task-amount: 1 # Tasks required from the list, e.g. 2 of 3 options
+  - id: chickens # Task ID, from /tasks/.
+    xp: 100 # Task XP required to finish this task.
+task-amount: 1 # Tasks required from the list, e.g. 2 of 3 options.
 ```
 
 :::tip Troubleshooting

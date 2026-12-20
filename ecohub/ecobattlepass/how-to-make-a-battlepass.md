@@ -3,7 +3,7 @@ title: "How to Make a Battlepass"
 sidebar_position: 1
 ---
 
-A **battlepass** is the star of the show: one config file that defines how much **XP** each tier needs, how many **tiers** exist, and which **rewards** players earn on the Free and Premium tracks. This page takes you from an empty file to a working pass you can open in game.
+A **battlepass** is the star of the show: one config file that defines how much **XP** each tier needs, how many **tiers** exist, and which **rewards** players earn on the Free and Premium tracks. This page covers making one from scratch.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ A **battlepass** is the star of the show: one config file that defines how much 
 
 ## Naming and IDs
 
-The file name without `.yml` is the battlepass ID. You use this ID in your category configs, in effect filters, and as the command name.
+The file name without `.yml` is the battlepass ID. You use this ID in your category configs and in effect filters. The command players type is set separately, with `battlepass.command`.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the battlepass will not load.
@@ -35,21 +35,21 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ```yaml
 # === Settings: how the pass behaves ===
-name: "&6Example Battlepass" # Display name shown in the GUIs
+name: "&6Example Battlepass" # Display name shown in the GUIs.
 battlepass:
-  xp-formula: "1.5 * %level% + 5" # XP needed per tier; %level% scales it per tier
-  max-tier: 100 # Highest tier players can reach
-  command: "battlepass" # Command that opens this pass's GUI
-  premium-permission: "example.pass.premium" # Permission that grants the Premium track
-  battlepass-start: 2025-01-01 00:00 # Start date, server time; format YYYY-MM-DD HH:MM
-  battlepass-end: 2025-05-01 00:00 # End date, server time; format YYYY-MM-DD HH:MM
+  xp-formula: "1.5 * %level% + 5" # XP needed per tier; %level% scales it per tier.
+  max-tier: 100 # Highest tier players can reach.
+  command: "battlepass" # Command that opens this pass's GUI.
+  premium-permission: "example.pass.premium" # Permission that grants the Premium track.
+  battlepass-start: 2025-01-01 00:00 # Start date, server time, in the date-format from config.yml.
+  battlepass-end: 2025-05-01 00:00 # End date, server time, in the date-format from config.yml.
 
 # === Tiers: what each tier awards ===
 tiers:
-  - tier: 1 # Skip a tier entirely to give it no reward
+  - tier: 1 # Skip a tier entirely to give it no reward.
     rewards:
-      - id: coins_5000 # Reward ID; the file name in /rewards/
-        tier: free # "free" anyone can claim, "premium" needs the premium permission
+      - id: coins_5000 # Reward ID. The file name in /rewards/.
+        tier: free # "free" anyone can claim, "premium" needs the premium permission.
       - id: coins_10000
         tier: premium
 ```
@@ -60,16 +60,17 @@ The `battlepass:` block controls how the pass runs.
 
 ```yaml
 battlepass:
-  xp-formula: "1.5 * %level% + 5" # XP for the next tier; %level% is the current tier
-  max-tier: 100 # Highest reachable tier
-  command: "battlepass" # Command that opens the GUI
-  premium-permission: "example.pass.premium" # Permission for the Premium track
-  battlepass-start: 2025-01-01 00:00 # Start date, server time
-  battlepass-end: 2025-05-01 00:00 # End date, server time
+  xp-formula: "1.5 * %level% + 5" # XP for the next tier; %level% is the current tier.
+  xp-requirements: [ ] # Optional. A list of XP costs, one per tier, to use instead of xp-formula.
+  max-tier: 100 # Highest reachable tier.
+  command: "battlepass" # Command that opens the GUI.
+  premium-permission: "example.pass.premium" # Permission for the Premium track.
+  battlepass-start: 2025-01-01 00:00 # Start date, server time.
+  battlepass-end: 2025-05-01 00:00 # End date, server time.
 ```
 
 :::info Dates use server time
-`battlepass-start` and `battlepass-end` are read in the server's time zone, formatted `YYYY-MM-DD HH:MM`.
+`battlepass-start` and `battlepass-end` are read in the server's time zone. They must match `date-format` in [Plugin Config](plugin-config), which defaults to `yyyy-MM-dd HH:mm`, or the pass will not load.
 :::
 
 ### Tiers
@@ -78,10 +79,10 @@ Each entry under `tiers:` is a tier number and the rewards it grants.
 
 ```yaml
 tiers:
-  - tier: 1 # Tiers you don't list simply have no reward
+  - tier: 1 # Tiers you don't list simply have no reward.
     rewards:
-      - id: diamond_block # Reward ID, defined in /rewards/
-        tier: free # "free" anyone, "premium" needs the premium permission
+      - id: diamond_block # Reward ID, defined in /rewards/.
+        tier: free # "free" anyone, "premium" needs the premium permission.
       - id: money_1000
         tier: premium
 ```
@@ -107,7 +108,7 @@ tiers:
           - "%free-rewards%"
           - "%premium-rewards%"
 
-      # Split-layout overrides: only used when layout: split in config.yml
+      # Split-layout overrides: only used when layout: split in config.yml.
       free-track:
         unlocked:
           item: emerald_block
@@ -127,7 +128,7 @@ Override priority, highest to lowest: track-specific override, then generic over
 | `%level%` | The battlepass tier/level. Useful for XP scaling in `xp-formula`. |
 
 :::tip Troubleshooting
-- **Pass command does nothing?** The `command` value is wrong or the player lacks `ecobattlepass.command.<pass_id>`. Check the command name and permission.
+- **Pass command does nothing?** The `command` value is wrong or the player lacks `ecobattlepass.command.<command>`, which only operators have until it is granted. Check the command name and permission.
 - **Premium rewards won't claim?** The player is missing the `premium-permission` you set. Grant it, or set the reward's `tier` to `free`.
 - **Config won't load after editing?** The file name (the ID) has invalid characters. Use lowercase letters, numbers, and underscores only.
 - **Tiers look wrong in the GUI?** A per-tier `display` override is taking priority over `config.yml`. Remove the override to fall back to the defaults.

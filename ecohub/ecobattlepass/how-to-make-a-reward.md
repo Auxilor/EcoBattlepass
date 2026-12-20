@@ -35,16 +35,16 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 # === Display: what the player sees on the tier ===
 display:
-  name: "&6x&b1 &fDiamond Block" # Reward name in the GUI
-  reward-lore: # Lines under the name; use [] for no lore
+  name: "&6x&b1 &fDiamond Block" # Reward name in the GUI.
+  reward-lore: # Lines under the name. Use [] for no lore.
     - "&7This is a diamond block"
     - "&7It is very valuable"
 
 # === Effects: what the player gets on claim ===
 effects:
-  - id: give_item # libreforge effect
+  - id: give_item # Libreforge effect.
     args:
-      item: DIAMOND_BLOCK 1 # Item Lookup System syntax
+      item: DIAMOND_BLOCK 1 # Item Lookup System syntax.
 ```
 
 ### Display
@@ -53,8 +53,8 @@ The `display` block is the reward's name and lore on the tier button.
 
 ```yaml
 display:
-  name: "&6x&b1 &fDiamond Block" # Shown on the tier
-  reward-lore: # Use [] to show no lore at all
+  name: "&6x&b1 &fDiamond Block" # Shown on the tier.
+  reward-lore: # Use [] to show no lore at all.
     - "&7This is a diamond block"
     - "&7It is very valuable"
 ```
@@ -67,7 +67,7 @@ The `effects` block is the core of the reward: it runs when the player claims th
 effects:
   - id: give_item
     args:
-      item: DIAMOND_BLOCK 1 # Item Lookup System syntax
+      item: DIAMOND_BLOCK 1 # Item Lookup System syntax.
 ```
 
 Gives the player a diamond block when they claim the tier.
