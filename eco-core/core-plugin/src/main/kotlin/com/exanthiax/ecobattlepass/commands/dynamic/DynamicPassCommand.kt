@@ -8,8 +8,11 @@ import com.exanthiax.ecobattlepass.gui.BattleTiersGUI
 import com.exanthiax.ecobattlepass.gui.QuestsGUI
 import com.exanthiax.ecobattlepass.plugin
 import com.willfp.eco.core.command.impl.PluginCommand
+import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
+import org.bukkit.permissions.Permission
+import org.bukkit.permissions.PermissionDefault
 import org.bukkit.util.StringUtil
 
 class DynamicPassCommand(
@@ -21,6 +24,15 @@ class DynamicPassCommand(
     "ecobattlepass.command.$cmd",
     true
 ) {
+    init {
+        if (Bukkit.getPluginManager().getPermission("ecobattlepass.command.$cmd") == null) {
+            Permission("ecobattlepass.command.$cmd", "Allows the use of /$cmd", PermissionDefault.TRUE).apply {
+                Bukkit.getPluginManager().getPermission("ecobattlepass.command.*")?.let { addParent(it, true) }
+                Bukkit.getPluginManager().addPermission(this)
+            }
+        }
+    }
+
     override fun onExecute(sender: Player, args: MutableList<String>) {
         when (args.getOrNull(0)?.lowercase()) {
             null -> {

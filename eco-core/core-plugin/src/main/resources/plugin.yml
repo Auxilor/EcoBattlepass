@@ -8,3 +8,80 @@ depend:
   - eco
 softdepend:
   - libreforge
+
+permissions:
+  ecobattlepass.*:
+    description: All EcoBattlepass permissions
+    default: op
+    children:
+      ecobattlepass.command.*: true
+  ecobattlepass.command.*:
+    description: All commands
+    default: op
+    children:
+      ecobattlepass.command.ecobattlepass: true
+      ecobattlepass.command.quests: true
+      ecobattlepass.command.tier: true
+      ecobattlepass.command.reload: true
+      ecobattlepass.command.setpremium: true
+      ecobattlepass.command.completetask: true
+      ecobattlepass.command.reset: true
+      ecobattlepass.command.reset.battlepass: true
+      ecobattlepass.command.reset.task: true
+      ecobattlepass.command.give: true
+      ecobattlepass.command.give.xp: true
+      ecobattlepass.command.give.tiers: true
+      ecobattlepass.command.give.taskxp: true
+
+  ecobattlepass.command.ecobattlepass:
+    description: Allows the use of /ecobattlepass
+    default: true
+  ecobattlepass.command.quests:
+    description: Allows the use of /ecobattlepass quests
+    default: true
+  ecobattlepass.command.tier:
+    description: Allows the use of /ecobattlepass tiers
+    default: true
+  ecobattlepass.command.reload:
+    description: Allows reloading the config
+    default: op
+  ecobattlepass.command.setpremium:
+    description: Allows the use of /ecobattlepass setpremium
+    default: op
+  ecobattlepass.command.completetask:
+    description: Allows the use of /ecobattlepass complete_task
+    default: op
+  ecobattlepass.command.reset:
+    description: Allows the use of /ecobattlepass reset
+    default: op
+  ecobattlepass.command.reset.battlepass:
+    description: Allows the use of /ecobattlepass reset battlepass
+    default: op
+  ecobattlepass.command.reset.task:
+    description: Allows the use of /ecobattlepass reset task
+    default: op
+  ecobattlepass.command.give:
+    description: Allows the use of /ecobattlepass give
+    default: op
+  ecobattlepass.command.give.xp:
+    description: Allows the use of /ecobattlepass give xp
+    default: op
+  ecobattlepass.command.give.tiers:
+    description: Allows the use of /ecobattlepass give tiers
+    default: op
+  ecobattlepass.command.give.taskxp:
+    description: Allows the use of /ecobattlepass give taskxp
+    default: op
+
+  ecobattlepass.xpmultiplier.50percent:
+    description: Gives the player 50% more battlepass experience
+    default: false
+  ecobattlepass.xpmultiplier.double:
+    description: Gives the player 2x battlepass experience
+    default: false
+  ecobattlepass.xpmultiplier.triple:
+    description: Gives the player 3x battlepass experience
+    default: false
+  ecobattlepass.xpmultiplier.quadruple:
+    description: Gives the player 4x battlepass experience
+    default: false

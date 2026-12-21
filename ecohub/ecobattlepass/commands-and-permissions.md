@@ -27,6 +27,8 @@ Every command and permission EcoBattlepass registers, for looking up what each o
 
 `all` targets every online player.
 
+The `/<command>` commands, `/ecobattlepass`, `/ecobattlepass quests` and `/ecobattlepass tiers` are for everyone by default, and the rest are for operators. To hide a pass from a group, negate `ecobattlepass.command.<command>` for it. `ecobattlepass.command.*` grants every command, and `ecobattlepass.*` grants the same.
+
 ## Additional permissions
 
 | Permission                               | Description                                                                                                |
