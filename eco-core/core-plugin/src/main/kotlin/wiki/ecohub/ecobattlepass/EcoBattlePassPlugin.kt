@@ -245,7 +245,7 @@ class EcoBattlePassPlugin : EcoPlugin() {
         bindings.update()
         tierSettings.reload()
         placeholderRegistrar.registerAll(placeholderSources)
-        passService.getPasses().forEach { passCommands.register(it) }
+        passCommands.update(passService.getPasses())
 
         if (!report.quiet) {
             logger.info(report.summary())

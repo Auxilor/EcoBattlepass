@@ -1,16 +1,21 @@
 package wiki.ecohub.ecobattlepass.commands
 
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.platform.registerPermission
 import wiki.ecohub.ecobattlepass.display.MenuNavigation
 import wiki.ecohub.ecobattlepass.passes.service.BattlePass
 import wiki.ecohub.ecobattlepass.passes.service.claim.ClaimOutcome
 import wiki.ecohub.ecobattlepass.passes.service.claim.ClaimRequestService
 import wiki.ecohub.ecobattlepass.passes.service.claim.ClaimResult
 import wiki.ecohub.ecobattlepass.passes.ui.TierItemCache
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.core.command.playerCommand
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.helper.openMenu
+import org.bukkit.permissions.Permission
+import org.bukkit.permissions.PermissionDefault
 
 private val actions = listOf("tiers", "quests", "claim")
 private val claimTypes = listOf("free", "premium")
@@ -26,13 +31,36 @@ class PassCommands(
     private val messages: CommandMessages,
     private val navigation: MenuNavigation
 ) {
-    fun register(pass: BattlePass) {
-        val name = pass.access.command
+    private var commands = emptyList<EcoCommand>()
 
-        plugin.playerCommand(name = name, permission = "ecobattlepass.command.$name") {
+    /** Replaces the registered pass commands with those of [passes]. */
+    fun update(passes: Collection<BattlePass>) {
+        commands.forEach { it.unregister() }
+        commands = passes.map { command(it) }
+        commands.forEach { it.register() }
+    }
+
+    private fun command(pass: BattlePass): EcoCommand {
+        val name = pass.access.command
+        val permission = "ecobattlepass.command.$name"
+
+        allowByDefault(permission, name)
+
+        return plugin.playerCommand(name = name, permission = permission) {
             executes { run(pass) }
             completes { completions(pass) }
-        }.register()
+        }
+    }
+
+    private fun allowByDefault(permission: String, name: String) {
+        val permissions = Bukkit.getPluginManager()
+
+        if (permissions.getPermission(permission) == null) {
+            permissions.registerPermission(
+                permission = Permission(permission, "Allows the use of /$name", PermissionDefault.TRUE),
+                parent = permissions.getPermission("ecobattlepass.command.*")
+            )
+        }
     }
 
     private fun CommandContext<Player>.run(pass: BattlePass) {
