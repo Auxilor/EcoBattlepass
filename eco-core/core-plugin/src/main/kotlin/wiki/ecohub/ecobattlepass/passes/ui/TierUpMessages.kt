@@ -14,7 +14,7 @@ class TierUpMessages(
     private val plugin: EcoPlugin,
     private val text: PassText
 ) : Listener {
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun handleBPLevelUp(event: PlayerTierLevelUpEvent) {
         val pass = event.battlepass as? BattlePass ?: return
 
