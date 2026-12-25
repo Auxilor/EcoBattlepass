@@ -30,11 +30,6 @@ class EffectGiveBPTier(
         require(
             name = "battlepass",
             message = "You must specify a battlepass!",
-            getter = { passId -> passes.getPass(passId) },
-            predicate = { battlepass -> battlepass != null }
-        )
-        describe(
-            "battlepass",
             description = "The ID of the battlepass to give tiers for.",
             type = ArgType.STRING,
             example = "halloween_pass"
