@@ -68,7 +68,7 @@ class ClaimService(
             TierClaims.afterClaimingBoth(received, tier.saveIds, premium.hasPremium(player, pass))
         )
 
-        toGrant.forEach { rewards.grant(player, it.reward) }
+        toGrant.forEach { rewards.grant(player, it.reward, tier.number) }
         events.dispatch(PlayerTierClaimEvent(player, pass, tier, null))
     }
 
@@ -91,7 +91,7 @@ class ClaimService(
     }
 
     private fun grantTrack(player: Player, pass: BattlePass, tier: BattlePassTier, type: TierType) {
-        tier.rewards.filter { it.type == type }.forEach { rewards.grant(player, it.reward) }
+        tier.rewards.filter { it.type == type }.forEach { rewards.grant(player, it.reward, tier.number) }
         events.dispatch(PlayerTierClaimEvent(player, pass, tier, type))
     }
 }
