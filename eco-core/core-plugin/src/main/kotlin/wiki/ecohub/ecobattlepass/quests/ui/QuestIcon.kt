@@ -42,7 +42,9 @@ class QuestIcon(
                 line.contains("%quest_tier%") ->
                     listOf(line.replace(
                         oldValue = "%quest_tier%",
-                        newValue = plugin.langYml.getFormattedString(quest.definition.tier.name.lowercase())
+                        newValue = plugin.langYml.getFormattedString(
+                            "pass-type.${quest.definition.tier.name.lowercase()}"
+                        )
                     ))
 
                 line.contains("%quest_timer%") -> listOf(line.replace(
