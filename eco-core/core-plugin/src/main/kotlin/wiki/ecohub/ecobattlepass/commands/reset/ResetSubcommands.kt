@@ -3,7 +3,6 @@ package wiki.ecohub.ecobattlepass.commands.reset
 import wiki.ecohub.ecobattlepass.commands.CommandMessages
 import wiki.ecohub.ecobattlepass.commands.CommandServices
 import wiki.ecohub.ecobattlepass.commands.battlePass
-import wiki.ecohub.ecobattlepass.commands.displayName
 import wiki.ecohub.ecobattlepass.commands.passIds
 import wiki.ecohub.ecobattlepass.commands.playerNamesAndAll
 import wiki.ecohub.ecobattlepass.commands.players
@@ -26,8 +25,7 @@ internal fun CommandBuilder<CommandSender>.resetBattlepassCommand(
         }
 
         sender.sendMessage(
-            messages.format(messages.message("reset-player"), players.first(), 0, pass)
-                .replace(oldValue = "%playername%", newValue = displayName(players))
+            messages.format(messages.message("reset-player", players), players.first(), 0, pass)
         )
     }
 
@@ -54,8 +52,7 @@ internal fun CommandBuilder<CommandSender>.resetTaskCommand(
         }
 
         sender.sendMessage(
-            messages.format(messages.message("reset-task"), players.first(), 0, pass, task)
-                .replace(oldValue = "%playername%", newValue = displayName(players))
+            messages.format(messages.message("reset-task", players), players.first(), 0, pass, task)
         )
     }
 

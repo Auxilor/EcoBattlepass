@@ -4,7 +4,6 @@ import wiki.ecohub.ecobattlepass.commands.CommandMessages
 import wiki.ecohub.ecobattlepass.commands.CommandServices
 import wiki.ecohub.ecobattlepass.commands.battlePass
 import wiki.ecohub.ecobattlepass.commands.commonAmounts
-import wiki.ecohub.ecobattlepass.commands.displayName
 import wiki.ecohub.ecobattlepass.commands.passIds
 import wiki.ecohub.ecobattlepass.commands.playerNamesAndAll
 import wiki.ecohub.ecobattlepass.commands.players
@@ -81,13 +80,13 @@ private fun CommandBuilder<CommandSender>.giveAmountCommand(
                 player.sendMessage(messages.format(messages.message(gift.receivedKey), player, amount, pass))
 
                 if (!isAll) {
-                    sendGiven(messages, messages.message(gift.givenKey), players, pass, amount)
+                    sendGiven(messages, messages.message(gift.givenKey, players), players.first(), pass, amount)
                 }
             }
         }
 
         if (isAll) {
-            sendGiven(messages, messages.message(gift.givenKey), players, pass, amount)
+            sendGiven(messages, messages.message(gift.givenKey, players), players.first(), pass, amount)
         }
     }
 
@@ -104,12 +103,9 @@ private fun CommandBuilder<CommandSender>.giveAmountCommand(
 private fun CommandContext<CommandSender>.sendGiven(
     messages: CommandMessages,
     message: String,
-    players: List<Player>,
+    player: Player,
     pass: BattlePass,
     amount: Number
 ) {
-    sender.sendMessage(
-        messages.format(message, players.first(), amount, pass)
-            .replace(oldValue = "%playername%", newValue = displayName(players))
-    )
+    sender.sendMessage(messages.format(message, player, amount, pass))
 }

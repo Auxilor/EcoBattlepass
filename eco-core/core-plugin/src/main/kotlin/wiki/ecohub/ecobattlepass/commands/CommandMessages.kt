@@ -20,6 +20,10 @@ class CommandMessages(
 ) {
     fun message(key: String): String = plugin.langYml.getMessage(key)
 
+    /** The lang.yml message [key] about [players], naming the player or saying it is all of them. */
+    fun message(key: String, players: List<Player>): String =
+        message(key).replace(oldValue = "%playername%", newValue = displayName(players))
+
     /** Sends the lang.yml message [key] with `%tier%` or `%count%` set to [value]. */
     fun sendCounted(sender: CommandSender, key: String, placeholder: String, value: Int) {
         sender.sendMessage(message(key).replace(oldValue = "%$placeholder%", newValue = value.toString()))

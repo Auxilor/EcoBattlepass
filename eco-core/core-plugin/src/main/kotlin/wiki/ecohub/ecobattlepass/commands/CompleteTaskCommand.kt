@@ -25,8 +25,7 @@ internal fun CommandBuilder<CommandSender>.completeTaskCommand(
         val key = if (toComplete.isEmpty()) "task-already-completed" else "completed-task"
 
         sender.sendMessage(
-            messages.format(messages.message(key), players.first(), 1, pass, task)
-                .replace(oldValue = "%playername%", newValue = displayName(players))
+            messages.format(messages.message(key, players), players.first(), 1, pass, task)
         )
     }
 
