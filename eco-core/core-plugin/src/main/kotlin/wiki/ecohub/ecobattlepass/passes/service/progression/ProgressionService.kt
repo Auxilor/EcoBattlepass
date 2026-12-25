@@ -56,7 +56,7 @@ class ProgressionService(
         )
 
         if (change.stopReason == StopReason.INVALID_REQUIREMENT) {
-            pass.levels.brokenLevelWarnings.warnOnce(startLevel + 1)
+            pass.levels.brokenLevelWarnings.warnOnce(change.newLevel + 1)
         }
 
         val gained = change.levelsGained ?: return store.setXp(player, pass, change.newXp)
@@ -104,9 +104,12 @@ class ProgressionService(
         return true
     }
 
-    /** Adds [amount] tiers unless the level-up event is cancelled. */
-    fun giveTiers(player: Player, pass: BattlePass, amount: Int): Boolean =
-        setTier(player, pass, store.tier(player, pass) + amount)
+    /** Adds [amount] tiers, stopping at the max tier, unless the level-up event is cancelled. */
+    fun giveTiers(player: Player, pass: BattlePass, amount: Int): Boolean {
+        val current = store.tier(player, pass)
+
+        return current < pass.maxTier && setTier(player, pass, (current + amount).coerceAtMost(pass.maxTier))
+    }
 
     private fun refund(pass: BattlePass, change: LevelChange, committed: Int): Double {
         var refunded = change.newXp
