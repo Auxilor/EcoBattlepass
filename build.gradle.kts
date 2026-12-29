@@ -2,7 +2,7 @@
 import wiki.ecohub.gradle.modules.EcoModulesExtension
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("java")
     id("java-library")
     id("maven-publish")
@@ -108,7 +108,7 @@ allprojects {
     dependencies {
         compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
 
-        compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
+        compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
 
         compileOnly (fileTree(mapOf("dir" to "lib", "include" to listOf("*.jar"))))
     }
