@@ -106,7 +106,7 @@ allprojects {
     }
 
     dependencies {
-        compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+        compileOnly("io.papermc.paper:paper-api:26.3.build.278-stable")
 
         compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
 
@@ -114,7 +114,8 @@ allprojects {
     }
 
     java {
-        toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+        toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+        disableAutoTargetJvm()
     }
 
     tasks {
@@ -128,12 +129,14 @@ allprojects {
         compileKotlin {
             compilerOptions {
                 jvmTarget.set(JvmTarget.JVM_21)
+                freeCompilerArgs.add("-Xjdk-release=21")
             }
         }
 
         compileJava {
             options.isDeprecation = true
             options.encoding = "UTF-8"
+            options.release.set(21)
 
             dependsOn(clean)
         }
