@@ -1,5 +1,5 @@
 options:
-  resource-id: 7541
+  ecohub-id: ecobattlepass
   bstats-id: 31057
   color: '&#fd9d1c'
   eco-api-version: ${ecoApiVersion}
