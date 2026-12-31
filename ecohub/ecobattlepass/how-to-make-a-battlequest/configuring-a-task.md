@@ -42,7 +42,7 @@ display:
 
 # === XP gain methods: how progress is earned ===
 xp-gain-methods:
-  - trigger: kill # The libreforge trigger to listen for.
+  - trigger: kill # The trigger to listen for.
     value: 1 # Flat progress per trigger. Use "multiplier" to scale the trigger's value.
     filters: # Optional. Restrict which triggers count.
       entities:
