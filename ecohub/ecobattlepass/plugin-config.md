@@ -70,7 +70,7 @@ battlepass-gui:
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
-    # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
+    # https://ecohub.wiki/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
 
     quests:
       item: orange_stained_glass_pane
@@ -95,7 +95,7 @@ battlepass-gui:
         column: 5
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages
     custom-slots: []
 
 # GUI Configuration for the Tiers GUI (/battlepass tiers).
@@ -252,7 +252,7 @@ tiers-gui:
     claimed-premium-rewards-format: "&a&l✔ &6%reward%"
 
     # List of available placeholders:
-    # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#battlepass-tiers-gui
+    # https://ecohub.wiki/wiki/ecobattlepass/internalplaceholders#battlepass-tiers-gui
 
     # The different states a tier can be in
     # When only the free rewards are claimable.
@@ -455,7 +455,7 @@ tiers-gui:
         lore:
           - "&7No rewards"
 
-    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages
     custom-slots: []
 
 # GUI Configuration for the Categories GUI (/battlepass quests).
@@ -528,9 +528,9 @@ categories-gui:
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
-    # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
+    # https://ecohub.wiki/wiki/ecobattlepass/internalplaceholders#battlepass-and-category-gui
 
-    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages
     custom-slots: []
 
 # GUI Configuration for the Quests GUI.
@@ -597,9 +597,9 @@ quests-gui:
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # List of available placeholders:
-    # https://hub.auxilor.io/wiki/ecobattlepass/internalplaceholders#quest-gui
+    # https://ecohub.wiki/wiki/ecobattlepass/internalplaceholders#quest-gui
 
-    # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+    # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages
     custom-slots: []
 
 # GUI Configuration for the Quest Icon.
@@ -671,5 +671,5 @@ sound:
 
 - **Placeholders:** [Internal placeholders](internalplaceholders) lists everything usable in the GUI lore and names above.
 - **Build a pass:** [How to make a battlepass](how-to-make-a-battlepass) covers the per-pass configs these GUIs display.
-- **Custom GUI slots:** the [custom GUI slots](https://hub.auxilor.io/wiki/eco/pages) guide covers the `custom-slots` option.
+- **Custom GUI slots:** the [custom GUI slots](https://ecohub.wiki/wiki/eco/pages) guide covers the `custom-slots` option.
 
