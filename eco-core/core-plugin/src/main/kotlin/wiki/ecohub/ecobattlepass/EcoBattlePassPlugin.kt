@@ -1,5 +1,13 @@
 package wiki.ecohub.ecobattlepass
 
+import org.bukkit.Bukkit
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecobattlepass.api.EcoBattlePassApi
 import wiki.ecohub.ecobattlepass.commands.CommandMessages
 import wiki.ecohub.ecobattlepass.commands.CommandServices
@@ -18,9 +26,9 @@ import wiki.ecohub.ecobattlepass.display.CategoryText
 import wiki.ecohub.ecobattlepass.display.MenuNavigation
 import wiki.ecohub.ecobattlepass.display.PassText
 import wiki.ecohub.ecobattlepass.display.TaskText
-import wiki.ecohub.ecobattlepass.libreforge.LibreforgeRegistrations
-import wiki.ecohub.ecobattlepass.libreforge.PassNodeServices
-import wiki.ecohub.ecobattlepass.libreforge.QuestNodeServices
+import wiki.ecohub.ecobattlepass.effectssystem.EffectsSystemRegistrations
+import wiki.ecohub.ecobattlepass.effectssystem.PassNodeServices
+import wiki.ecohub.ecobattlepass.effectssystem.QuestNodeServices
 import wiki.ecohub.ecobattlepass.passes.integration.BattlePassLevelling
 import wiki.ecohub.ecobattlepass.passes.integration.BattlePassLoader
 import wiki.ecohub.ecobattlepass.passes.integration.BattlePassPlaceholders
@@ -70,14 +78,6 @@ import wiki.ecohub.ecobattlepass.rewards.integration.RewardLoader
 import wiki.ecohub.ecobattlepass.rewards.service.Reward
 import wiki.ecohub.ecobattlepass.rewards.service.RewardService
 import wiki.ecohub.ecobattlepass.rewards.ui.RewardMessages
-import org.bukkit.Bukkit
-import org.bukkit.entity.Player
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.LegacyLocation
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 
@@ -218,7 +218,7 @@ class EcoBattlePassPlugin : EcoPlugin() {
     override fun handleEnable() {
         bindings.update()
 
-        LibreforgeRegistrations(
+        EffectsSystemRegistrations(
             this,
             PassNodeServices(passService, premium, progression, levelling),
             QuestNodeServices(categoryService, taskService, taskProgress)

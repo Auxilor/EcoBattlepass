@@ -1,13 +1,13 @@
-package wiki.ecohub.ecobattlepass.libreforge.conditions
+package wiki.ecohub.ecobattlepass.effectssystem.conditions
 
-import wiki.ecohub.ecobattlepass.passes.service.BattlePassService
-import wiki.ecohub.ecobattlepass.passes.service.PremiumService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigArguments
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecobattlepass.passes.service.BattlePassService
+import wiki.ecohub.ecobattlepass.passes.service.PremiumService
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder

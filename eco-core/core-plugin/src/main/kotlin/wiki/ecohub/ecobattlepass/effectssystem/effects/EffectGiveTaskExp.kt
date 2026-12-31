@@ -1,13 +1,13 @@
-package wiki.ecohub.ecobattlepass.libreforge.effects
+package wiki.ecohub.ecobattlepass.effectssystem.effects
 
-import wiki.ecohub.ecobattlepass.passes.service.BattlePassService
-import wiki.ecohub.ecobattlepass.quests.service.category.CategoryService
-import wiki.ecohub.ecobattlepass.quests.service.task.TaskProgressService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigArguments
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecobattlepass.passes.service.BattlePassService
+import wiki.ecohub.ecobattlepass.quests.service.category.CategoryService
+import wiki.ecohub.ecobattlepass.quests.service.task.TaskProgressService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

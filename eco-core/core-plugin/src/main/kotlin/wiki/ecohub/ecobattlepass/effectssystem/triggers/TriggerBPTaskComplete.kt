@@ -1,7 +1,7 @@
-package wiki.ecohub.ecobattlepass.libreforge.triggers
+package wiki.ecohub.ecobattlepass.effectssystem.triggers
 
-import wiki.ecohub.ecobattlepass.api.event.PlayerTaskCompleteEvent
 import org.bukkit.event.EventHandler
+import wiki.ecohub.ecobattlepass.api.event.PlayerTaskCompleteEvent
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
