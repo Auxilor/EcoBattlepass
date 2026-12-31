@@ -1,12 +1,12 @@
-package wiki.ecohub.ecobattlepass.libreforge.effects
+package wiki.ecohub.ecobattlepass.effectssystem.effects
 
+import org.bukkit.event.EventHandler
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.arguments
 import wiki.ecohub.ecobattlepass.api.event.PlayerTaskExpGainEvent
 import wiki.ecohub.ecobattlepass.quests.service.task.ActiveTask
 import wiki.ecohub.ecobattlepass.quests.service.task.BattleTask
 import wiki.ecohub.ecobattlepass.quests.service.task.BattleTaskService
-import org.bukkit.event.EventHandler
-import wiki.ecohub.config.ArgType
-import wiki.ecohub.config.arguments
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.effect.MultiMultiplierEffect
 

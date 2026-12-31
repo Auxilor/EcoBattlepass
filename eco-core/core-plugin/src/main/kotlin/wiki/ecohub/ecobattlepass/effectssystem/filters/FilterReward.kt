@@ -1,15 +1,15 @@
-package wiki.ecohub.ecobattlepass.libreforge.filters
+package wiki.ecohub.ecobattlepass.effectssystem.filters
 
-import wiki.ecohub.ecobattlepass.api.event.PlayerTaskCompleteEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecobattlepass.api.event.PlayerPostRewardEvent
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.ui.text.containsIgnoreCase
 
-object FilterTask : Filter<NoCompileData, Collection<String>>("battlepass_task") {
-    override val description = "Matches when the completed task's ID is in the given list."
+object FilterReward : Filter<NoCompileData, Collection<String>>("battlepass_reward") {
+    override val description = "Matches when the claimed reward's ID is in the given list."
 
     override val categories = setOf("meta")
 
@@ -18,8 +18,8 @@ object FilterTask : Filter<NoCompileData, Collection<String>>("battlepass_task")
     override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> = config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
-        val event = data.event as? PlayerTaskCompleteEvent ?: return false
+        val event = data.event as? PlayerPostRewardEvent ?: return false
 
-        return value.containsIgnoreCase(event.task.id)
+        return value.containsIgnoreCase(event.reward.id)
     }
 }

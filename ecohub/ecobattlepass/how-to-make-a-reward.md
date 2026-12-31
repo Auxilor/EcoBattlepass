@@ -3,7 +3,7 @@ title: "How to Make a Reward"
 sidebar_position: 2
 ---
 
-A **reward** is what a player earns for tiering up the battlepass. Each reward is a reusable config file with a **display** (what shows on the tier button) and **effects** (what actually happens when it's claimed). Thanks to libreforge, a reward can be an item, currency, a potion effect, a stat multiplier, or anything else you can express as an effect. This page builds one from scratch.
+A **reward** is what a player earns for tiering up the battlepass. Each reward is a reusable config file with a **display** (what shows on the tier button) and **effects** (what actually happens when it's claimed). Thanks to the effects system, a reward can be an item, currency, a potion effect, a stat multiplier, or anything else you can express as an effect. This page builds one from scratch.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ display:
 
 # === Effects: what the player gets on claim ===
 effects:
-  - id: give_item # Libreforge effect.
+  - id: give_item # The effect to run.
     args:
       item: DIAMOND_BLOCK 1 # Item Lookup System syntax.
 ```
@@ -73,14 +73,14 @@ effects:
 Gives the player a diamond block when they claim the tier.
 
 :::danger Effects are their own system
-Effects, conditions, filters, and mutators are a shared libreforge system, documented in full elsewhere.
+Effects, conditions, filters, and mutators are part of the shared effects system, documented in full elsewhere.
 
 - [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) covers single effects, conditions, and filters.
 - [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain) covers stringing multiple effects together under one trigger.
 :::
 
 :::tip Troubleshooting
-- **Reward shows in the GUI but nothing happens on claim?** The `effects` block is missing or has a bad `id`. Check the effect against the libreforge docs.
+- **Reward shows in the GUI but nothing happens on claim?** The `effects` block is missing or has a bad `id`. Check the effect against the effects system docs.
 - **Item won't give?** The `item:` argument is malformed. Verify the syntax with the Item Lookup System.
 - **Config won't load after editing?** The file name (the ID) has invalid characters. Use lowercase letters, numbers, and underscores only.
 :::
@@ -90,6 +90,6 @@ Effects, conditions, filters, and mutators are a shared libreforge system, docum
 ## Where to go next
 
 - **Use the reward:** [How to make a battlepass](how-to-make-a-battlepass) is where you attach reward IDs to tiers.
-- **Effects deep-dive:** [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) is the full libreforge reference.
+- **Effects deep-dive:** [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) is the full effects system reference.
 - **Item syntax:** the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system) covers item arguments.
 - **Defaults:** the shipped rewards live [here](https://github.com/Auxilor/EcoBattlepass/tree/master/eco-core/core-plugin/src/main/resources/rewards).

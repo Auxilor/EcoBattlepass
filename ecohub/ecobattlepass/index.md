@@ -10,7 +10,7 @@ You can run multiple battle passes at once, each with its own quests, rewards, a
 
 ## What sets EcoBattlepass apart?
 
-- **Powered by libreforge.** Build rewards and quests from over 200 effects, 100 conditions, and 100 triggers. Grant potion effects, run commands, enchant items, apply multipliers, and more.
+- **Powered by the effects system.** Build rewards and quests from over 200 effects, 100 conditions, and 100 triggers. Grant potion effects, run commands, enchant items, apply multipliers, and more.
 - **Deep eco integration.** Works with [EcoSkills](https://ecohub.wiki/wiki/ecoskills/ecoskills) and [EcoEnchants](https://ecohub.wiki/wiki/ecoenchants/ecoenchants), plus compatibility with popular plugins such as AxEnvoy, McMMO, and Votifier.
 - **Fully custom GUIs.** Use custom items from ItemsAdder, Oraxen, Nexo, or any item with CustomModelData, so the pass interface matches your server's theme.
 
