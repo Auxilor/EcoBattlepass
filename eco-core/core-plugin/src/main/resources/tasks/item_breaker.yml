@@ -1,5 +1,5 @@
 display:
-  display-name: "Butter Tools"
+  name: "Butter Tools"
   lore:
     - "&8»&7 Break &a%required_task_xp%&7 golden tools"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

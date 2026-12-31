@@ -21,10 +21,10 @@ These are the EcoBattlepass placeholders you can use anywhere PlaceholderAPI is 
 | `%ecobattlepass_<battlepass>_name%` | The battlepass's name. | |
 | `%ecobattlepass_completed_quests_<battlepass>%` | How many quests the player has completed, across every category of the pass. | |
 | `%ecobattlepass_quest_amount_<battlepass>%` | How many quests the pass has, across every category. | |
-| `%ecobattlepass_week_<battlepass>%` | The current week of the season, or the not started or finished text from `lang.yml`. | |
+| `%ecobattlepass_week_<battlepass>%` | The current week of the season, or the not started or finished text from your language file. | |
 | `%ecobattlepass_time_to_next_week_<battlepass>%` | The time until the next week of the season starts. | |
 | `%ecobattlepass_time_to_season_end_<battlepass>%` | The time until the season ends. | |
-| `%ecobattlepass_has_unclaimed_rewards_<battlepass>%` | The `yes` or `no` text from `lang.yml`, depending on whether the player has rewards to claim. | |
+| `%ecobattlepass_has_unclaimed_rewards_<battlepass>%` | The `yes` or `no` text from your language file, depending on whether the player has rewards to claim. | |
 | `%ecobattlepass_tier_state_<battlepass>_<tier>%` | Which rewards of the tier the player has claimed: `RECEIVED`, `RECEIVED_FREE`, `RECEIVED_PREMIUM` or `NOT_RECEIVED`. | |
 | `%ecobattlepass_category_completed_quests_<id>%` | How many quests in the category the player has completed. | |
 | `%ecobattlepass_category_quest_amount_<id>%` | How many quests the category has. | |

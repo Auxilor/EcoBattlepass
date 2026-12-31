@@ -1,5 +1,5 @@
 display:
-  display-name: "Beekeeper"
+  name: "Beekeeper"
   lore:
     - "&8»&7 Harvest &a%required_task_xp%&7 honeycombs"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

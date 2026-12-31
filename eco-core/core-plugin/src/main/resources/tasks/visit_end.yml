@@ -1,5 +1,5 @@
 display:
-  display-name: "The End?"
+  name: "The End?"
   lore:
     - "&8»&7 Visit The End"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"

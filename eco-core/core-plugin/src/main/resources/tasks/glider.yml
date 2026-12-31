@@ -1,5 +1,5 @@
 display:
-  display-name: "Glider"
+  name: "Glider"
   lore:
     - "&8»&7 Glide &a%required_task_xp%&7 blocks"
     - "&8»&7 Completed: &a%current_task_xp%&7/&a%required_task_xp%"
