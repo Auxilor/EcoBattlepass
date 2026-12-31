@@ -97,5 +97,5 @@ xp-gain-methods:
 ## Where to go next
 
 - **Use the task:** [Configuring a quest](configuring-a-quest) is where you attach task IDs.
-- **Triggers:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) covers the `trigger` and `filters` you can use.
+- **Triggers:** [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) covers the `trigger` and `filters` you can use.
 - **Defaults:** the shipped tasks live [here](https://github.com/Auxilor/EcoBattlepass/tree/master/eco-core/core-plugin/src/main/resources/tasks).
